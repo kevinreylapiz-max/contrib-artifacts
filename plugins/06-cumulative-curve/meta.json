@@ -11,5 +11,6 @@
   "tags": [
     "telemetry",
     "static"
-  ]
+  ],
+  "palette": "github-classic"
 }

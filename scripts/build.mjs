@@ -1,7 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { PAL, derive, fetchLiveData, svgWrap } from "../src/core.mjs";
+import { derive, fetchLiveData, svgWrap } from "../src/core.mjs";
+import { resolveTheme, THEME_NAMES } from "../src/themes.mjs";
 import { DEFAULT_CONFIG, selectTheme } from "./rotate.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -45,11 +46,25 @@ function writeOutput(name, val) {
   if (ghOut) fs.appendFileSync(ghOut, name + "=" + String(val).replace(/[\r\n]/g, " ") + "\n", "utf8");
 }
 
+function pickPaletteName(meta, override, cfg) {
+  if (override && override !== "auto") {
+    if (!THEME_NAMES.includes(override)) throw new Error("Unknown palette preset '" + override + "'. Available: " + THEME_NAMES.join(", "));
+    return override;
+  }
+  if (cfg && cfg.palette && cfg.palette !== "auto" && THEME_NAMES.includes(cfg.palette)) {
+    return cfg.palette;
+  }
+  return (meta.palette && THEME_NAMES.includes(meta.palette)) ? meta.palette : "ai-systems-lab";
+}
+
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const outDir = path.resolve(String(args.out || "assets/preview"));
   const dataPath = args.data ? path.resolve(String(args.data)) : "";
   const cfgPath = args.config ? path.resolve(String(args.config)) : path.join(ROOT, "profile-artifacts.config.json");
+  const cleanMode = Boolean(args.clean);
+  const activeOnly = Boolean(args["active-only"]);
+  const paletteOverride = args.palette ? String(args.palette) : "";
 
   let data;
   if (args["fetch-env"]) {
@@ -79,42 +94,60 @@ async function main() {
     const target = plugins.find((pl) => pl.meta.slug === chosen.slug);
     if (!target) throw new Error("Unknown plugin slug: " + chosen.slug);
 
+    const palName = pickPaletteName(target.meta, paletteOverride, cfg);
+    const useClean = cleanMode || Boolean(cfg && cfg.cleanChrome && !args["no-clean"]);
+    const writeActive = Boolean(args.rotate || activeOnly);
+    const writeNamed = !activeOnly;
+
     const written = [];
     for (const mode of ["dark", "light"]) {
-      const res = target.render(PAL[mode], d);
+      const p = resolveTheme(palName, mode);
+      const res = target.render(p, d);
       const footL = res.footL || (d.login + " · " + d.span);
-      const footR = res.footR || ("ENGINE: " + chosen.reason.toUpperCase());
-      const svg = svgWrap(target.meta, PAL[mode], d, res.b, res.css || "", target.meta.height || 260, footL, footR);
-      const fname = target.meta.slug + "-" + mode + ".svg";
-      fs.writeFileSync(path.join(outDir, fname), svg, "utf8");
-      if (args.rotate) fs.writeFileSync(path.join(outDir, "active-" + mode + ".svg"), svg, "utf8");
-      written.push(fname);
+      const footR = res.footR || (fmt(d.totals.total) + " total · peak " + d.peak.count);
+      const svg = svgWrap(target.meta, p, d, res.b, res.css || "", target.meta.height || 260, footL, footR, { clean: useClean, headerExtra: res.headerExtra || "" });
+      if (writeNamed) {
+        const fname = target.meta.slug + "-" + mode + ".svg";
+        fs.writeFileSync(path.join(outDir, fname), svg, "utf8");
+        written.push(fname);
+      }
+      if (writeActive) {
+        const af = "active-" + mode + ".svg";
+        fs.writeFileSync(path.join(outDir, af), svg, "utf8");
+        if (!writeNamed) written.push(af);
+      }
     }
 
-    const darkOut = path.join(outDir, args.rotate ? "active-dark.svg" : written[0]);
-    const lightOut = path.join(outDir, args.rotate ? "active-light.svg" : written[1]);
+    const darkOut = path.join(outDir, writeActive ? "active-dark.svg" : written[0]);
+    const lightOut = path.join(outDir, writeActive ? "active-light.svg" : written[1]);
     writeOutput("active-theme", target.meta.slug);
+    writeOutput("active-palette", palName);
     writeOutput("reason", chosen.reason);
     writeOutput("svg-dark", darkOut);
     writeOutput("svg-light", lightOut);
     writeOutput("total", d.totals.total);
-    console.log("BUILD: OK | mode=" + (args.rotate ? "rotate" : "single") + " | theme=" + target.meta.slug + " | reason=" + chosen.reason + " | total=" + d.totals.total);
+    console.log("BUILD: OK | mode=" + (args.rotate ? "rotate" : "single") + " | theme=" + target.meta.slug + " | palette=" + palName + " | clean=" + useClean + " | reason=" + chosen.reason + " | total=" + d.totals.total);
     return;
   }
 
   let count = 0;
   for (const pl of plugins) {
+    const palName = pickPaletteName(pl.meta, paletteOverride, null);
     for (const mode of ["dark", "light"]) {
-      const res = pl.render(PAL[mode], d);
-      const svg = svgWrap(pl.meta, PAL[mode], d, res.b, res.css || "", pl.meta.height || 260, res.footL || "", res.footR || "");
+      const p = resolveTheme(palName, mode);
+      const res = pl.render(p, d);
+      const svg = svgWrap(pl.meta, p, d, res.b, res.css || "", pl.meta.height || 260, res.footL || "", res.footR || "", { clean: cleanMode, headerExtra: res.headerExtra || "" });
       fs.writeFileSync(path.join(outDir, pl.meta.slug + "-" + mode + ".svg"), svg, "utf8");
       count++;
     }
   }
   writeOutput("active-theme", "all");
+  writeOutput("active-palette", paletteOverride || "auto");
   writeOutput("reason", "all-plugins");
   writeOutput("total", d.totals.total);
   console.log("BUILD: OK | plugins=" + plugins.length + " | svgs=" + count + " | total=" + d.totals.total + " | streak=" + d.curStreak + "d | peak=" + d.peak.count + " (" + d.peak.date + ")");
 }
+
+function fmt(n) { return Number(n || 0).toLocaleString("en-US"); }
 
 main().catch((err) => { console.error("BUILD ERROR:", err.message || err); process.exit(1); });

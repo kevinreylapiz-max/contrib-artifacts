@@ -11,5 +11,6 @@
   "tags": [
     "flagships",
     "motion"
-  ]
+  ],
+  "palette": "pcb-emerald"
 }

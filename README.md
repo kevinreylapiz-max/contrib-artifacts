@@ -12,7 +12,7 @@ Built to keep developer profiles crisp, honest, and easy to customize: every plu
 
 ## Why This Exists
 - **Zero SMIL, pure CSS keyframes** with `prefers-reduced-motion: reduce` guards and normalized `pathLength="100"` traces.
-- **Strict dual-theme parity** across 13-token dark (`#080B12`) and light (`#F7F9FC`) palettes.
+- **8 curated dual-mode theme palettes** in `src/themes.mjs` — arcade neon, GitHub classic emerald, PCB solder mask, CRT phosphor, RPG parchment, Swiss editorial, neural violet, and AI systems lab.
 - **Automated verifier** checking balanced XML, `<clipPath>`, `transform-box`, font floors (`>= 11.5px`), divider clearance, and exact `Q1-Q4` data parity.
 - **Honest rotation engine** supporting `data-reactive`, `weekday-weekend`, `daily-cycle`, and `pinned` strategies.
 
@@ -36,7 +36,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: kevinreylapiz-max/contrib-artifacts@v1.0.0
+      - uses: kevinreylapiz-max/contrib-artifacts@v1.1.0
         with:
           owner: ${{ github.repository_owner }}
           mode: rotate
@@ -126,6 +126,20 @@ Then embed `active-dark.svg` / `active-light.svg` in your `README.md`:
 
 Browse all 21 verified dual-theme designs in the [Artifact Plugin Catalog](docs/CATALOG.md).
 
+## Built-In Theme Palettes
+Every plugin declares its own fitting dark/light palette in `meta.json`. Override globally anytime with `--palette <name>` or `palette:` in `action.yml`.
+
+| Preset | Default Designs | Style |
+| :--- | :--- | :--- |
+| `ai-systems-lab` | `16` | Deep slate, monotonic sky-cyan ramp, emerald peaks |
+| `github-classic` | `01, 04–10` | Classic GitHub emerald contribution scale |
+| `arcade-neon` | `17, 18` | Indigo cabinet, neon cyan, magenta & gold |
+| `pcb-emerald` | `12, 14` | FR-4 solder-mask green & copper-gold traces |
+| `phosphor-tty` | `03, 20` | CRT phosphor green & amber telemetry |
+| `rpg-parchment` | `19` | Obsidian/vellum, gold XP, arcane violet & emerald |
+| `swiss-editorial` | `02, 21` | Warm newsprint paper, stark ink & vermilion |
+| `neural-violet` | `11, 13, 15` | Deep tensor violet, cyan signals & mint highlights |
+
 ## Rotation Strategies (`profile-artifacts.config.json`)
 | Strategy | Behavior |
 | :--- | :--- |
@@ -148,7 +162,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) to pitch an idea or add a plugin under `p
 ## Stable v1.0 Contract
 - **Plugin interface:** `plugins/<slug>/meta.json` + `render.mjs` exporting `default function render(p, d)` returning `{ b, css, footL, footR }`.
 - **Config schema:** `profile-artifacts.config.json` (`strategy`, `defaultTheme`, `weekendTheme`, `standbyTheme`, `peakTheme`, `flagshipTheme`, `streakMilestone`, `enableStandbyOnZeroToday`, `cyclePool`).
-- **Live Showcase #1:** [kevinreylapiz-max](https://github.com/kevinreylapiz-max) runs `contrib-artifacts` daily via `github-actions[bot]` with `data-reactive` rotation and `KEEP_SNAPSHOT` enabled.
+- **Standalone & customizable:** Pass `palette: auto` (each design uses its own fitting theme), pick any preset (`github-classic`, `arcade-neon`, `ai-systems-lab`, etc.), and set `clean: "true"` + `active-only: "true"` to embed just one clean graph in your profile.
 - See [CHANGELOG.md](CHANGELOG.md) and [SECURITY.md](SECURITY.md) for release notes and pinning guidance.
 
 ## License

@@ -2,6 +2,12 @@
 
 All notable changes to **contrib-artifacts** follow Semantic Versioning starting at `v1.0.0`.
 
+## v1.1.0 - 2026-12-20 (Native Theme Presets & Active-Cell Contrast Fix)
+- Adds `src/themes.mjs` with 8 curated dual-mode dark/light palettes (`ai-systems-lab`, `github-classic`, `arcade-neon`, `pcb-emerald`, `phosphor-tty`, `rpg-parchment`, `swiss-editorial`, `neural-violet`) so every design uses colors that fit its style instead of sharing one fixed palette.
+- Assigns each plugin its native `"palette"` in `meta.json` and updates `scripts/verify.mjs` to validate hex purity per plugin preset.
+- Fixes `cellColor()` so `LV1` (low-count active days) never blends into idle `LV0` cells (`ai-systems-lab` uses a crisp monotonic opacity scale while preserving the 13-token palette).
+- Polishes `16-hybrid-telemetry-pulse` with a lighter signal trace halo, crisp active-cell borders, real-data footer copy, and a built-in `Less -> More | Peak` legend when rendered with `--clean`.
+- Adds `--palette`, `--clean`, and `--active-only` flags (and matching `action.yml` inputs) so profile repos can embed one clean graph without duplicate gallery SVGs.
 ## v1.0.0 - 2026-12-20 (Stable Contract Freeze)
 - Freezes the plugin contract: `plugins/<slug>/meta.json` and `render(p, d)` returning `{ b, css, footL, footR }`.
 - Freezes the `profile-artifacts.config.json` rotation schema (`data-reactive`, `weekday-weekend`, `daily-cycle`, `pinned`).

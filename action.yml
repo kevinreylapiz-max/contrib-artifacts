@@ -1,5 +1,5 @@
 name: "Contrib Artifacts"
-description: "Generate zero-SMIL, dual-theme GitHub contribution SVGs with bounds verification and theme rotation."
+description: "Generate zero-SMIL, dual-theme GitHub contribution SVGs with curated palettes, bounds verification, and theme rotation."
 author: "kevinreylapiz-max"
 branding:
   icon: "award"
@@ -20,6 +20,18 @@ inputs:
     description: "Optional explicit plugin slug override (e.g. 16-hybrid-telemetry-pulse)."
     required: false
     default: ""
+  palette:
+    description: "Color palette preset: auto (each plugin's native palette), ai-systems-lab, github-classic, arcade-neon, pcb-emerald, phosphor-tty, rpg-parchment, swiss-editorial, or neural-violet."
+    required: false
+    default: "auto"
+  clean:
+    description: "Set 'true' for minimal profile chrome (no gallery index prefix or tier pill; shows legend where supported)."
+    required: false
+    default: "false"
+  active-only:
+    description: "Set 'true' to write only active-dark.svg and active-light.svg."
+    required: false
+    default: "false"
   output-dir:
     description: "Directory in caller workspace where SVGs are written."
     required: false
@@ -40,6 +52,9 @@ outputs:
   active-theme:
     description: "Selected plugin slug or 'all'."
     value: ${{ steps.run_build.outputs.active-theme }}
+  active-palette:
+    description: "Selected palette preset name."
+    value: ${{ steps.run_build.outputs.active-palette }}
   reason:
     description: "Selection reason reported by the rotation engine."
     value: ${{ steps.run_build.outputs.reason }}
@@ -70,6 +85,9 @@ runs:
         INPUT_MODE: ${{ inputs.mode }}
         INPUT_STRATEGY: ${{ inputs.strategy }}
         INPUT_THEME: ${{ inputs.theme }}
+        INPUT_PALETTE: ${{ inputs.palette }}
+        INPUT_CLEAN: ${{ inputs.clean }}
+        INPUT_ACTIVE_ONLY: ${{ inputs.active-only }}
         INPUT_OUT: ${{ inputs.output-dir }}
         INPUT_DATA: ${{ inputs.data-file }}
         INPUT_CFG: ${{ inputs.config-file }}
@@ -78,17 +96,22 @@ runs:
       run: |
         ARGS=(--fetch-env --owner "$INPUT_OWNER" --out "$INPUT_OUT" --data "$INPUT_DATA")
         if [ -n "$INPUT_CFG" ]; then ARGS+=(--config "$INPUT_CFG"); fi
+        if [ -n "$INPUT_PALETTE" ] && [ "$INPUT_PALETTE" != "auto" ]; then ARGS+=(--palette "$INPUT_PALETTE"); fi
+        if [ "$INPUT_CLEAN" = "true" ]; then ARGS+=(--clean); fi
+        if [ "$INPUT_ACTIVE_ONLY" = "true" ]; then ARGS+=(--active-only); fi
+        VER_ARGS=(--dir "$INPUT_OUT" --fixture "$INPUT_DATA")
+        if [ -n "$INPUT_PALETTE" ] && [ "$INPUT_PALETTE" != "auto" ]; then VER_ARGS+=(--palette "$INPUT_PALETTE"); fi
         if [ "$INPUT_MODE" = "all" ]; then
           ARGS+=(--all)
           node "$ACTION_PATH/scripts/build.mjs" "${ARGS[@]}"
-          node "$ACTION_PATH/scripts/verify.mjs" --dir "$INPUT_OUT" --fixture "$INPUT_DATA"
+          node "$ACTION_PATH/scripts/verify.mjs" "${VER_ARGS[@]}"
         elif [ "$INPUT_MODE" = "plugin" ]; then
           ARGS+=(--plugin "$INPUT_THEME")
           node "$ACTION_PATH/scripts/build.mjs" "${ARGS[@]}"
-          node "$ACTION_PATH/scripts/verify.mjs" --dir "$INPUT_OUT" --fixture "$INPUT_DATA" --partial
+          node "$ACTION_PATH/scripts/verify.mjs" "${VER_ARGS[@]}" --partial
         else
           ARGS+=(--rotate --strategy "$INPUT_STRATEGY")
           if [ -n "$INPUT_THEME" ]; then ARGS+=(--theme "$INPUT_THEME"); fi
           node "$ACTION_PATH/scripts/build.mjs" "${ARGS[@]}"
-          node "$ACTION_PATH/scripts/verify.mjs" --dir "$INPUT_OUT" --fixture "$INPUT_DATA" --partial
+          node "$ACTION_PATH/scripts/verify.mjs" "${VER_ARGS[@]}" --partial
         fi
