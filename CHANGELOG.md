@@ -35,6 +35,11 @@ All notable changes to **contrib-artifacts** follow Semantic Versioning starting
 ## v0.1.0 - 2026-12-20
 - Initial open-source extraction: 16 dual-theme zero-SMIL SVG plugins, verifier gate, `data-reactive` rotator, composite `action.yml`, and CI workflow.
 
+## [1.3.1] - 2026-12-20
+
+- Fixed `ReferenceError: stars is not defined` in `src/core.mjs` caused by the v1.3.0 language patch overwriting the repository star accumulator.
+- Preserved full byte-weighted language collection (`bytes`, `pct`) alongside `repos` fallback.
+
 ## [1.3.0] - 2026-12-20
 
 - Added `22-live-engineering-dashboard` flagship plugin combining 52-week heatmap, activity mix, top languages, and rolling 20-week cadence sparkline with calm reduced-motion-safe CSS animations.
