@@ -4,7 +4,7 @@
 <rect x="1" y="1" width="918" height="278" rx="14" fill="#0A0716" stroke="#3B2B72" stroke-width="1.5"/>
 <rect x="14" y="12" width="892" height="256" rx="10" fill="#130D29" stroke="#3B2B72" stroke-width="1"/>
 <text x="30.0" y="36.0" fill="#FFF8EB" font-family="Inter,-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="700" text-anchor="start">18 · Contribution Breakout Grid</text>
-<text x="30.0" y="54.0" fill="#A78BFA" font-family="Inter,-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="500" text-anchor="start">Arcade Lab — Precomputed bounce physics clears active contribution bricks with tracking paddle</text>
+<text x="30.0" y="54.0" fill="#A78BFA" font-family="Inter,-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="500" text-anchor="start">Arcade — Precomputed bounce physics clears active contribution bricks with tracking paddle</text>
 <rect x="716" y="22" width="174.0" height="24" rx="12" fill="#1D143D" stroke="#FACC15" stroke-width="1"/>
 <text x="803.0" y="38.0" fill="#FACC15" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="700" text-anchor="middle">FLAGSHIPS  ·  MOTION</text>
 <line x1="28" y1="64" x2="892" y2="64" stroke="#3B2B72" stroke-width="1"/>

@@ -4,7 +4,7 @@
   "title": "Contribution Pac-Man Maze",
   "tier": "Flagships",
   "motion": true,
-  "origin": "Arcade Lab",
+  "origin": "Arcade",
   "desc": "Weighted BFS route clears active contribution pellets with lane-bound ghosts",
   "height": 280,
   "author": "kevinreylapiz-max",

@@ -1,10 +1,10 @@
 {
   "id": "12",
   "slug": "12-oscilloscope-trace",
-  "title": "Lab Oscilloscope Trace",
+  "title": "Oscilloscope Trace",
   "tier": "Analytical",
   "motion": true,
-  "origin": "Lab Instrument",
+  "origin": "Instrument",
   "desc": "Single normalized pathLength sweep over a real daily CRT graticule.",
   "height": 260,
   "author": "kevinreylapiz-max",

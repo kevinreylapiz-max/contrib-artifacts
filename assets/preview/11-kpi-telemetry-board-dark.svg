@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 260" width="920" height="260" role="img" aria-label="KPI Telemetry Status Board - Clean live metrics cards with crisp separators and subtle status pulse.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 260" width="920" height="260" role="img" aria-label="Metrics Overview Board - Clean live metrics cards with crisp separators and subtle status pulse.">
 <style>@keyframes led{0%,100%{opacity:1}50%{opacity:0.25}}.m{animation:led 2.6s ease-in-out infinite}@media (prefers-reduced-motion: reduce){.m,.ms{animation:none!important;stroke-dashoffset:0!important;opacity:1!important}}</style>
 <defs><clipPath id="clip-11"><rect x="28" y="66" width="864" height="156" rx="4"/></clipPath></defs>
 <rect x="1" y="1" width="918" height="258" rx="14" fill="#0C0A1A" stroke="#382F6E" stroke-width="1.5"/>
 <rect x="14" y="12" width="892" height="236" rx="10" fill="#14112B" stroke="#382F6E" stroke-width="1"/>
-<text x="30.0" y="36.0" fill="#F5F3FF" font-family="Inter,-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="700" text-anchor="start">11 · KPI Telemetry Status Board</text>
-<text x="30.0" y="54.0" fill="#A5A0CC" font-family="Inter,-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="500" text-anchor="start">Systems Monitor — Clean live metrics cards with crisp separators and subtle status pulse.</text>
+<text x="30.0" y="36.0" fill="#F5F3FF" font-family="Inter,-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="700" text-anchor="start">11 · Metrics Overview Board</text>
+<text x="30.0" y="54.0" fill="#A5A0CC" font-family="Inter,-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="500" text-anchor="start">Summary — Clean live metrics cards with crisp separators and subtle status pulse.</text>
 <rect x="708.4" y="22" width="181.6" height="24" rx="12" fill="#1D183D" stroke="#A78BFA" stroke-width="1"/>
 <text x="799.2" y="38.0" fill="#A78BFA" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="700" text-anchor="middle">ANALYTICAL  ·  MOTION</text>
 <line x1="28" y1="64" x2="892" y2="64" stroke="#382F6E" stroke-width="1"/>

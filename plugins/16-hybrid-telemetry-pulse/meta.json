@@ -1,11 +1,11 @@
 {
   "id": "16",
   "slug": "16-hybrid-telemetry-pulse",
-  "title": "AI Systems Lab Telemetry Pulse",
+  "title": "Contribution Activity",
   "tier": "Flagships",
   "motion": true,
-  "origin": "Recommended #1 Flagship",
-  "desc": "Dynamic grid + orthogonal peak trace on top + overflow-safe KPI strip.",
+  "origin": "Composite",
+  "desc": "Contribution heatmap with peak-day trace and summary metrics.",
   "height": 292,
   "author": "kevinreylapiz-max",
   "tags": [

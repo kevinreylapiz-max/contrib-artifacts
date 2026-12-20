@@ -93,7 +93,11 @@ test("16-hybrid-telemetry-pulse clean SVG omits gallery chrome and old dim fill"
   const rDark = renderAiLab(darkP, d);
   const sDark = svgWrap(aiLabMeta, darkP, d, rDark.b, rDark.css, aiLabMeta.height || 292, rDark.footL, rDark.footR, { clean: true, headerExtra: rDark.headerExtra });
   assert.equal(sDark.includes("#0C2438"), false);
-  assert.equal(sDark.includes("16 · AI Systems Lab"), false);
+  assert.equal(sDark.includes("16 · "), false);
+  assert.equal(/ai systems lab|recommended #1|overflow-safe|edition\s*0?5/i.test(sDark), false);
+  assert.ok(sDark.includes("Contribution Activity"));
+  assert.ok(sDark.includes("PAST YEAR"));
+  assert.ok(sDark.includes("synced daily"));
   assert.equal(sDark.includes("FLAGSHIPS"), false);
   assert.equal(sDark.includes("ZERO SMIL"), false);
   assert.equal(sDark.includes("<animate"), false);

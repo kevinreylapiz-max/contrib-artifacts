@@ -1,10 +1,10 @@
 {
   "id": "08",
   "slug": "08-weekly-velocity",
-  "title": "53-Week Velocity Histogram",
+  "title": "Weekly Velocity",
   "tier": "Telemetry",
   "motion": false,
-  "origin": "Analytical Telemetry",
+  "origin": "Analytics",
   "desc": "Weekly bar chart with 4-week rolling average and non-overlapping legend.",
   "height": 260,
   "author": "kevinreylapiz-max",

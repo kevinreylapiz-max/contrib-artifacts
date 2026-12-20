@@ -45,7 +45,7 @@ export default function render(p, d) {
   b += "</g>";
 
   const kpis = [
-    { l: "TOTAL YTD", v: fmt(d.totals.total), s: d.totals.restricted + " priv · " + d.totals.commits + " pub", c: p.cyan },
+    { l: "PAST YEAR", v: fmt(d.totals.total), s: d.totals.restricted + " priv · " + d.totals.commits + " pub", c: p.cyan },
     { l: "STREAK", v: d.curStreak + " days", s: "longest " + d.longestStreak + " days", c: p.green },
     { l: "ACTIVE DAYS", v: String(d.activeDays), s: Math.round((d.activeDays / Math.max(1, d.days.length)) * 100) + "% of year", c: p.indigo },
     { l: "PEAK DAY", v: String(d.peak.count), s: d.peak.date, c: p.green },
@@ -80,6 +80,6 @@ export default function render(p, d) {
     css,
     headerExtra,
     footL: d.login + " · " + d.span,
-    footR: "Peak " + d.peak.count + " on " + d.peak.date + " · auto-updated daily"
+    footR: "Peak " + d.peak.count + " on " + d.peak.date + " · synced daily"
   };
 }

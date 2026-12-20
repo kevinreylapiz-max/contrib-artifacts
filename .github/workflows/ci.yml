@@ -22,9 +22,12 @@ jobs:
           package-manager-cache: false
 
       - name: Check JS module syntax
-        run: find src scripts plugins -name '*.mjs' -print0 | xargs -0 -n1 node --check
+        run: find src scripts plugins tests -name '*.mjs' -print0 | xargs -0 -n1 node --check
 
-      - name: Build and verify all 16 plugins against demo fixture
+      - name: Run unit tests
+        run: npm test
+
+      - name: Build and verify all 21 plugins against demo fixture
         run: |
           node scripts/build.mjs --all --fixture fixtures/demo-contributions.json --out tmp-out
           node scripts/verify.mjs --dir tmp-out --fixture fixtures/demo-contributions.json
