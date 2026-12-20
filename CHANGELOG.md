@@ -34,3 +34,8 @@ All notable changes to **contrib-artifacts** follow Semantic Versioning starting
 
 ## v0.1.0 - 2026-12-20
 - Initial open-source extraction: 16 dual-theme zero-SMIL SVG plugins, verifier gate, `data-reactive` rotator, composite `action.yml`, and CI workflow.
+
+## [1.3.0] - 2026-12-20
+
+- Added `22-live-engineering-dashboard` flagship plugin combining 52-week heatmap, activity mix, top languages, and rolling 20-week cadence sparkline with calm reduced-motion-safe CSS animations.
+- Upgraded GraphQL language fetching in `src/core.mjs` to collect byte-weighted repository language sizes (`bytes`, `pct`) while keeping `repos` for backward compatibility.
