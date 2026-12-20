@@ -4,7 +4,7 @@
   "title": "Contribution Breakout Grid",
   "tier": "Flagships",
   "motion": true,
-  "origin": "Arcade Lab",
+  "origin": "Arcade",
   "desc": "Precomputed bounce physics clears active contribution bricks with tracking paddle",
   "height": 280,
   "author": "kevinreylapiz-max",

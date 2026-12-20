@@ -1,6 +1,6 @@
 # Artifact Plugin Catalog
 
-All **21 verified zero-SMIL plugins** rendered in their own native dark/light palettes from `fixtures/demo-contributions.json`.
+All **21 plugins** rendered in their own dark/light palettes from `fixtures/demo-contributions.json`.
 
 Override any design's colors anytime with `--palette <preset>` (`ai-systems-lab`, `github-classic`, `arcade-neon`, `pcb-emerald`, `phosphor-tty`, `rpg-parchment`, `swiss-editorial`, `neural-violet`).
 
@@ -8,14 +8,14 @@ Back to [README](../README.md).
 
 ## Foundations (4)
 
-### 01 · AI Lab Signal Heatmap (`01-signal-heatmap`)
+### 01 · Signal Heatmap (`01-signal-heatmap`)
 
-Dynamic 52-54 week calendar mapped to strict v5 luminance buckets. · `STATIC` · Palette: `github-classic` · Height `260px`
+Rolling 52-54 week contribution calendar with 5-step intensity scale. · `STATIC` · Palette: `github-classic` · Height `260px`
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/01-signal-heatmap-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/preview/01-signal-heatmap-light.svg" />
-  <img width="100%" src="../assets/preview/01-signal-heatmap-dark.svg" alt="AI Lab Signal Heatmap" />
+  <img width="100%" src="../assets/preview/01-signal-heatmap-dark.svg" alt="Signal Heatmap" />
 </picture>
 
 ### 02 · Precision Dot Matrix (`02-minimal-dot-matrix`)
@@ -50,54 +50,54 @@ Daily continuity strip with month markers and clean bar spacing. · `STATIC` · 
 
 ## Telemetry (5)
 
-### 05 · Weekday Cadence Bars (`05-weekday-cadence`)
+### 05 · Weekday Cadence (`05-weekday-cadence`)
 
 Output distribution across days of the week with share & active days. · `STATIC` · Palette: `github-classic` · Height `260px`
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/05-weekday-cadence-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/preview/05-weekday-cadence-light.svg" />
-  <img width="100%" src="../assets/preview/05-weekday-cadence-dark.svg" alt="Weekday Cadence Bars" />
+  <img width="100%" src="../assets/preview/05-weekday-cadence-dark.svg" alt="Weekday Cadence" />
 </picture>
 
-### 06 · YTD Cumulative Growth Curve (`06-cumulative-curve`)
+### 06 · Cumulative Growth Curve (`06-cumulative-curve`)
 
 Running contribution total across every week in the rolling window. · `STATIC` · Palette: `github-classic` · Height `260px`
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/06-cumulative-curve-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/preview/06-cumulative-curve-light.svg" />
-  <img width="100%" src="../assets/preview/06-cumulative-curve-dark.svg" alt="YTD Cumulative Growth Curve" />
+  <img width="100%" src="../assets/preview/06-cumulative-curve-dark.svg" alt="Cumulative Growth Curve" />
 </picture>
 
-### 07 · Contribution Mix Telemetry (`07-contribution-mix`)
+### 07 · Contribution Mix (`07-contribution-mix`)
 
 True-proportion breakdown of private, commit, PR, repo, and issue activity. · `STATIC` · Palette: `github-classic` · Height `260px`
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/07-contribution-mix-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/preview/07-contribution-mix-light.svg" />
-  <img width="100%" src="../assets/preview/07-contribution-mix-dark.svg" alt="Contribution Mix Telemetry" />
+  <img width="100%" src="../assets/preview/07-contribution-mix-dark.svg" alt="Contribution Mix" />
 </picture>
 
-### 08 · 53-Week Velocity Histogram (`08-weekly-velocity`)
+### 08 · Weekly Velocity (`08-weekly-velocity`)
 
 Weekly bar chart with 4-week rolling average and non-overlapping legend. · `STATIC` · Palette: `github-classic` · Height `260px`
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/08-weekly-velocity-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/preview/08-weekly-velocity-light.svg" />
-  <img width="100%" src="../assets/preview/08-weekly-velocity-dark.svg" alt="53-Week Velocity Histogram" />
+  <img width="100%" src="../assets/preview/08-weekly-velocity-dark.svg" alt="Weekly Velocity" />
 </picture>
 
-### 20 · System Boot-Log Terminal (`20-boot-log-terminal`)
+### 20 · Boot-Log Terminal (`20-boot-log-terminal`)
 
 Monospace kernel boot log summarizing live telemetry with 16-week velocity bars · `MOTION` · Palette: `phosphor-tty` · Height `280px`
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/20-boot-log-terminal-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/preview/20-boot-log-terminal-light.svg" />
-  <img width="100%" src="../assets/preview/20-boot-log-terminal-dark.svg" alt="System Boot-Log Terminal" />
+  <img width="100%" src="../assets/preview/20-boot-log-terminal-dark.svg" alt="Boot-Log Terminal" />
 </picture>
 
 ## Analytical (5)
@@ -122,34 +122,34 @@ Clean static terrain profile of daily intensity across the last 8 months. · `ST
   <img width="100%" src="../assets/preview/10-topographic-ridgeline-dark.svg" alt="Topographic Ridgeline" />
 </picture>
 
-### 11 · KPI Telemetry Status Board (`11-kpi-telemetry-board`)
+### 11 · Metrics Overview Board (`11-kpi-telemetry-board`)
 
 Clean live metrics cards with crisp separators and subtle status pulse. · `MOTION` · Palette: `neural-violet` · Height `260px`
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/11-kpi-telemetry-board-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/preview/11-kpi-telemetry-board-light.svg" />
-  <img width="100%" src="../assets/preview/11-kpi-telemetry-board-dark.svg" alt="KPI Telemetry Status Board" />
+  <img width="100%" src="../assets/preview/11-kpi-telemetry-board-dark.svg" alt="Metrics Overview Board" />
 </picture>
 
-### 12 · Lab Oscilloscope Trace (`12-oscilloscope-trace`)
+### 12 · Oscilloscope Trace (`12-oscilloscope-trace`)
 
 Single normalized pathLength sweep over a real daily CRT graticule. · `MOTION` · Palette: `pcb-emerald` · Height `260px`
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/12-oscilloscope-trace-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/preview/12-oscilloscope-trace-light.svg" />
-  <img width="100%" src="../assets/preview/12-oscilloscope-trace-dark.svg" alt="Lab Oscilloscope Trace" />
+  <img width="100%" src="../assets/preview/12-oscilloscope-trace-dark.svg" alt="Oscilloscope Trace" />
 </picture>
 
-### 21 · Brutalist Editorial Dispatch (`21-brutalist-dispatch`)
+### 21 · Editorial Dispatch (`21-brutalist-dispatch`)
 
 Swiss wire-sheet layout with hero totals, quarterly ledger, and weekly cadence barcode · `STATIC` · Palette: `swiss-editorial` · Height `280px`
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/21-brutalist-dispatch-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/preview/21-brutalist-dispatch-light.svg" />
-  <img width="100%" src="../assets/preview/21-brutalist-dispatch-dark.svg" alt="Brutalist Editorial Dispatch" />
+  <img width="100%" src="../assets/preview/21-brutalist-dispatch-dark.svg" alt="Editorial Dispatch" />
 </picture>
 
 ## Flagships (7)
@@ -164,14 +164,14 @@ Gap-free centered 27x7 oblique extrusion with clamped peaks & glow caps. · `MOT
   <img width="100%" src="../assets/preview/13-isometric-skyline-dark.svg" alt="Centered Isometric Skyline" />
 </picture>
 
-### 14 · PCB Circuit Signal Trace (`14-pcb-circuit-trace`)
+### 14 · PCB Circuit Trace (`14-pcb-circuit-trace`)
 
 Orthogonal Manhattan bus routed ON TOP of each week peak cell. · `MOTION` · Palette: `pcb-emerald` · Height `260px`
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/14-pcb-circuit-trace-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/preview/14-pcb-circuit-trace-light.svg" />
-  <img width="100%" src="../assets/preview/14-pcb-circuit-trace-dark.svg" alt="PCB Circuit Signal Trace" />
+  <img width="100%" src="../assets/preview/14-pcb-circuit-trace-dark.svg" alt="PCB Circuit Trace" />
 </picture>
 
 ### 15 · Neural Weight Network (`15-neural-weight-network`)
@@ -184,14 +184,14 @@ Orthogonal Manhattan bus routed ON TOP of each week peak cell. · `MOTION` · Pa
   <img width="100%" src="../assets/preview/15-neural-weight-network-dark.svg" alt="Neural Weight Network" />
 </picture>
 
-### 16 · AI Systems Lab Telemetry Pulse (`16-hybrid-telemetry-pulse`)
+### 16 · Contribution Activity (`16-hybrid-telemetry-pulse`)
 
-Dynamic grid + orthogonal peak trace on top + overflow-safe KPI strip. · `MOTION` · Palette: `ai-systems-lab` · Height `292px`
+Contribution heatmap with peak-day trace and summary metrics. · `MOTION` · Palette: `ai-systems-lab` · Height `292px`
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/16-hybrid-telemetry-pulse-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/preview/16-hybrid-telemetry-pulse-light.svg" />
-  <img width="100%" src="../assets/preview/16-hybrid-telemetry-pulse-dark.svg" alt="AI Systems Lab Telemetry Pulse" />
+  <img width="100%" src="../assets/preview/16-hybrid-telemetry-pulse-dark.svg" alt="Contribution Activity" />
 </picture>
 
 ### 17 · Contribution Pac-Man Maze (`17-pacman-maze`)

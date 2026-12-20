@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 280" width="920" height="280" role="img" aria-label="System Boot-Log Terminal - Monospace kernel boot log summarizing live telemetry with 16-week velocity bars">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 280" width="920" height="280" role="img" aria-label="Boot-Log Terminal - Monospace kernel boot log summarizing live telemetry with 16-week velocity bars">
 <style>@keyframes blinkCur{0%,48%{opacity:1}50%,100%{opacity:0}}@keyframes liveDot{0%,100%{opacity:0.45}50%{opacity:1}}.term-cur{animation:blinkCur 1.1s step-end infinite}.term-dot{animation:liveDot 2.2s ease-in-out infinite}@media (prefers-reduced-motion: reduce){.m,.ms{animation:none!important;stroke-dashoffset:0!important;opacity:1!important}}</style>
 <defs><clipPath id="clip-20"><rect x="28" y="66" width="864" height="176" rx="4"/></clipPath></defs>
 <rect x="1" y="1" width="918" height="278" rx="14" fill="#F4F7F3" stroke="#B4C7B1" stroke-width="1.5"/>
 <rect x="14" y="12" width="892" height="256" rx="10" fill="#FFFFFF" stroke="#B4C7B1" stroke-width="1"/>
-<text x="30.0" y="36.0" fill="#0D1F11" font-family="Inter,-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="700" text-anchor="start">20 · System Boot-Log Terminal</text>
-<text x="30.0" y="54.0" fill="#3F6447" font-family="Inter,-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="500" text-anchor="start">Creative Pack — Monospace kernel boot log summarizing live telemetry with 16-week velocity bars</text>
+<text x="30.0" y="36.0" fill="#0D1F11" font-family="Inter,-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="700" text-anchor="start">20 · Boot-Log Terminal</text>
+<text x="30.0" y="54.0" fill="#3F6447" font-family="Inter,-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="500" text-anchor="start">Terminal — Monospace kernel boot log summarizing live telemetry with 16-week velocity bars</text>
 <rect x="716" y="22" width="174.0" height="24" rx="12" fill="#E7EFE6" stroke="#15803D" stroke-width="1"/>
 <text x="803.0" y="38.0" fill="#15803D" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="700" text-anchor="middle">TELEMETRY  ·  MOTION</text>
 <line x1="28" y1="64" x2="892" y2="64" stroke="#B4C7B1" stroke-width="1"/>

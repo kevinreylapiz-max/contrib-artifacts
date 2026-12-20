@@ -65,7 +65,7 @@ export function selectTheme(config, derived, opts = {}) {
     return { slug: fallback(cfg.flagshipTheme), strategy: "data-reactive", reason: "streak-" + derived.curStreak + "d" };
   }
   if (isWeekend) {
-    return { slug: fallback(cfg.weekendTheme), strategy: "data-reactive", reason: "weekend-showcase" };
+    return { slug: fallback(cfg.weekendTheme), strategy: "data-reactive", reason: "weekend-theme" };
   }
   return { slug: fallback(cfg.defaultTheme), strategy: "data-reactive", reason: "default-active" };
 }

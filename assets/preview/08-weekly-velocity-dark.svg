@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 260" width="920" height="260" role="img" aria-label="53-Week Velocity Histogram - Weekly bar chart with 4-week rolling average and non-overlapping legend.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 260" width="920" height="260" role="img" aria-label="Weekly Velocity - Weekly bar chart with 4-week rolling average and non-overlapping legend.">
 <defs><clipPath id="clip-08"><rect x="28" y="66" width="864" height="156" rx="4"/></clipPath></defs>
 <rect x="1" y="1" width="918" height="258" rx="14" fill="#0D1117" stroke="#30363D" stroke-width="1.5"/>
 <rect x="14" y="12" width="892" height="236" rx="10" fill="#161B22" stroke="#30363D" stroke-width="1"/>
-<text x="30.0" y="36.0" fill="#F0F6FC" font-family="Inter,-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="700" text-anchor="start">08 · 53-Week Velocity Histogram</text>
-<text x="30.0" y="54.0" fill="#8B949E" font-family="Inter,-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="500" text-anchor="start">Analytical Telemetry — Weekly bar chart with 4-week rolling average and non-overlapping legend.</text>
+<text x="30.0" y="36.0" fill="#F0F6FC" font-family="Inter,-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="700" text-anchor="start">08 · Weekly Velocity</text>
+<text x="30.0" y="54.0" fill="#8B949E" font-family="Inter,-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="500" text-anchor="start">Analytics — Weekly bar chart with 4-week rolling average and non-overlapping legend.</text>
 <rect x="716" y="22" width="174.0" height="24" rx="12" fill="#1F242C" stroke="#39D353" stroke-width="1"/>
 <text x="803.0" y="38.0" fill="#39D353" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="700" text-anchor="middle">TELEMETRY  ·  STATIC</text>
 <line x1="28" y1="64" x2="892" y2="64" stroke="#30363D" stroke-width="1"/>

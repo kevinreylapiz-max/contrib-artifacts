@@ -1,10 +1,10 @@
 {
   "id": "14",
   "slug": "14-pcb-circuit-trace",
-  "title": "PCB Circuit Signal Trace",
+  "title": "PCB Circuit Trace",
   "tier": "Flagships",
   "motion": true,
-  "origin": "Hardware Aesthetic",
+  "origin": "Hardware",
   "desc": "Orthogonal Manhattan bus routed ON TOP of each week peak cell.",
   "height": 260,
   "author": "kevinreylapiz-max",

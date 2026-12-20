@@ -7,12 +7,12 @@ Built to keep developer profiles crisp, honest, and easy to customize: every plu
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/preview/16-hybrid-telemetry-pulse-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="assets/preview/16-hybrid-telemetry-pulse-light.svg" />
-  <img width="100%" src="assets/preview/16-hybrid-telemetry-pulse-dark.svg" alt="AI Systems Lab Telemetry Pulse" />
+  <img width="100%" src="assets/preview/16-hybrid-telemetry-pulse-dark.svg" alt="Contribution Activity" />
 </picture>
 
 ## Why This Exists
 - **Zero SMIL, pure CSS keyframes** with `prefers-reduced-motion: reduce` guards and normalized `pathLength="100"` traces.
-- **8 curated dual-mode theme palettes** in `src/themes.mjs` — arcade neon, GitHub classic emerald, PCB solder mask, CRT phosphor, RPG parchment, Swiss editorial, neural violet, and AI systems lab.
+- **8 curated dual-mode theme palettes** in `src/themes.mjs` — arcade neon, GitHub classic emerald, PCB solder mask, CRT phosphor, RPG parchment, Swiss editorial, neural violet, and slate cyan.
 - **Automated verifier** checking balanced XML, `<clipPath>`, `transform-box`, font floors (`>= 11.5px`), divider clearance, and exact `Q1-Q4` data parity.
 - **Honest rotation engine** supporting `data-reactive`, `weekday-weekend`, `daily-cycle`, and `pinned` strategies.
 
@@ -36,7 +36,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: kevinreylapiz-max/contrib-artifacts@v1.1.0
+      - uses: kevinreylapiz-max/contrib-artifacts@v1.2.0
         with:
           owner: ${{ github.repository_owner }}
           mode: rotate

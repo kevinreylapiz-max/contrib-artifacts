@@ -1,6 +1,6 @@
 export const THEMES = {
   "ai-systems-lab": {
-    label: "AI Systems Lab",
+    label: "Slate Cyan",
     dark: {
       bg: "#080B12", panel: "#0E1420", card: "#141C2B", grid: "#1B2436",
       border: "#222E44", borderHi: "#334566", ink: "#F0F6FC", ink2: "#C6D3E3",

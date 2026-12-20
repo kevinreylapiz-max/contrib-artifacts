@@ -2,6 +2,11 @@
 
 All notable changes to **contrib-artifacts** follow Semantic Versioning starting at `v1.0.0`.
 
+## v1.2.0 - 2026-12-20 (Clean Labels & CI Unit Tests)
+- Replaces internal/template plugin titles, origins, and descriptions (including `16-hybrid-telemetry-pulse` -> `Contribution Activity` with clean `aria-label` text).
+- Renames `ai-systems-lab` display label to `Slate Cyan` while keeping the preset key backwards-compatible.
+- Updates `16-hybrid-telemetry-pulse` metric label to `PAST YEAR` (accurate for rolling 365-day windows) and footer copy to `synced daily`.
+- Updates CI workflow to run `npm test` and reflect all 21 plugins.
 ## v1.1.0 - 2026-12-20 (Native Theme Presets & Active-Cell Contrast Fix)
 - Adds `src/themes.mjs` with 8 curated dual-mode dark/light palettes (`ai-systems-lab`, `github-classic`, `arcade-neon`, `pcb-emerald`, `phosphor-tty`, `rpg-parchment`, `swiss-editorial`, `neural-violet`) so every design uses colors that fit its style instead of sharing one fixed palette.
 - Assigns each plugin its native `"palette"` in `meta.json` and updates `scripts/verify.mjs` to validate hex purity per plugin preset.
