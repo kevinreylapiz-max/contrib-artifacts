@@ -1,0 +1,15 @@
+{
+  "id": "10",
+  "slug": "10-topographic-ridgeline",
+  "title": "Topographic Ridgeline",
+  "tier": "Analytical",
+  "motion": false,
+  "origin": "Elevation View",
+  "desc": "Clean static terrain profile of daily intensity across the last 8 months.",
+  "height": 260,
+  "author": "kevinreylapiz-max",
+  "tags": [
+    "analytical",
+    "static"
+  ]
+}

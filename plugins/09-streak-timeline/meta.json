@@ -1,0 +1,15 @@
+{
+  "id": "09",
+  "slug": "09-streak-timeline",
+  "title": "Streak & Spike Timeline",
+  "tier": "Analytical",
+  "motion": false,
+  "origin": "Cadence History",
+  "desc": "Chronological continuous coding runs with clamped peak & month axis.",
+  "height": 260,
+  "author": "kevinreylapiz-max",
+  "tags": [
+    "analytical",
+    "static"
+  ]
+}

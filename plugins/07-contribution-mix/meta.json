@@ -1,0 +1,15 @@
+{
+  "id": "07",
+  "slug": "07-contribution-mix",
+  "title": "Contribution Mix Telemetry",
+  "tier": "Telemetry",
+  "motion": false,
+  "origin": "Client Trust Breakdown",
+  "desc": "True-proportion breakdown of private, commit, PR, repo, and issue activity.",
+  "height": 260,
+  "author": "kevinreylapiz-max",
+  "tags": [
+    "telemetry",
+    "static"
+  ]
+}

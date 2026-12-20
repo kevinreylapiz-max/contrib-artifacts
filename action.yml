@@ -1,0 +1,94 @@
+name: "Contrib Artifacts"
+description: "Generate zero-SMIL, dual-theme GitHub contribution SVGs with bounds verification and theme rotation."
+author: "kevinreylapiz-max"
+branding:
+  icon: "award"
+  color: "green"
+inputs:
+  owner:
+    description: "GitHub username to fetch contribution stats for."
+    required: true
+  mode:
+    description: "Build mode: rotate (single active pair), plugin (explicit slug), or all (full gallery)."
+    required: false
+    default: "rotate"
+  strategy:
+    description: "Rotation strategy: data-reactive, weekday-weekend, daily-cycle, or pinned."
+    required: false
+    default: "data-reactive"
+  theme:
+    description: "Optional explicit plugin slug override (e.g. 16-hybrid-telemetry-pulse)."
+    required: false
+    default: ""
+  output-dir:
+    description: "Directory in caller workspace where SVGs are written."
+    required: false
+    default: "assets/contrib"
+  data-file:
+    description: "Optional snapshot JSON path for KEEP_SNAPSHOT fallback."
+    required: false
+    default: "data/contributions.json"
+  config-file:
+    description: "Optional path to profile-artifacts.config.json."
+    required: false
+    default: ""
+  token:
+    description: "Optional PAT with read:user scope for private contribution counts."
+    required: false
+    default: ""
+outputs:
+  active-theme:
+    description: "Selected plugin slug or 'all'."
+    value: ${{ steps.run_build.outputs.active-theme }}
+  reason:
+    description: "Selection reason reported by the rotation engine."
+    value: ${{ steps.run_build.outputs.reason }}
+  svg-dark:
+    description: "Path to generated dark-mode SVG."
+    value: ${{ steps.run_build.outputs.svg-dark }}
+  svg-light:
+    description: "Path to generated light-mode SVG."
+    value: ${{ steps.run_build.outputs.svg-light }}
+  total:
+    description: "Total contribution count rendered."
+    value: ${{ steps.run_build.outputs.total }}
+runs:
+  using: "composite"
+  steps:
+    - name: Setup Node.js 24
+      uses: actions/setup-node@v7
+      with:
+        node-version: "24"
+        package-manager-cache: false
+
+    - name: Generate and verify contribution artifacts
+      id: run_build
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        INPUT_OWNER: ${{ inputs.owner }}
+        INPUT_MODE: ${{ inputs.mode }}
+        INPUT_STRATEGY: ${{ inputs.strategy }}
+        INPUT_THEME: ${{ inputs.theme }}
+        INPUT_OUT: ${{ inputs.output-dir }}
+        INPUT_DATA: ${{ inputs.data-file }}
+        INPUT_CFG: ${{ inputs.config-file }}
+        GH_STATS_TOKEN: ${{ inputs.token }}
+        GITHUB_TOKEN: ${{ github.token }}
+      run: |
+        ARGS=(--fetch-env --owner "$INPUT_OWNER" --out "$INPUT_OUT" --data "$INPUT_DATA")
+        if [ -n "$INPUT_CFG" ]; then ARGS+=(--config "$INPUT_CFG"); fi
+        if [ "$INPUT_MODE" = "all" ]; then
+          ARGS+=(--all)
+          node "$ACTION_PATH/scripts/build.mjs" "${ARGS[@]}"
+          node "$ACTION_PATH/scripts/verify.mjs" --dir "$INPUT_OUT" --fixture "$INPUT_DATA"
+        elif [ "$INPUT_MODE" = "plugin" ]; then
+          ARGS+=(--plugin "$INPUT_THEME")
+          node "$ACTION_PATH/scripts/build.mjs" "${ARGS[@]}"
+          node "$ACTION_PATH/scripts/verify.mjs" --dir "$INPUT_OUT" --fixture "$INPUT_DATA" --partial
+        else
+          ARGS+=(--rotate --strategy "$INPUT_STRATEGY")
+          if [ -n "$INPUT_THEME" ]; then ARGS+=(--theme "$INPUT_THEME"); fi
+          node "$ACTION_PATH/scripts/build.mjs" "${ARGS[@]}"
+          node "$ACTION_PATH/scripts/verify.mjs" --dir "$INPUT_OUT" --fixture "$INPUT_DATA" --partial
+        fi

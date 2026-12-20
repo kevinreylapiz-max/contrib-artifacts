@@ -1,0 +1,15 @@
+{
+  "id": "11",
+  "slug": "11-kpi-telemetry-board",
+  "title": "KPI Telemetry Status Board",
+  "tier": "Analytical",
+  "motion": true,
+  "origin": "Systems Monitor",
+  "desc": "Clean live metrics cards with crisp separators and subtle status pulse.",
+  "height": 260,
+  "author": "kevinreylapiz-max",
+  "tags": [
+    "analytical",
+    "motion"
+  ]
+}

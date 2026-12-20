@@ -1,0 +1,15 @@
+{
+  "id": "06",
+  "slug": "06-cumulative-curve",
+  "title": "YTD Cumulative Growth Curve",
+  "tier": "Telemetry",
+  "motion": false,
+  "origin": "Analytical Telemetry",
+  "desc": "Running contribution total across every week in the rolling window.",
+  "height": 260,
+  "author": "kevinreylapiz-max",
+  "tags": [
+    "telemetry",
+    "static"
+  ]
+}

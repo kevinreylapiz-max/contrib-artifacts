@@ -1,0 +1,15 @@
+{
+  "id": "13",
+  "slug": "13-isometric-skyline",
+  "title": "Centered Isometric Skyline",
+  "tier": "Flagships",
+  "motion": true,
+  "origin": "3D Projection",
+  "desc": "Gap-free centered 27x7 oblique extrusion with clamped peaks & glow caps.",
+  "height": 260,
+  "author": "kevinreylapiz-max",
+  "tags": [
+    "flagships",
+    "motion"
+  ]
+}

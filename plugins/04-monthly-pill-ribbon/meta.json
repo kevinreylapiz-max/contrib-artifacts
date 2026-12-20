@@ -1,0 +1,15 @@
+{
+  "id": "04",
+  "slug": "04-monthly-pill-ribbon",
+  "title": "Monthly Aggregate Ribbon",
+  "tier": "Foundations",
+  "motion": false,
+  "origin": "Aggregate View",
+  "desc": "13 capsule gauges strictly clamped with unique month labels.",
+  "height": 260,
+  "author": "kevinreylapiz-max",
+  "tags": [
+    "foundations",
+    "static"
+  ]
+}

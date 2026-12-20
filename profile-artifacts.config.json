@@ -1,0 +1,18 @@
+{
+  "strategy": "data-reactive",
+  "defaultTheme": "16-hybrid-telemetry-pulse",
+  "weekendTheme": "13-isometric-skyline",
+  "standbyTheme": "02-minimal-dot-matrix",
+  "peakTheme": "14-pcb-circuit-trace",
+  "flagshipTheme": "16-hybrid-telemetry-pulse",
+  "streakMilestone": 30,
+  "enableStandbyOnZeroToday": true,
+  "cyclePool": [
+    "16-hybrid-telemetry-pulse",
+    "14-pcb-circuit-trace",
+    "15-neural-weight-network",
+    "13-isometric-skyline",
+    "12-oscilloscope-trace",
+    "06-cumulative-curve"
+  ]
+}

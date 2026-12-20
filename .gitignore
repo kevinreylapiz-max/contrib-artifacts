@@ -1,0 +1,8 @@
+node_modules/
+tmp-out/
+tmp-rot/
+tmp_*.mjs
+.DS_Store
+Thumbs.db
+.env
+*.log

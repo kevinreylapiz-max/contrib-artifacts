@@ -1,0 +1,15 @@
+{
+  "name": "contrib-artifacts",
+  "version": "0.1.0",
+  "description": "Zero-SMIL, dual-theme GitHub contribution SVG plugin engine, bounds verifier, and theme rotator.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs --all --fixture fixtures/demo-contributions.json --out assets/preview",
+    "rotate": "node scripts/rotate.mjs --config profile-artifacts.config.json --fixture fixtures/demo-contributions.json",
+    "verify": "node scripts/verify.mjs --dir assets/preview --fixture fixtures/demo-contributions.json"
+  }
+}

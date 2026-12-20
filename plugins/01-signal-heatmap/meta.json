@@ -1,0 +1,15 @@
+{
+  "id": "01",
+  "slug": "01-signal-heatmap",
+  "title": "AI Lab Signal Heatmap",
+  "tier": "Foundations",
+  "motion": false,
+  "origin": "Native Baseline",
+  "desc": "Dynamic 52-54 week calendar mapped to strict v5 luminance buckets.",
+  "height": 260,
+  "author": "kevinreylapiz-max",
+  "tags": [
+    "foundations",
+    "static"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "16",
+  "slug": "16-hybrid-telemetry-pulse",
+  "title": "AI Systems Lab Telemetry Pulse",
+  "tier": "Flagships",
+  "motion": true,
+  "origin": "Recommended #1 Flagship",
+  "desc": "Dynamic grid + orthogonal peak trace on top + overflow-safe KPI strip.",
+  "height": 292,
+  "author": "kevinreylapiz-max",
+  "tags": [
+    "flagships",
+    "motion"
+  ]
+}

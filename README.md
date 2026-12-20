@@ -1,0 +1,110 @@
+# contrib-artifacts
+
+Zero-SMIL, dual-theme GitHub contribution SVG **plugin engine**, **bounds verifier**, and **theme rotator**.
+
+Built to keep developer profiles crisp, honest, and easy to customize: every plugin renders strict dark & light SVGs from live GitHub GraphQL data, passes automated XML/bounds/`clipPath`/`pathLength` checks, and rotates cleanly via `github-actions[bot]` (including an optional **Standby / Rest Day** mode when today's count is `0`).
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/preview/16-hybrid-telemetry-pulse-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/preview/16-hybrid-telemetry-pulse-light.svg" />
+  <img width="100%" src="assets/preview/16-hybrid-telemetry-pulse-dark.svg" alt="AI Systems Lab Telemetry Pulse" />
+</picture>
+
+## Why This Exists
+- **Zero SMIL, pure CSS keyframes** with `prefers-reduced-motion: reduce` guards and normalized `pathLength="100"` traces.
+- **Strict dual-theme parity** across 13-token dark (`#080B12`) and light (`#F7F9FC`) palettes.
+- **Automated verifier** checking balanced XML, `<clipPath>`, `transform-box`, font floors (`>= 11.5px`), divider clearance, and exact `Q1-Q4` data parity.
+- **Honest rotation engine** supporting `data-reactive`, `weekday-weekend`, `daily-cycle`, and `pinned` strategies.
+
+## Quick Start (2 Minutes)
+
+Create `.github/workflows/contrib-artifacts.yml` in your profile repo (replace the tag with a verified release tag or full commit SHA for supply-chain safety):
+
+```yaml
+name: Refresh Contrib Artifacts
+
+on:
+  schedule:
+    - cron: "17 2 * * *" # odd minute off-peak; public repos disable schedules after 60 days idle
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: kevinreylapiz-max/contrib-artifacts@v0.1.0
+        with:
+          owner: ${{ github.repository_owner }}
+          mode: rotate
+          strategy: data-reactive
+          output-dir: assets/contrib
+          data-file: data/contributions.json
+          # Optional: add GH_STATS_TOKEN (classic PAT, read:user) if GITHUB_TOKEN omits private counts
+          token: ${{ secrets.GH_STATS_TOKEN }}
+      - name: Commit updated SVGs (bot author)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/contrib data/contributions.json
+          git diff --cached --quiet || git commit -m "chore(artifacts): refresh contribution SVG"
+          git push
+```
+
+Then embed `active-dark.svg` / `active-light.svg` in your `README.md`:
+
+```html
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/contrib/active-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/contrib/active-light.svg" />
+  <img width="100%" src="assets/contrib/active-dark.svg" alt="Contribution Activity" />
+</picture>
+```
+
+> **Note on schedules:** GitHub Actions `schedule` triggers are best-effort and auto-disable on public repositories after 60 days with no repository activity. Always keep `workflow_dispatch:` enabled.
+
+## Featured Previews (Rendered from Synthetic Demo Fixture)
+
+### 13 · Centered Isometric Skyline
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/preview/13-isometric-skyline-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/preview/13-isometric-skyline-light.svg" />
+  <img width="100%" src="assets/preview/13-isometric-skyline-dark.svg" alt="Centered Isometric Skyline" />
+</picture>
+
+### 14 · PCB Circuit Signal Trace
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/preview/14-pcb-circuit-trace-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/preview/14-pcb-circuit-trace-light.svg" />
+  <img width="100%" src="assets/preview/14-pcb-circuit-trace-dark.svg" alt="PCB Circuit Signal Trace" />
+</picture>
+
+### 15 · Neural Weight Network
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/preview/15-neural-weight-network-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/preview/15-neural-weight-network-light.svg" />
+  <img width="100%" src="assets/preview/15-neural-weight-network-dark.svg" alt="Neural Weight Network" />
+</picture>
+
+## Rotation Strategies (`profile-artifacts.config.json`)
+| Strategy | Behavior |
+| :--- | :--- |
+| `data-reactive` | Peak day -> `peakTheme`, zero commits today -> `standbyTheme`, streak milestone -> `flagshipTheme`, weekend -> `weekendTheme`, else `defaultTheme`. |
+| `weekday-weekend` | Uses `defaultTheme` Mon-Fri and `weekendTheme` Sat-Sun (UTC). |
+| `daily-cycle` | Deterministically rotates through `cyclePool` by UTC day of year. |
+| `pinned` | Always renders `defaultTheme`. |
+
+## Local Development
+```bash
+npm run build
+npm run verify
+npm run rotate
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) to pitch an idea or add a plugin under `plugins/<slug>/`.
+
+## License
+[MIT](LICENSE)

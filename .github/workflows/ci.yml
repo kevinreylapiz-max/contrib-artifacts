@@ -1,0 +1,47 @@
+name: CI Verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+
+      - name: Check JS module syntax
+        run: find src scripts plugins -name '*.mjs' -print0 | xargs -0 -n1 node --check
+
+      - name: Build and verify all 16 plugins against demo fixture
+        run: |
+          node scripts/build.mjs --all --fixture fixtures/demo-contributions.json --out tmp-out
+          node scripts/verify.mjs --dir tmp-out --fixture fixtures/demo-contributions.json
+
+      - name: Test rotation engine (data-reactive, weekday-weekend, daily-cycle)
+        run: |
+          node scripts/build.mjs --rotate --strategy data-reactive --config profile-artifacts.config.json --fixture fixtures/demo-contributions.json --out tmp-rot
+          node scripts/verify.mjs --dir tmp-rot --fixture fixtures/demo-contributions.json --partial
+          node scripts/rotate.mjs --strategy weekday-weekend --config profile-artifacts.config.json --fixture fixtures/demo-contributions.json
+          node scripts/rotate.mjs --strategy daily-cycle --config profile-artifacts.config.json --fixture fixtures/demo-contributions.json
+
+      - name: Parse generated SVGs with strict XML parser
+        shell: pwsh
+        run: |
+          $files = @(Get-ChildItem -Path tmp-out, tmp-rot -Filter "*.svg" -File)
+          foreach ($f in $files) {
+            $doc = New-Object System.Xml.XmlDocument
+            $doc.LoadXml([System.IO.File]::ReadAllText($f.FullName))
+          }
+          Write-Host "Strict XML parse OK: $($files.Count) SVGs"

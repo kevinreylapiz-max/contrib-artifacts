@@ -1,0 +1,15 @@
+{
+  "id": "02",
+  "slug": "02-minimal-dot-matrix",
+  "title": "Precision Dot Matrix",
+  "tier": "Foundations",
+  "motion": false,
+  "origin": "Precision Blueprint",
+  "desc": "Sqrt-scaled circles aligned identically to calendar month ticks.",
+  "height": 260,
+  "author": "kevinreylapiz-max",
+  "tags": [
+    "foundations",
+    "static"
+  ]
+}

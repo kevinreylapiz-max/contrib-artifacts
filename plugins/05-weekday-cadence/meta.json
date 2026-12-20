@@ -1,0 +1,15 @@
+{
+  "id": "05",
+  "slug": "05-weekday-cadence",
+  "title": "Weekday Cadence Bars",
+  "tier": "Telemetry",
+  "motion": false,
+  "origin": "Analytical Telemetry",
+  "desc": "Output distribution across days of the week with share & active days.",
+  "height": 260,
+  "author": "kevinreylapiz-max",
+  "tags": [
+    "telemetry",
+    "static"
+  ]
+}

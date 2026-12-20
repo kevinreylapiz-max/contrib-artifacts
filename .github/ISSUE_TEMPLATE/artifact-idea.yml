@@ -1,0 +1,52 @@
+name: Artifact / Theme Idea
+description: Pitch a new contribution graph visual, theme pack, or rotation trigger (no code required).
+title: "[Idea]: "
+labels: ["artifact-idea"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for pitching an idea! Pure CSS / SVG plugins with dark & light theme parity work best on GitHub Markdown.
+  - type: input
+    id: artifact_name
+    attributes:
+      label: Artifact Name
+      placeholder: e.g. Retro Arcade Pac-Man, Boot-Log Terminal, Seasonal Biome
+    validations:
+      required: true
+  - type: dropdown
+    id: tier
+    attributes:
+      label: Category / Tier
+      options:
+        - Foundations (clean static calendar or aggregate)
+        - Telemetry (metrics, velocity, streaks)
+        - Analytical (timelines, traces, dashboards)
+        - Flagships (high-craft motion or creative/arcade theme)
+    validations:
+      required: true
+  - type: dropdown
+    id: motion
+    attributes:
+      label: Motion Style
+      options:
+        - Static (zero animation)
+        - Subtle CSS motion (prefers-reduced-motion safe)
+        - Precomputed path/physics SVG animation (no JS)
+    validations:
+      required: true
+  - type: textarea
+    id: concept
+    attributes:
+      label: How should it visualize GitHub contribution data?
+      description: Describe how real counts, streaks, peaks, or quiet days drive the visual.
+      placeholder: Active cells become pellets; peak day triggers power mode...
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Quick checklist
+      options:
+        - label: I searched existing issues to avoid duplicates.
+          required: true
