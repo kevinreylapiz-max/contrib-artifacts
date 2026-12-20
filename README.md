@@ -36,7 +36,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: kevinreylapiz-max/contrib-artifacts@v0.3.0
+      - uses: kevinreylapiz-max/contrib-artifacts@v0.4.0
         with:
           owner: ${{ github.repository_owner }}
           mode: rotate
@@ -140,6 +140,8 @@ npm run build
 npm run verify
 npm run rotate
 ```
+
+- **Playable Arcade (GitHub Pages):** Play Pac-Man, Snake, and Breakout on the demo calendar or upload your own JSON at [https://kevinreylapiz-max.github.io/contrib-artifacts/](https://kevinreylapiz-max.github.io/contrib-artifacts/) (source in `docs/arcade/`).
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) to pitch an idea or add a plugin under `plugins/<slug>/`.
 
