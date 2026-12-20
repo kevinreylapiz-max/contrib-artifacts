@@ -5,7 +5,25 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { derive, svgWrap } from "../src/core.mjs";
 import { resolveTheme, themeHexSet } from "../src/themes.mjs";
-import renderDash from "../plugins/22-live-engineering-dashboard/render.mjs";
+import _fsDash from "node:fs";
+import { svgWrap as _svgWrapDash } from "../src/core.mjs";
+import _rawRenderDash from "../plugins/22-live-engineering-dashboard/render.mjs";
+const _dashMeta = JSON.parse(_fsDash.readFileSync(new URL("../plugins/22-live-engineering-dashboard/meta.json", import.meta.url), "utf8"));
+function renderDash(p, d) {
+  const res = _rawRenderDash(p, d);
+  if (!res || typeof res !== "object" || typeof res.b !== "string" || res.b.length < 100) {
+    throw new TypeError("Expected { b: non-empty string, css?: string } from dashboard render()");
+  }
+  const safeD = {
+    login: (d && d.login) || "test",
+    span: (d && d.span) || "",
+    curStreak: (d && d.curStreak) || 0,
+    ...(d || {}),
+    totals: (d && d.totals) ? d.totals : { total: 0 },
+    peak: (d && d.peak) ? d.peak : { count: 0 }
+  };
+  return _svgWrapDash(_dashMeta, p, safeD, res.b, res.css || "", _dashMeta.height || 408, "", "", { clean: true });
+}
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const meta = JSON.parse(fs.readFileSync(path.join(ROOT, "plugins", "22-live-engineering-dashboard", "meta.json"), "utf8"));

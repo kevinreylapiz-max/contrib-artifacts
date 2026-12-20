@@ -35,6 +35,11 @@ All notable changes to **contrib-artifacts** follow Semantic Versioning starting
 ## v0.1.0 - 2026-12-20
 - Initial open-source extraction: 16 dual-theme zero-SMIL SVG plugins, verifier gate, `data-reactive` rotator, composite `action.yml`, and CI workflow.
 
+## [1.3.2] - 2026-12-20
+
+- Fixed `plugins/22-live-engineering-dashboard/render.mjs` returning a bare string instead of `{ b, css }`, which caused `svgWrap` to emit empty 1,548-byte frames with no body or reduced-motion guard.
+- Added fallback calculation for `activeDays` and `longestStreak` when omitted from derived payloads.
+
 ## [1.3.1] - 2026-12-20
 
 - Fixed `ReferenceError: stars is not defined` in `src/core.mjs` caused by the v1.3.0 language patch overwriting the repository star accumulator.
