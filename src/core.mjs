@@ -20,22 +20,34 @@ export const PAL = {
 export const MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace";
 export const SANS = "Inter,-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif";
 
-const GRAPHQL_QUERY = "query($login:String!) { user(login:$login) { login repositories(ownerAffiliations:OWNER, isFork:false, privacy:PUBLIC, first:100) { totalCount nodes { name stargazerCount primaryLanguage { name } } } contributionsCollection { totalCommitContributions totalPullRequestContributions totalIssueContributions totalRepositoryContributions restrictedContributionsCount contributionCalendar { totalContributions weeks { contributionDays { date contributionCount weekday } } } } } }";
+const GRAPHQL_QUERY = "query($login:String!) { user(login:$login) { login repositories(ownerAffiliations:OWNER, isFork:false, privacy:PUBLIC, first:100) { totalCount nodes { name stargazerCount primaryLanguage { name } languages(first: 8, orderBy: { field: SIZE, direction: DESC }) { edges { size node { name } } } } } contributionsCollection { totalCommitContributions totalPullRequestContributions totalIssueContributions totalRepositoryContributions restrictedContributionsCount contributionCalendar { totalContributions weeks { contributionDays { date contributionCount weekday } } } } } }";
 
 export function normalizePayload(usr) {
   const cc = usr.contributionsCollection;
   const cal = cc.contributionCalendar;
   const langCounts = {};
-  let stars = 0;
-  for (const nd of usr.repositories.nodes || []) {
-    stars += Number(nd.stargazerCount || 0);
+  const langBytes = {};
+  for (const nd of (usr.repositories && usr.repositories.nodes) || []) {
     const ln = nd.primaryLanguage && nd.primaryLanguage.name;
     if (ln) langCounts[ln] = (langCounts[ln] || 0) + 1;
+    const edges = (nd.languages && Array.isArray(nd.languages.edges)) ? nd.languages.edges : [];
+    for (const ed of edges) {
+      const ename = ed && ed.node && ed.node.name;
+      const esize = Number((ed && ed.size) || 0);
+      if (ename && esize > 0) langBytes[ename] = (langBytes[ename] || 0) + esize;
+    }
   }
-  const topLangs = Object.entries(langCounts)
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 6)
-    .map(([name, repos]) => ({ name, repos }));
+  const totalLangBytes = Object.values(langBytes).reduce((s, v) => s + v, 0);
+  const langNames = Array.from(new Set([...Object.keys(langBytes), ...Object.keys(langCounts)]));
+  const topLangs = langNames
+    .map((name) => ({
+      name,
+      repos: langCounts[name] || 0,
+      bytes: langBytes[name] || 0,
+      pct: totalLangBytes > 0 ? Number(((langBytes[name] || 0) / totalLangBytes * 100).toFixed(1)) : 0
+    }))
+    .sort((a, b) => (totalLangBytes > 0 ? (b.bytes - a.bytes) : 0) || (b.repos - a.repos) || a.name.localeCompare(b.name))
+    .slice(0, 6);
   return {
     login: usr.login,
     fetchedAt: new Date().toISOString(),

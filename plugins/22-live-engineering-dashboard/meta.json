@@ -1,0 +1,17 @@
+{
+  "id": "22",
+  "slug": "22-live-engineering-dashboard",
+  "title": "Live Engineering Dashboard",
+  "tier": "Flagships",
+  "motion": true,
+  "origin": "Composite",
+  "desc": "Unified 52-week heatmap, activity mix, top languages, and rolling weekly cadence.",
+  "height": 408,
+  "author": "kevinreylapiz-max",
+  "tags": [
+    "flagships",
+    "motion",
+    "dashboard"
+  ],
+  "palette": "ai-systems-lab"
+}

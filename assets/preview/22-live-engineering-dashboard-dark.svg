@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 408" width="920" height="408" role="img" aria-label="Live Engineering Dashboard - Unified 52-week heatmap, activity mix, top languages, and rolling weekly cadence.">
+<defs><clipPath id="clip-22"><rect x="28" y="66" width="864" height="304" rx="4"/></clipPath></defs>
+<rect x="1" y="1" width="918" height="406" rx="14" fill="#080B12" stroke="#222E44" stroke-width="1.5"/>
+<rect x="14" y="12" width="892" height="384" rx="10" fill="#0E1420" stroke="#222E44" stroke-width="1"/>
+<text x="30.0" y="36.0" fill="#F0F6FC" font-family="Inter,-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="700" text-anchor="start">22 · Live Engineering Dashboard</text>
+<text x="30.0" y="54.0" fill="#8A9BB5" font-family="Inter,-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="500" text-anchor="start">Composite — Unified 52-week heatmap, activity mix, top languages, and rolling weekly cadence.</text>
+<rect x="716" y="22" width="174.0" height="24" rx="12" fill="#141C2B" stroke="#34D399" stroke-width="1"/>
+<text x="803.0" y="38.0" fill="#34D399" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="700" text-anchor="middle">FLAGSHIPS  ·  MOTION</text>
+<line x1="28" y1="64" x2="892" y2="64" stroke="#222E44" stroke-width="1"/>
+<line x1="28" y1="372" x2="892" y2="372" stroke="#222E44" stroke-width="1"/>
+<text x="30.0" y="389.0" fill="#8A9BB5" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="500" text-anchor="start">demo-builder · 2025-12-14 to 2026-12-19</text>
+<text x="890.0" y="389.0" fill="#C6D3E3" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="600" text-anchor="end">1,667 total · 50d streak · peak 42</text>
+</svg>
