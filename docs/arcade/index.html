@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>contrib-artifacts · Playable Contribution Arcade</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge">ARCADE LAB</span>
+        <div>
+          <h1>contrib-artifacts</h1>
+          <p class="subtitle">Play your 53-week GitHub contribution calendar in Pac-Man, Snake, or Breakout.</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="themeBtn" class="btn btn-ghost" type="button" aria-label="Toggle dark or light theme">Light Mode</button>
+        <a class="btn btn-ghost" href="https://github.com/kevinreylapiz-max/contrib-artifacts/blob/main/docs/CATALOG.md" target="_blank" rel="noopener">SVG Catalog</a>
+        <a class="btn btn-ghost" href="https://github.com/kevinreylapiz-max/contrib-artifacts" target="_blank" rel="noopener">GitHub Repo</a>
+      </div>
+    </header>
+
+    <section class="controls">
+      <div class="mode-tabs" role="tablist" aria-label="Game mode">
+        <button class="tab active" data-mode="pacman" role="tab" aria-selected="true" type="button">Pac-Man</button>
+        <button class="tab" data-mode="snake" role="tab" aria-selected="false" type="button">Snake</button>
+        <button class="tab" data-mode="breakout" role="tab" aria-selected="false" type="button">Breakout</button>
+      </div>
+      <div class="right-controls">
+        <button id="autoBtn" class="btn btn-accent active" type="button">Auto-Pilot: ON</button>
+        <button id="pauseBtn" class="btn" type="button">Pause</button>
+        <button id="restartBtn" class="btn" type="button">Restart</button>
+        <label class="select-wrap" for="speedSel">
+          <span>Speed</span>
+          <select id="speedSel">
+            <option value="0.75">0.75x</option>
+            <option value="1" selected>1x</option>
+            <option value="1.5">1.5x</option>
+          </select>
+        </label>
+        <label class="btn btn-upload" for="jsonInput">
+          Load JSON
+          <input id="jsonInput" type="file" accept=".json,application/json" hidden />
+        </label>
+      </div>
+    </section>
+
+    <section class="hud">
+      <div class="stat"><span class="label">DATASET</span><span id="hudLogin" class="val">demo-builder</span></div>
+      <div class="stat"><span class="label">SCORE</span><span id="hudScore" class="val accent">0</span></div>
+      <div class="stat"><span class="label">BEST</span><span id="hudBest" class="val">0</span></div>
+      <div class="stat"><span class="label">CLEARED</span><span id="hudCleared" class="val green">0 / 0</span></div>
+      <div class="stat"><span class="label">STREAK</span><span id="hudStreak" class="val">0d</span></div>
+      <div class="stat"><span class="label">STATUS</span><span id="hudStatus" class="val">READY</span></div>
+    </section>
+
+    <main class="stage-wrap">
+      <canvas id="arcadeCanvas" width="920" height="340" aria-label="Contribution arcade game canvas"></canvas>
+      <div id="banner" class="banner hidden" aria-live="polite">
+        <div id="bannerTitle" class="banner-title"></div>
+        <div id="bannerSub" class="banner-sub"></div>
+        <button id="bannerBtn" class="btn btn-accent" type="button">Play Again</button>
+      </div>
+    </main>
+
+    <section class="footer-bar">
+      <div class="hints">
+        <span><strong>Controls:</strong> Arrow keys / WASD (or drag mouse/finger in Breakout).</span>
+        <span>Pressing a directional key switches Auto-Pilot OFF automatically.</span>
+        <span>Drop any <code>contributions.json</code> exported by <code>contrib-artifacts</code> or raw GitHub GraphQL JSON to play your own year.</span>
+      </div>
+      <div class="dpad" aria-label="Touch directional pad">
+        <button class="dpad-btn up" data-dir="up" type="button" aria-label="Up">▲</button>
+        <div class="dpad-mid">
+          <button class="dpad-btn" data-dir="left" type="button" aria-label="Left">◄</button>
+          <button class="dpad-btn" data-dir="down" type="button" aria-label="Down">▼</button>
+          <button class="dpad-btn" data-dir="right" type="button" aria-label="Right">►</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
