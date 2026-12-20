@@ -1,6 +1,6 @@
 {
   "name": "contrib-artifacts",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Zero-SMIL, dual-theme GitHub contribution SVG plugin engine, bounds verifier, and theme rotator.",
   "type": "module",
   "license": "MIT",

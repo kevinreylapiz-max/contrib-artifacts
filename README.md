@@ -36,7 +36,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: kevinreylapiz-max/contrib-artifacts@v0.4.0
+      - uses: kevinreylapiz-max/contrib-artifacts@v1.0.0
         with:
           owner: ${{ github.repository_owner }}
           mode: rotate
@@ -144,6 +144,12 @@ npm run rotate
 - **Playable Arcade (GitHub Pages):** Play Pac-Man, Snake, and Breakout on the demo calendar or upload your own JSON at [https://kevinreylapiz-max.github.io/contrib-artifacts/](https://kevinreylapiz-max.github.io/contrib-artifacts/) (source in `docs/arcade/`).
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) to pitch an idea or add a plugin under `plugins/<slug>/`.
+
+## Stable v1.0 Contract
+- **Plugin interface:** `plugins/<slug>/meta.json` + `render.mjs` exporting `default function render(p, d)` returning `{ b, css, footL, footR }`.
+- **Config schema:** `profile-artifacts.config.json` (`strategy`, `defaultTheme`, `weekendTheme`, `standbyTheme`, `peakTheme`, `flagshipTheme`, `streakMilestone`, `enableStandbyOnZeroToday`, `cyclePool`).
+- **Live Showcase #1:** [kevinreylapiz-max](https://github.com/kevinreylapiz-max) runs `contrib-artifacts` daily via `github-actions[bot]` with `data-reactive` rotation and `KEEP_SNAPSHOT` enabled.
+- See [CHANGELOG.md](CHANGELOG.md) and [SECURITY.md](SECURITY.md) for release notes and pinning guidance.
 
 ## License
 [MIT](LICENSE)
