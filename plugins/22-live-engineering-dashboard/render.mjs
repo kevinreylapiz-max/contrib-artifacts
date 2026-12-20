@@ -32,8 +32,11 @@ export default function render(p, d) {
   const stars = Number(t.stars || 0);
   const peakDate = (d.peak && d.peak.date) ? String(d.peak.date) : "";
   const peakCount = (d.peak && d.peak.count) ? Number(d.peak.count) : 0;
-  const activeDays = Number(d.activeDays || 0);
-  const longestStreak = Number(d.longestStreak || 0);
+  const _allDays = (Array.isArray(d.weeks) ? d.weeks : []).flatMap((w) => Array.isArray(w.days) ? w.days : (Array.isArray(w.contributionDays) ? w.contributionDays : []));
+  let _fbActive = 0, _fbBest = 0, _fbCur = 0;
+  for (const _dy of _allDays) { const _c = Number(_dy.count !== undefined ? _dy.count : (_dy.contributionCount || 0)); if (_c > 0) { _fbActive++; _fbCur++; if (_fbCur > _fbBest) _fbBest = _fbCur; } else { _fbCur = 0; } }
+  const activeDays = (typeof d.activeDays === "number") ? d.activeDays : _fbActive;
+  const longestStreak = (typeof d.longestStreak === "number") ? d.longestStreak : _fbBest;
 
   let b = "";
   b += "<defs>";
@@ -42,17 +45,16 @@ export default function render(p, d) {
   b += '<clipPath id="dash-spark-clip"><rect x="622" y="268" width="270" height="54" rx="4" /></clipPath>';
   b += "</defs>";
 
-  b += "<style>";
-  b += "@keyframes d22Pulse{0%,100%{opacity:1}50%{opacity:.58}}";
-  b += "@keyframes d22Breath{0%,100%{opacity:1}50%{opacity:.82}}";
-  b += "@keyframes d22Comet{0%{stroke-dashoffset:100}100%{stroke-dashoffset:0}}";
-  b += "@keyframes d22Ring{0%{transform:scale(1);opacity:.65}100%{transform:scale(2.35);opacity:0}}";
-  b += ".d22-shimmer{animation:d22Pulse 4.2s ease-in-out infinite}";
-  b += ".d22-bar{transform-box:fill-box;transform-origin:left center;animation:d22Breath 5.4s ease-in-out infinite}";
-  b += ".d22-comet{stroke-dasharray:22 78;stroke-dashoffset:0;animation:d22Comet 5.5s linear infinite}";
-  b += ".d22-ring{transform-box:fill-box;transform-origin:center;animation:d22Ring 2.9s ease-out infinite}";
-  b += "@media (prefers-reduced-motion: reduce){.d22-shimmer,.d22-bar,.d22-comet,.d22-ring{animation:none!important}.d22-comet,.d22-ring{opacity:0!important}}";
-  b += "</style>";
+  let css = "";
+  css += "@keyframes d22Pulse{0%,100%{opacity:1}50%{opacity:.58}}";
+  css += "@keyframes d22Breath{0%,100%{opacity:1}50%{opacity:.82}}";
+  css += "@keyframes d22Comet{0%{stroke-dashoffset:100}100%{stroke-dashoffset:0}}";
+  css += "@keyframes d22Ring{0%{transform:scale(1);opacity:.65}100%{transform:scale(2.35);opacity:0}}";
+  css += ".d22-shimmer{animation:d22Pulse 4.2s ease-in-out infinite}";
+  css += ".d22-bar{transform-box:fill-box;transform-origin:left center;animation:d22Breath 5.4s ease-in-out infinite}";
+  css += ".d22-comet{stroke-dasharray:22 78;stroke-dashoffset:0;animation:d22Comet 5.5s linear infinite}";
+  css += ".d22-ring{transform-box:fill-box;transform-origin:center;animation:d22Ring 2.9s ease-out infinite}";
+  css += "@media (prefers-reduced-motion: reduce){.d22-shimmer,.d22-bar,.d22-comet,.d22-ring{animation:none!important}.d22-comet,.d22-ring{opacity:0!important}}";
 
   b += monthTicksPal(d, p, gm.x0, gm.step, 84);
   b += tx(48, 102, "Sun", p.mute, 11.5, 500, "end");
@@ -207,5 +209,5 @@ export default function render(p, d) {
   b += tx(888, 338, "AVG / WK", p.mute, 11.5, 600, "end");
   b += tx(888, 356, sAvg.toFixed(1), p.cyan, 13.5, 700, "end");
 
-  return b;
+  return { b, css };
 }
