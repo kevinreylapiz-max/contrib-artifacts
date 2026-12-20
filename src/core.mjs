@@ -27,14 +27,16 @@ export function normalizePayload(usr) {
   const cal = cc.contributionCalendar;
   const langCounts = {};
   const langBytes = {};
-  for (const nd of (usr.repositories && usr.repositories.nodes) || []) {
+  let stars = 0;
+  for (const nd of usr.repositories.nodes || []) {
+    stars += Number(nd.stargazerCount || 0);
     const ln = nd.primaryLanguage && nd.primaryLanguage.name;
     if (ln) langCounts[ln] = (langCounts[ln] || 0) + 1;
-    const edges = (nd.languages && Array.isArray(nd.languages.edges)) ? nd.languages.edges : [];
-    for (const ed of edges) {
-      const ename = ed && ed.node && ed.node.name;
-      const esize = Number((ed && ed.size) || 0);
-      if (ename && esize > 0) langBytes[ename] = (langBytes[ename] || 0) + esize;
+    const _langEdges = (nd.languages && Array.isArray(nd.languages.edges)) ? nd.languages.edges : [];
+    for (const _ed of _langEdges) {
+      const _en = _ed && _ed.node && _ed.node.name;
+      const _es = Number((_ed && _ed.size) || 0);
+      if (_en && _es > 0) langBytes[_en] = (langBytes[_en] || 0) + _es;
     }
   }
   const totalLangBytes = Object.values(langBytes).reduce((s, v) => s + v, 0);
