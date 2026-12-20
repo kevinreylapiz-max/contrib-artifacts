@@ -1,0 +1,193 @@
+# Artifact Plugin Catalog
+
+All **18 verified zero-SMIL plugins** rendered automatically from `fixtures/demo-contributions.json` in both dark and light mode.
+
+Back to [README](../README.md).
+
+## Foundations (4)
+
+### 01 · AI Lab Signal Heatmap (`01-signal-heatmap`)
+
+Dynamic 52-54 week calendar mapped to strict v5 luminance buckets. · `STATIC` · Height `260px` · Author: `kevinreylapiz-max`
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/01-signal-heatmap-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/01-signal-heatmap-light.svg" />
+  <img width="100%" src="../assets/preview/01-signal-heatmap-dark.svg" alt="AI Lab Signal Heatmap" />
+</picture>
+
+### 02 · Precision Dot Matrix (`02-minimal-dot-matrix`)
+
+Sqrt-scaled circles aligned identically to calendar month ticks. · `STATIC` · Height `260px` · Author: `kevinreylapiz-max`
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/02-minimal-dot-matrix-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/02-minimal-dot-matrix-light.svg" />
+  <img width="100%" src="../assets/preview/02-minimal-dot-matrix-dark.svg" alt="Precision Dot Matrix" />
+</picture>
+
+### 03 · Binary Commit Barcode (`03-binary-ledger`)
+
+Daily continuity strip with month markers and clean bar spacing. · `STATIC` · Height `260px` · Author: `kevinreylapiz-max`
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/03-binary-ledger-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/03-binary-ledger-light.svg" />
+  <img width="100%" src="../assets/preview/03-binary-ledger-dark.svg" alt="Binary Commit Barcode" />
+</picture>
+
+### 04 · Monthly Aggregate Ribbon (`04-monthly-pill-ribbon`)
+
+13 capsule gauges strictly clamped with unique month labels. · `STATIC` · Height `260px` · Author: `kevinreylapiz-max`
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/04-monthly-pill-ribbon-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/04-monthly-pill-ribbon-light.svg" />
+  <img width="100%" src="../assets/preview/04-monthly-pill-ribbon-dark.svg" alt="Monthly Aggregate Ribbon" />
+</picture>
+
+## Telemetry (4)
+
+### 05 · Weekday Cadence Bars (`05-weekday-cadence`)
+
+Output distribution across days of the week with share & active days. · `STATIC` · Height `260px` · Author: `kevinreylapiz-max`
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/05-weekday-cadence-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/05-weekday-cadence-light.svg" />
+  <img width="100%" src="../assets/preview/05-weekday-cadence-dark.svg" alt="Weekday Cadence Bars" />
+</picture>
+
+### 06 · YTD Cumulative Growth Curve (`06-cumulative-curve`)
+
+Running contribution total across every week in the rolling window. · `STATIC` · Height `260px` · Author: `kevinreylapiz-max`
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/06-cumulative-curve-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/06-cumulative-curve-light.svg" />
+  <img width="100%" src="../assets/preview/06-cumulative-curve-dark.svg" alt="YTD Cumulative Growth Curve" />
+</picture>
+
+### 07 · Contribution Mix Telemetry (`07-contribution-mix`)
+
+True-proportion breakdown of private, commit, PR, repo, and issue activity. · `STATIC` · Height `260px` · Author: `kevinreylapiz-max`
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/07-contribution-mix-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/07-contribution-mix-light.svg" />
+  <img width="100%" src="../assets/preview/07-contribution-mix-dark.svg" alt="Contribution Mix Telemetry" />
+</picture>
+
+### 08 · 53-Week Velocity Histogram (`08-weekly-velocity`)
+
+Weekly bar chart with 4-week rolling average and non-overlapping legend. · `STATIC` · Height `260px` · Author: `kevinreylapiz-max`
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/08-weekly-velocity-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/08-weekly-velocity-light.svg" />
+  <img width="100%" src="../assets/preview/08-weekly-velocity-dark.svg" alt="53-Week Velocity Histogram" />
+</picture>
+
+## Analytical (4)
+
+### 09 · Streak & Spike Timeline (`09-streak-timeline`)
+
+Chronological continuous coding runs with clamped peak & month axis. · `STATIC` · Height `260px` · Author: `kevinreylapiz-max`
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/09-streak-timeline-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/09-streak-timeline-light.svg" />
+  <img width="100%" src="../assets/preview/09-streak-timeline-dark.svg" alt="Streak & Spike Timeline" />
+</picture>
+
+### 10 · Topographic Ridgeline (`10-topographic-ridgeline`)
+
+Clean static terrain profile of daily intensity across the last 8 months. · `STATIC` · Height `260px` · Author: `kevinreylapiz-max`
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/10-topographic-ridgeline-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/10-topographic-ridgeline-light.svg" />
+  <img width="100%" src="../assets/preview/10-topographic-ridgeline-dark.svg" alt="Topographic Ridgeline" />
+</picture>
+
+### 11 · KPI Telemetry Status Board (`11-kpi-telemetry-board`)
+
+Clean live metrics cards with crisp separators and subtle status pulse. · `MOTION` · Height `260px` · Author: `kevinreylapiz-max`
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/11-kpi-telemetry-board-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/11-kpi-telemetry-board-light.svg" />
+  <img width="100%" src="../assets/preview/11-kpi-telemetry-board-dark.svg" alt="KPI Telemetry Status Board" />
+</picture>
+
+### 12 · Lab Oscilloscope Trace (`12-oscilloscope-trace`)
+
+Single normalized pathLength sweep over a real daily CRT graticule. · `MOTION` · Height `260px` · Author: `kevinreylapiz-max`
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/12-oscilloscope-trace-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/12-oscilloscope-trace-light.svg" />
+  <img width="100%" src="../assets/preview/12-oscilloscope-trace-dark.svg" alt="Lab Oscilloscope Trace" />
+</picture>
+
+## Flagships (6)
+
+### 13 · Centered Isometric Skyline (`13-isometric-skyline`)
+
+Gap-free centered 27x7 oblique extrusion with clamped peaks & glow caps. · `MOTION` · Height `260px` · Author: `kevinreylapiz-max`
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/13-isometric-skyline-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/13-isometric-skyline-light.svg" />
+  <img width="100%" src="../assets/preview/13-isometric-skyline-dark.svg" alt="Centered Isometric Skyline" />
+</picture>
+
+### 14 · PCB Circuit Signal Trace (`14-pcb-circuit-trace`)
+
+Orthogonal Manhattan bus routed ON TOP of each week peak cell. · `MOTION` · Height `260px` · Author: `kevinreylapiz-max`
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/14-pcb-circuit-trace-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/14-pcb-circuit-trace-light.svg" />
+  <img width="100%" src="../assets/preview/14-pcb-circuit-trace-dark.svg" alt="PCB Circuit Signal Trace" />
+</picture>
+
+### 15 · Neural Weight Network (`15-neural-weight-network`)
+
+4-layer DAG summing ALL 53+ weeks, real bucket counts & live outputs. · `MOTION` · Height `260px` · Author: `kevinreylapiz-max`
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/15-neural-weight-network-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/15-neural-weight-network-light.svg" />
+  <img width="100%" src="../assets/preview/15-neural-weight-network-dark.svg" alt="Neural Weight Network" />
+</picture>
+
+### 16 · AI Systems Lab Telemetry Pulse (`16-hybrid-telemetry-pulse`)
+
+Dynamic grid + orthogonal peak trace on top + overflow-safe KPI strip. · `MOTION` · Height `292px` · Author: `kevinreylapiz-max`
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/16-hybrid-telemetry-pulse-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/16-hybrid-telemetry-pulse-light.svg" />
+  <img width="100%" src="../assets/preview/16-hybrid-telemetry-pulse-dark.svg" alt="AI Systems Lab Telemetry Pulse" />
+</picture>
+
+### 17 · Contribution Pac-Man Maze (`17-pacman-maze`)
+
+Weighted BFS route clears active contribution pellets with lane-bound ghosts · `MOTION` · Height `280px` · Author: `kevinreylapiz-max`
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/17-pacman-maze-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/17-pacman-maze-light.svg" />
+  <img width="100%" src="../assets/preview/17-pacman-maze-dark.svg" alt="Contribution Pac-Man Maze" />
+</picture>
+
+### 18 · Contribution Breakout Grid (`18-breakout-grid`)
+
+Precomputed bounce physics clears active contribution bricks with tracking paddle · `MOTION` · Height `280px` · Author: `kevinreylapiz-max`
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/18-breakout-grid-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/18-breakout-grid-light.svg" />
+  <img width="100%" src="../assets/preview/18-breakout-grid-dark.svg" alt="Contribution Breakout Grid" />
+</picture>
