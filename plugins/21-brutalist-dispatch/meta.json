@@ -1,0 +1,12 @@
+{
+  "id": "21",
+  "slug": "21-brutalist-dispatch",
+  "title": "Brutalist Editorial Dispatch",
+  "tier": "Analytical",
+  "motion": false,
+  "origin": "Creative Pack",
+  "desc": "Swiss wire-sheet layout with hero totals, quarterly ledger, and weekly cadence barcode",
+  "height": 280,
+  "author": "kevinreylapiz-max",
+  "tags": ["analytical", "static", "editorial", "brutalist", "swiss"]
+}

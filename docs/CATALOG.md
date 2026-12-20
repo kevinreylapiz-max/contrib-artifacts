@@ -1,6 +1,6 @@
 # Artifact Plugin Catalog
 
-All **18 verified zero-SMIL plugins** rendered automatically from `fixtures/demo-contributions.json` in both dark and light mode.
+All **21 verified zero-SMIL plugins** rendered automatically from `fixtures/demo-contributions.json` in both dark and light mode.
 
 Back to [README](../README.md).
 
@@ -46,7 +46,7 @@ Daily continuity strip with month markers and clean bar spacing. · `STATIC` · 
   <img width="100%" src="../assets/preview/04-monthly-pill-ribbon-dark.svg" alt="Monthly Aggregate Ribbon" />
 </picture>
 
-## Telemetry (4)
+## Telemetry (5)
 
 ### 05 · Weekday Cadence Bars (`05-weekday-cadence`)
 
@@ -88,7 +88,17 @@ Weekly bar chart with 4-week rolling average and non-overlapping legend. · `STA
   <img width="100%" src="../assets/preview/08-weekly-velocity-dark.svg" alt="53-Week Velocity Histogram" />
 </picture>
 
-## Analytical (4)
+### 20 · System Boot-Log Terminal (`20-boot-log-terminal`)
+
+Monospace kernel boot log summarizing live telemetry with 16-week velocity bars · `MOTION` · Height `280px` · Author: `kevinreylapiz-max`
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/20-boot-log-terminal-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/20-boot-log-terminal-light.svg" />
+  <img width="100%" src="../assets/preview/20-boot-log-terminal-dark.svg" alt="System Boot-Log Terminal" />
+</picture>
+
+## Analytical (5)
 
 ### 09 · Streak & Spike Timeline (`09-streak-timeline`)
 
@@ -130,7 +140,17 @@ Single normalized pathLength sweep over a real daily CRT graticule. · `MOTION` 
   <img width="100%" src="../assets/preview/12-oscilloscope-trace-dark.svg" alt="Lab Oscilloscope Trace" />
 </picture>
 
-## Flagships (6)
+### 21 · Brutalist Editorial Dispatch (`21-brutalist-dispatch`)
+
+Swiss wire-sheet layout with hero totals, quarterly ledger, and weekly cadence barcode · `STATIC` · Height `280px` · Author: `kevinreylapiz-max`
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/21-brutalist-dispatch-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/21-brutalist-dispatch-light.svg" />
+  <img width="100%" src="../assets/preview/21-brutalist-dispatch-dark.svg" alt="Brutalist Editorial Dispatch" />
+</picture>
+
+## Flagships (7)
 
 ### 13 · Centered Isometric Skyline (`13-isometric-skyline`)
 
@@ -190,4 +210,14 @@ Precomputed bounce physics clears active contribution bricks with tracking paddl
   <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/18-breakout-grid-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/preview/18-breakout-grid-light.svg" />
   <img width="100%" src="../assets/preview/18-breakout-grid-dark.svg" alt="Contribution Breakout Grid" />
+</picture>
+
+### 19 · RPG Character Sheet (`19-rpg-character-sheet`)
+
+Developer RPG card with class, level/XP progress, real-data stat bars, and active quests · `MOTION` · Height `280px` · Author: `kevinreylapiz-max`
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/19-rpg-character-sheet-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/19-rpg-character-sheet-light.svg" />
+  <img width="100%" src="../assets/preview/19-rpg-character-sheet-dark.svg" alt="RPG Character Sheet" />
 </picture>
