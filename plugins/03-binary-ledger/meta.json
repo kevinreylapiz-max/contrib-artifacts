@@ -11,5 +11,6 @@
   "tags": [
     "foundations",
     "static"
-  ]
+  ],
+  "palette": "phosphor-tty"
 }

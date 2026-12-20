@@ -8,5 +8,12 @@
   "desc": "Weighted BFS route clears active contribution pellets with lane-bound ghosts",
   "height": 280,
   "author": "kevinreylapiz-max",
-  "tags": ["flagships", "motion", "arcade", "pacman", "bfs"]
+  "tags": [
+    "flagships",
+    "motion",
+    "arcade",
+    "pacman",
+    "bfs"
+  ],
+  "palette": "arcade-neon"
 }

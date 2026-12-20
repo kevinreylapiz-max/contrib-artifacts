@@ -8,5 +8,12 @@
   "desc": "Monospace kernel boot log summarizing live telemetry with 16-week velocity bars",
   "height": 280,
   "author": "kevinreylapiz-max",
-  "tags": ["telemetry", "motion", "terminal", "boot-log", "monospace"]
+  "tags": [
+    "telemetry",
+    "motion",
+    "terminal",
+    "boot-log",
+    "monospace"
+  ],
+  "palette": "phosphor-tty"
 }

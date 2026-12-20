@@ -1,18 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { THEME_NAMES, themeHexSet, allThemeHexSet } from "../src/themes.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
-
-const ALLOWED_DARK = new Set([
-  "#080B12","#0E1420","#141C2B","#1B2436","#222E44","#334566",
-  "#F0F6FC","#C6D3E3","#8A9BB5","#38BDF8","#0C2438","#818CF8","#34D399"
-]);
-const ALLOWED_LIGHT = new Set([
-  "#F7F9FC","#FFFFFF","#EEF2F8","#E2E8F0","#CBD5E1","#94A3B8",
-  "#0F172A","#334155","#475569","#0284C7","#E0F2FE","#4F46E5","#059669"
-]);
 
 function parseArgs(argv) {
   const out = {};
@@ -27,14 +19,19 @@ function parseArgs(argv) {
   return out;
 }
 
-function countInstalledPlugins(rootDir) {
+function loadPluginPalettes(rootDir) {
   const pluginsDir = path.join(rootDir, "plugins");
-  if (!fs.existsSync(pluginsDir)) return 0;
-  return fs.readdirSync(pluginsDir, { withFileTypes: true }).filter((e) => {
-    if (!e.isDirectory()) return false;
-    const d = path.join(pluginsDir, e.name);
-    return fs.existsSync(path.join(d, "meta.json")) && fs.existsSync(path.join(d, "render.mjs"));
-  }).length;
+  const map = new Map();
+  if (!fs.existsSync(pluginsDir)) return map;
+  for (const e of fs.readdirSync(pluginsDir, { withFileTypes: true })) {
+    if (!e.isDirectory()) continue;
+    const mp = path.join(pluginsDir, e.name, "meta.json");
+    const rp = path.join(pluginsDir, e.name, "render.mjs");
+    if (!fs.existsSync(mp) || !fs.existsSync(rp)) continue;
+    const meta = JSON.parse(fs.readFileSync(mp, "utf8"));
+    map.set(e.name, meta.palette || "ai-systems-lab");
+  }
+  return map;
 }
 
 function getAttr(attrStr, name) {
@@ -69,7 +66,9 @@ const args = parseArgs(process.argv.slice(2));
 const dir = path.resolve(String(args.dir || "assets/preview"));
 const partial = Boolean(args.partial);
 const fixturePath = path.resolve(String(args.fixture || "fixtures/demo-contributions.json"));
-const pluginCount = countInstalledPlugins(ROOT);
+const palOverride = args.palette && String(args.palette) !== "auto" ? String(args.palette) : "";
+const palMap = loadPluginPalettes(ROOT);
+const pluginCount = palMap.size;
 const expectedSvgs = args.expected ? Number(args.expected) : (pluginCount * 2);
 
 const errors = [];
@@ -94,14 +93,20 @@ for (const fname of files) {
   const xmlErr = checkBalancedXml(raw);
   if (xmlErr) { errors.push(fname + ": " + xmlErr); continue; }
 
-  const pal = fname.endsWith("-dark.svg") ? ALLOWED_DARK : (fname.endsWith("-light.svg") ? ALLOWED_LIGHT : null);
-  if (!pal) {
+  const mode = fname.endsWith("-dark.svg") ? "dark" : (fname.endsWith("-light.svg") ? "light" : null);
+  if (!mode) {
     errors.push(fname + ": expected -dark.svg or -light.svg suffix");
   } else {
+    const slug = fname.replace(/-(dark|light)\.svg$/, "");
+    let allowed;
+    if (palOverride && THEME_NAMES.includes(palOverride)) allowed = themeHexSet(palOverride, mode);
+    else if (palMap.has(slug)) allowed = themeHexSet(palMap.get(slug), mode);
+    else allowed = allThemeHexSet(mode);
+
     const hexes = raw.match(/#[0-9A-Fa-f]{6}/g) || [];
     for (const h of hexes) {
       const up = h.toUpperCase();
-      if (!pal.has(up)) errors.push(fname + ": stray hex " + up);
+      if (!allowed.has(up)) errors.push(fname + ": stray hex " + up);
     }
   }
 
@@ -205,4 +210,4 @@ if (errors.length) {
   for (const e of errors.slice(0, 30)) console.error("  - " + e);
   process.exit(1);
 }
-console.log("VERIFY: PASS | plugins=" + pluginCount + " | svgs=" + files.length + " | clip=" + clipCount + "/" + files.length + " | min_font=" + minFont + "px | motion_guards=" + motionGuards);
+console.log("VERIFY: PASS | plugins=" + pluginCount + " | svgs=" + files.length + " | themes=" + THEME_NAMES.length + " | clip=" + clipCount + "/" + files.length + " | min_font=" + minFont + "px | motion_guards=" + motionGuards);

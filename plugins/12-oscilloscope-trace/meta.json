@@ -11,5 +11,6 @@
   "tags": [
     "analytical",
     "motion"
-  ]
+  ],
+  "palette": "pcb-emerald"
 }

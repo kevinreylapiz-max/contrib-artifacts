@@ -8,5 +8,12 @@
   "desc": "Precomputed bounce physics clears active contribution bricks with tracking paddle",
   "height": 280,
   "author": "kevinreylapiz-max",
-  "tags": ["flagships", "motion", "arcade", "breakout", "physics"]
+  "tags": [
+    "flagships",
+    "motion",
+    "arcade",
+    "breakout",
+    "physics"
+  ],
+  "palette": "arcade-neon"
 }

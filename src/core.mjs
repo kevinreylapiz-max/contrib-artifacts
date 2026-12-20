@@ -1,3 +1,4 @@
+export { THEMES, THEME_NAMES, resolveTheme } from "./themes.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
@@ -194,10 +195,15 @@ export function tx(x, y, txt, fill, size = 12, weight = 600, anchor = "start", f
 }
 
 export function cellColor(p, lv) {
-  if (lv === 0) return { f: p.grid, o: "1" };
-  if (lv === 1) return { f: p.cyanBg, o: "1" };
-  if (lv === 2) return { f: p.indigo, o: "0.55" };
-  if (lv === 3) return { f: p.cyan, o: "0.74" };
+  const idx = Math.max(0, Math.min(4, Number(lv) || 0));
+  if (Array.isArray(p.levels) && p.levels.length >= 5) {
+    const op = (Array.isArray(p.lvOpacity) && p.lvOpacity[idx] !== undefined) ? String(p.lvOpacity[idx]) : "1";
+    return { f: p.levels[idx], o: op };
+  }
+  if (idx === 0) return { f: p.grid, o: "1" };
+  if (idx === 1) return { f: p.cyan, o: "0.38" };
+  if (idx === 2) return { f: p.cyan, o: "0.60" };
+  if (idx === 3) return { f: p.cyan, o: "0.82" };
   return { f: p.cyan, o: "1" };
 }
 
@@ -274,7 +280,7 @@ export function safeLangLabel(topLangs) {
   return names[0].slice(0, 19);
 }
 
-export function svgWrap(spec, p, d, body, css = "", h = 260, footL = "", footR = "") {
+export function svgWrap(spec, p, d, body, css = "", h = 260, footL = "", footR = "", opts = {}) {
   const W = 920;
   const clipId = "clip-" + spec.id;
   const hasMotion = css.includes("@keyframes");
@@ -291,10 +297,12 @@ export function svgWrap(spec, p, d, body, css = "", h = 260, footL = "", footR =
     '<defs><clipPath id="' + clipId + '"><rect x="28" y="66" width="864" height="' + (h - 104) + '" rx="4"/></clipPath></defs>',
     '<rect x="1" y="1" width="' + (W - 2) + '" height="' + (h - 2) + '" rx="14" fill="' + p.bg + '" stroke="' + p.border + '" stroke-width="1.5"/>',
     '<rect x="14" y="12" width="' + (W - 28) + '" height="' + (h - 24) + '" rx="10" fill="' + p.panel + '" stroke="' + p.border + '" stroke-width="1"/>',
-    tx(30, 36, spec.id + " · " + spec.title, p.ink, 14.5, 700, "start", SANS),
-    tx(30, 54, spec.origin + " — " + spec.desc, p.mute, 11.5, 500, "start", SANS),
-    '<rect x="' + (W - 30 - pillW) + '" y="22" width="' + f1(pillW) + '" height="24" rx="12" fill="' + p.card + '" stroke="' + accent + '" stroke-width="1"/>',
-    tx(W - 30 - pillW / 2, 38, pillTxt, accent, 11.5, 700, "middle", MONO),
+    tx(30, 36, opts.clean ? spec.title : (spec.id + " · " + spec.title), p.ink, 14.5, 700, "start", SANS),
+    tx(30, 54, opts.clean ? (d.login + " · " + d.span) : (spec.origin + " — " + spec.desc), p.mute, 11.5, 500, "start", SANS),
+    ...(opts.clean ? (opts.headerExtra ? [opts.headerExtra] : []) : [
+      '<rect x="' + (W - 30 - pillW) + '" y="22" width="' + f1(pillW) + '" height="24" rx="12" fill="' + p.card + '" stroke="' + accent + '" stroke-width="1"/>',
+      tx(W - 30 - pillW / 2, 38, pillTxt, accent, 11.5, 700, "middle", MONO)
+    ]),
     '<line x1="28" y1="64" x2="' + (W - 28) + '" y2="64" stroke="' + p.border + '" stroke-width="1"/>',
     body,
     '<line x1="28" y1="' + (h - 36) + '" x2="' + (W - 28) + '" y2="' + (h - 36) + '" stroke="' + p.border + '" stroke-width="1"/>',

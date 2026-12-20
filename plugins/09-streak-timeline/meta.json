@@ -11,5 +11,6 @@
   "tags": [
     "analytical",
     "static"
-  ]
+  ],
+  "palette": "github-classic"
 }
