@@ -1,5 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, "..");
 
 const ALLOWED_DARK = new Set([
   "#080B12","#0E1420","#141C2B","#1B2436","#222E44","#334566",
@@ -21,6 +25,16 @@ function parseArgs(argv) {
     }
   }
   return out;
+}
+
+function countInstalledPlugins(rootDir) {
+  const pluginsDir = path.join(rootDir, "plugins");
+  if (!fs.existsSync(pluginsDir)) return 0;
+  return fs.readdirSync(pluginsDir, { withFileTypes: true }).filter((e) => {
+    if (!e.isDirectory()) return false;
+    const d = path.join(pluginsDir, e.name);
+    return fs.existsSync(path.join(d, "meta.json")) && fs.existsSync(path.join(d, "render.mjs"));
+  }).length;
 }
 
 function getAttr(attrStr, name) {
@@ -55,6 +69,8 @@ const args = parseArgs(process.argv.slice(2));
 const dir = path.resolve(String(args.dir || "assets/preview"));
 const partial = Boolean(args.partial);
 const fixturePath = path.resolve(String(args.fixture || "fixtures/demo-contributions.json"));
+const pluginCount = countInstalledPlugins(ROOT);
+const expectedSvgs = args.expected ? Number(args.expected) : (pluginCount * 2);
 
 const errors = [];
 let minFont = 999;
@@ -67,8 +83,8 @@ if (!fs.existsSync(dir)) {
 }
 
 const files = fs.readdirSync(dir).filter((f) => f.endsWith(".svg")).sort();
-if (!partial && files.length !== 32) {
-  errors.push("Expected 32 SVGs in " + dir + ", found " + files.length);
+if (!partial && files.length !== expectedSvgs) {
+  errors.push("Expected " + expectedSvgs + " SVGs (" + pluginCount + " plugins x 2) in " + dir + ", found " + files.length);
 } else if (partial && files.length < 2) {
   errors.push("Expected at least 2 SVGs in " + dir + ", found " + files.length);
 }
@@ -189,4 +205,4 @@ if (errors.length) {
   for (const e of errors.slice(0, 30)) console.error("  - " + e);
   process.exit(1);
 }
-console.log("VERIFY: PASS | svgs=" + files.length + " | clip=" + clipCount + "/" + files.length + " | min_font=" + minFont + "px | motion_guards=" + motionGuards);
+console.log("VERIFY: PASS | plugins=" + pluginCount + " | svgs=" + files.length + " | clip=" + clipCount + "/" + files.length + " | min_font=" + minFont + "px | motion_guards=" + motionGuards);

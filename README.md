@@ -89,6 +89,22 @@ Then embed `active-dark.svg` / `active-light.svg` in your `README.md`:
   <img width="100%" src="assets/preview/15-neural-weight-network-dark.svg" alt="Neural Weight Network" />
 </picture>
 
+### 17 · Contribution Pac-Man Maze (Arcade Lab)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/preview/17-pacman-maze-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/preview/17-pacman-maze-light.svg" />
+  <img width="100%" src="assets/preview/17-pacman-maze-dark.svg" alt="Contribution Pac-Man Maze" />
+</picture>
+
+### 18 · Contribution Breakout Grid (Arcade Lab)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/preview/18-breakout-grid-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/preview/18-breakout-grid-light.svg" />
+  <img width="100%" src="assets/preview/18-breakout-grid-dark.svg" alt="Contribution Breakout Grid" />
+</picture>
+
+Browse all 18 verified dual-theme designs in the [Artifact Plugin Catalog](docs/CATALOG.md).
+
 ## Rotation Strategies (`profile-artifacts.config.json`)
 | Strategy | Behavior |
 | :--- | :--- |
