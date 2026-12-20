@@ -36,7 +36,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: kevinreylapiz-max/contrib-artifacts@v0.1.0
+      - uses: kevinreylapiz-max/contrib-artifacts@v0.3.0
         with:
           owner: ${{ github.repository_owner }}
           mode: rotate
@@ -103,7 +103,28 @@ Then embed `active-dark.svg` / `active-light.svg` in your `README.md`:
   <img width="100%" src="assets/preview/18-breakout-grid-dark.svg" alt="Contribution Breakout Grid" />
 </picture>
 
-Browse all 18 verified dual-theme designs in the [Artifact Plugin Catalog](docs/CATALOG.md).
+### 19 · RPG Character Sheet (Creative Pack)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/preview/19-rpg-character-sheet-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/preview/19-rpg-character-sheet-light.svg" />
+  <img width="100%" src="assets/preview/19-rpg-character-sheet-dark.svg" alt="RPG Character Sheet" />
+</picture>
+
+### 20 · System Boot-Log Terminal (Creative Pack)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/preview/20-boot-log-terminal-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/preview/20-boot-log-terminal-light.svg" />
+  <img width="100%" src="assets/preview/20-boot-log-terminal-dark.svg" alt="System Boot-Log Terminal" />
+</picture>
+
+### 21 · Brutalist Editorial Dispatch (Creative Pack)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/preview/21-brutalist-dispatch-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/preview/21-brutalist-dispatch-light.svg" />
+  <img width="100%" src="assets/preview/21-brutalist-dispatch-dark.svg" alt="Brutalist Editorial Dispatch" />
+</picture>
+
+Browse all 21 verified dual-theme designs in the [Artifact Plugin Catalog](docs/CATALOG.md).
 
 ## Rotation Strategies (`profile-artifacts.config.json`)
 | Strategy | Behavior |

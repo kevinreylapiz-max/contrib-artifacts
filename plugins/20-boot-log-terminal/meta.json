@@ -1,0 +1,12 @@
+{
+  "id": "20",
+  "slug": "20-boot-log-terminal",
+  "title": "System Boot-Log Terminal",
+  "tier": "Telemetry",
+  "motion": true,
+  "origin": "Creative Pack",
+  "desc": "Monospace kernel boot log summarizing live telemetry with 16-week velocity bars",
+  "height": 280,
+  "author": "kevinreylapiz-max",
+  "tags": ["telemetry", "motion", "terminal", "boot-log", "monospace"]
+}

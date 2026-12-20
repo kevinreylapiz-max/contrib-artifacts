@@ -1,0 +1,12 @@
+{
+  "id": "19",
+  "slug": "19-rpg-character-sheet",
+  "title": "RPG Character Sheet",
+  "tier": "Flagships",
+  "motion": true,
+  "origin": "Creative Pack",
+  "desc": "Developer RPG card with class, level/XP progress, real-data stat bars, and active quests",
+  "height": 280,
+  "author": "kevinreylapiz-max",
+  "tags": ["flagships", "motion", "rpg", "character-sheet", "stats"]
+}
