@@ -1,4 +1,4 @@
-import { fmt, f1, tx, cellColor, gridMetrics, baseGridCoords, monthTicksPal } from "../../src/core.mjs";
+import { fmt, f1, tx, cellColor, gridMetrics, baseGridCoords, monthTicksPal, buildOrthogonalTrace } from "../../src/core.mjs";
 
 function escXml(s) {
   return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -43,27 +43,22 @@ export default function render(p, d) {
   b += '<clipPath id="dash-heat-clip"><rect x="54" y="88" width="840" height="114" rx="4" /></clipPath>';
   b += '<clipPath id="dash-mix-clip"><rect x="32" y="272" width="272" height="10" rx="5" /></clipPath>';
   b += '<clipPath id="dash-spark-clip"><rect x="622" y="268" width="270" height="54" rx="4" /></clipPath>';
-  b += '<linearGradient id="d22-scan-grad" x1="0%" y1="0%" x2="100%" y2="0%">' +
-    '<stop offset="0%" stop-color="' + p.cyan + '" stop-opacity="0" />' +
-    '<stop offset="50%" stop-color="' + p.cyan + '" stop-opacity="0.30" />' +
-    '<stop offset="100%" stop-color="' + p.cyan + '" stop-opacity="0" />' +
-    '</linearGradient>';
   b += "</defs>";
 
   let css = "";
-  css += "@keyframes d22Pulse{0%,100%{opacity:1}50%{opacity:.42}}";
-  css += "@keyframes d22Wave{0%,100%{opacity:1}50%{opacity:.54}}";
-  css += "@keyframes d22Breath{0%,100%{opacity:1}50%{opacity:.78}}";
+  css += "@keyframes d22Pulse{0%,100%{opacity:1}50%{opacity:.72}}";
+  css += "@keyframes d22Via{0%,100%{opacity:1}50%{opacity:.42}}";
+  css += "@keyframes d22Breath{0%,100%{opacity:1}50%{opacity:.82}}";
+  css += "@keyframes d22Laser{0%{stroke-dashoffset:100}100%{stroke-dashoffset:0}}";
   css += "@keyframes d22Comet{0%{stroke-dashoffset:100}100%{stroke-dashoffset:0}}";
-  css += "@keyframes d22Ring{0%{transform:scale(1);opacity:.78}100%{transform:scale(2.55);opacity:0}}";
-  css += "@keyframes d22Scan{0%{transform:translateX(-84px);opacity:0}8%{opacity:1}88%{opacity:1}100%{transform:translateX(840px);opacity:0}}";
+  css += "@keyframes d22Ring{0%{transform:scale(1);opacity:.82}100%{transform:scale(2.35);opacity:0}}";
   css += ".d22-shimmer{animation:d22Pulse 3.2s ease-in-out infinite}";
-  css += ".d22-wave{animation:d22Wave 4.4s ease-in-out infinite}";
-  css += ".d22-bar{transform-box:fill-box;transform-origin:left center;animation:d22Breath 4.8s ease-in-out infinite}";
-  css += ".d22-comet{stroke-dasharray:24 76;stroke-dashoffset:0;animation:d22Comet 4.2s linear infinite}";
-  css += ".d22-ring{transform-box:fill-box;transform-origin:center;animation:d22Ring 2.4s ease-out infinite}";
-  css += ".d22-scan{animation:d22Scan 7.2s linear infinite}";
-  css += "@media (prefers-reduced-motion: reduce){.d22-shimmer,.d22-wave,.d22-bar,.d22-comet,.d22-ring,.d22-scan{animation:none!important}.d22-comet,.d22-ring,.d22-scan{opacity:0!important}}";
+  css += ".d22-via{animation:d22Via 3s ease-in-out infinite}";
+  css += ".d22-bar{transform-box:fill-box;transform-origin:left center;animation:d22Breath 5.2s ease-in-out infinite}";
+  css += ".d22-laser{animation:d22Laser 4.8s linear infinite}";
+  css += ".d22-comet{stroke-dasharray:22 78;stroke-dashoffset:0;animation:d22Comet 5s linear infinite}";
+  css += ".d22-ring{transform-box:fill-box;transform-origin:center;animation:d22Ring 2.6s ease-out infinite}";
+  css += "@media (prefers-reduced-motion: reduce){.d22-shimmer,.d22-via,.d22-bar,.d22-laser,.d22-comet,.d22-ring{animation:none!important}.d22-laser,.d22-comet,.d22-ring{opacity:0!important}}";
 
   b += monthTicksPal(d, p, gm.x0, gm.step, 84);
   b += tx(48, 102, "Sun", p.mute, 11.5, 500, "end");
@@ -81,17 +76,57 @@ export default function render(p, d) {
     const strokeCol = isPeak ? p.ink : (c.lv >= 3 ? p.cyan : (c.lv >= 1 ? p.borderHi : p.border));
     const strokeW = isPeak ? "1.35" : (c.lv >= 4 ? "0.9" : (c.lv >= 1 ? "0.65" : "0.5"));
     const isLive = (c.lv >= 4 || isPeak);
-    const isActive = (c.lv >= 1);
-    const cls = isLive ? "d22-shimmer" : (isActive ? "d22-wave" : "");
-    const del = isLive ? (isPeak ? 0 : (((c.wi + c.wd) % 8) * 0.2)) : (((c.wi * 0.08 + c.wd * 0.05) % 4.4));
-    const styleAttr = cls ? (' style="animation-delay:' + f1(del) + 's"') : "";
-    b += '<rect' + (cls ? (' class="' + cls + '"') : "") +
+    const del = ((c.wi + c.wd) % 14) * 0.16;
+    const styleAttr = isLive ? (' style="animation-delay:' + del.toFixed(2) + 's"') : "";
+    b += '<rect' + (isLive ? ' class="d22-shimmer"' : "") +
       ' x="' + f1(c.x) + '" y="' + f1(c.y) +
       '" width="' + f1(c.size) + '" height="' + f1(c.size) +
       '" rx="2.8" fill="' + col + '" fill-opacity="' + op +
       '" stroke="' + strokeCol + '" stroke-width="' + strokeW + '"' + styleAttr + ' />';
   }
-  b += '<rect class="d22-scan" x="58" y="90" width="76" height="106" rx="3" fill="url(#d22-scan-grad)" />';
+  const wkNodes = [];
+  const _weeksArr = Array.isArray(d.weeks) ? d.weeks : [];
+  for (let wi = 0; wi < _weeksArr.length; wi++) {
+    const _wDays = Array.isArray(_weeksArr[wi].days) ? _weeksArr[wi].days : (Array.isArray(_weeksArr[wi].contributionDays) ? _weeksArr[wi].contributionDays : []);
+    let best = null;
+    for (let di = 0; di < _wDays.length; di++) {
+      const dy = _wDays[di];
+      const cnt = Number(dy.count !== undefined ? dy.count : (dy.contributionCount || 0));
+      const wd = typeof dy.weekday === "number" ? dy.weekday : di;
+      if (cnt > 0 && (!best || cnt > best.count)) {
+        best = { count: cnt, weekday: wd, date: String(dy.date || "") };
+      }
+    }
+    if (best) {
+      wkNodes.push({
+        x: gm.x0 + wi * gm.step + gm.size / 2,
+        y: gm.y0 + best.weekday * gm.step + gm.size / 2,
+        count: best.count,
+        date: best.date,
+        wi
+      });
+    }
+  }
+  const _sortedCnt = wkNodes.map((n) => n.count).sort((a, z) => a - z);
+  const q3Val = (typeof d.q3 === "number" && d.q3 > 0) ? d.q3 : (_sortedCnt.length > 0 ? _sortedCnt[Math.floor(_sortedCnt.length * 0.75)] : 1);
+  if (wkNodes.length > 1) {
+    const tr = buildOrthogonalTrace(wkNodes);
+    b += '<path d="' + tr + '" fill="none" stroke="' + p.bg + '" stroke-width="2.8" stroke-opacity="0.45" stroke-linejoin="round" />';
+    b += '<path d="' + tr + '" fill="none" stroke="' + p.ink2 + '" stroke-width="1.2" stroke-opacity="0.38" stroke-linejoin="round" />';
+    b += '<path class="d22-laser" pathLength="100" d="' + tr + '" fill="none" stroke="' + p.cyan + '" stroke-width="4.4" stroke-opacity="0.30" stroke-dasharray="16 84" stroke-dashoffset="0" stroke-linecap="round" stroke-linejoin="round" />';
+    b += '<path class="d22-laser" pathLength="100" d="' + tr + '" fill="none" stroke="' + p.cyan + '" stroke-width="2.1" stroke-dasharray="16 84" stroke-dashoffset="0" stroke-linecap="round" stroke-linejoin="round" />';
+  }
+  for (let i = 0; i < wkNodes.length; i++) {
+    const nd = wkNodes[i];
+    if (peakDate !== "" && nd.date === peakDate && peakCount > 0) {
+      b += '<circle class="d22-ring" cx="' + f1(nd.x) + '" cy="' + f1(nd.y) + '" r="4.4" fill="none" stroke="' + p.green + '" stroke-width="1.4" />';
+      b += '<circle class="d22-peak" cx="' + f1(nd.x) + '" cy="' + f1(nd.y) + '" r="4.2" fill="' + p.green + '" stroke="' + p.ink + '" stroke-width="1.2" />';
+    } else if (nd.count >= q3Val) {
+      b += '<circle class="d22-via" cx="' + f1(nd.x) + '" cy="' + f1(nd.y) + '" r="2.8" fill="' + p.cyan + '" stroke="' + p.bg + '" stroke-width="1.1" style="animation-delay:' + ((nd.wi % 6) * 0.25).toFixed(2) + 's" />';
+    } else {
+      b += '<circle class="d22-wpeak" cx="' + f1(nd.x) + '" cy="' + f1(nd.y) + '" r="2.0" fill="' + p.cyan + '" fill-opacity="0.85" stroke="' + p.bg + '" stroke-width="0.9" />';
+    }
+  }
   b += "</g>";
 
   b += tx(58, 214, "Less", p.mute, 11.5, 500, "start");
@@ -101,6 +136,11 @@ export default function render(p, d) {
       lcl.f + '" fill-opacity="' + lcl.o + '" stroke="' + (lv === 0 ? p.border : p.borderHi) + '" stroke-width="0.6" />';
   }
   b += tx(170, 214, "More", p.mute, 11.5, 500, "start");
+  b += '<line x1="210" y1="204" x2="210" y2="216" stroke="' + p.borderHi + '" stroke-width="1" />';
+  b += '<circle cx="224" cy="210" r="2.6" fill="' + p.cyan + '" stroke="' + p.bg + '" stroke-width="0.9" />';
+  b += tx(232, 214, "Week peak (" + wkNodes.length + ")", p.mute, 11.5, 500, "start");
+  b += '<circle cx="354" cy="210" r="3.6" fill="' + p.green + '" stroke="' + p.ink + '" stroke-width="1.0" />';
+  b += tx(363, 214, "Peak", p.mute, 11.5, 500, "start");
   const peakText = peakDate && peakCount > 0 ? ("Peak: " + peakDate + " (" + fmt(peakCount) + ")") : "No peak recorded";
   b += tx(888, 214, peakText + " \u00b7 Active: " + fmt(activeDays) + "d", p.ink2, 11.5, 500, "end");
 

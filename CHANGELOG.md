@@ -35,6 +35,12 @@ All notable changes to **contrib-artifacts** follow Semantic Versioning starting
 ## v0.1.0 - 2026-12-20
 - Initial open-source extraction: 16 dual-theme zero-SMIL SVG plugins, verifier gate, `data-reactive` rotator, composite `action.yml`, and CI workflow.
 
+## [1.3.4] - 2026-12-21
+
+- Replaced the horizontal scan sweep in `22-live-engineering-dashboard` with the orthogonal laser trace from `16-hybrid-telemetry-pulse` (`buildOrthogonalTrace`, dual-layer `p.cyan` beam with subtle `p.ink2` PCB rail, `pathLength="100"`, `prefers-reduced-motion: reduce`).
+- Added weekly peak indicators inspired by `14-pcb-circuit-trace`: every active week peak gets a cyan via marker, `>= q3` weeks pulse (`d22-via`), and the overall peak day wears a green pulsing ring (`d22-ring`), plus compact `Week peak (N)` and `Peak` legend keys.
+- Synced the Quick Start Action pin in `README.md` from `@v1.2.0` to `@v1.3.4`.
+
 ## [1.3.3] - 2026-12-21
 
 - Upgraded `22-live-engineering-dashboard` heatmap motion so all active cells (`lv >= 1`) ripple in a staggered column wave (`d22-wave`), `lv >= 4`/peak cells breathe cleanly (`d22-shimmer`), and a palette-only cyan telemetry sweep (`d22-scan`) crosses the grid with full `prefers-reduced-motion: reduce` support.

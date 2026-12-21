@@ -36,7 +36,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: kevinreylapiz-max/contrib-artifacts@v1.2.0
+      - uses: kevinreylapiz-max/contrib-artifacts@v1.3.4
         with:
           owner: ${{ github.repository_owner }}
           mode: rotate
