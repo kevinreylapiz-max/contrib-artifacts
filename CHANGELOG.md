@@ -35,6 +35,11 @@ All notable changes to **contrib-artifacts** follow Semantic Versioning starting
 ## v0.1.0 - 2026-12-20
 - Initial open-source extraction: 16 dual-theme zero-SMIL SVG plugins, verifier gate, `data-reactive` rotator, composite `action.yml`, and CI workflow.
 
+## [1.3.3] - 2026-12-21
+
+- Upgraded `22-live-engineering-dashboard` heatmap motion so all active cells (`lv >= 1`) ripple in a staggered column wave (`d22-wave`), `lv >= 4`/peak cells breathe cleanly (`d22-shimmer`), and a palette-only cyan telemetry sweep (`d22-scan`) crosses the grid with full `prefers-reduced-motion: reduce` support.
+- Tuned weekly cadence comet (`4.2s`) and pulsing node ring (`2.4s`) timing for cohesive pacing.
+
 ## [1.3.2] - 2026-12-20
 
 - Fixed `plugins/22-live-engineering-dashboard/render.mjs` returning a bare string instead of `{ b, css }`, which caused `svgWrap` to emit empty 1,548-byte frames with no body or reduced-motion guard.
