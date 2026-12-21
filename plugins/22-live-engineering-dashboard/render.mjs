@@ -43,18 +43,27 @@ export default function render(p, d) {
   b += '<clipPath id="dash-heat-clip"><rect x="54" y="88" width="840" height="114" rx="4" /></clipPath>';
   b += '<clipPath id="dash-mix-clip"><rect x="32" y="272" width="272" height="10" rx="5" /></clipPath>';
   b += '<clipPath id="dash-spark-clip"><rect x="622" y="268" width="270" height="54" rx="4" /></clipPath>';
+  b += '<linearGradient id="d22-scan-grad" x1="0%" y1="0%" x2="100%" y2="0%">' +
+    '<stop offset="0%" stop-color="' + p.cyan + '" stop-opacity="0" />' +
+    '<stop offset="50%" stop-color="' + p.cyan + '" stop-opacity="0.30" />' +
+    '<stop offset="100%" stop-color="' + p.cyan + '" stop-opacity="0" />' +
+    '</linearGradient>';
   b += "</defs>";
 
   let css = "";
-  css += "@keyframes d22Pulse{0%,100%{opacity:1}50%{opacity:.58}}";
-  css += "@keyframes d22Breath{0%,100%{opacity:1}50%{opacity:.82}}";
+  css += "@keyframes d22Pulse{0%,100%{opacity:1}50%{opacity:.42}}";
+  css += "@keyframes d22Wave{0%,100%{opacity:1}50%{opacity:.54}}";
+  css += "@keyframes d22Breath{0%,100%{opacity:1}50%{opacity:.78}}";
   css += "@keyframes d22Comet{0%{stroke-dashoffset:100}100%{stroke-dashoffset:0}}";
-  css += "@keyframes d22Ring{0%{transform:scale(1);opacity:.65}100%{transform:scale(2.35);opacity:0}}";
-  css += ".d22-shimmer{animation:d22Pulse 4.2s ease-in-out infinite}";
-  css += ".d22-bar{transform-box:fill-box;transform-origin:left center;animation:d22Breath 5.4s ease-in-out infinite}";
-  css += ".d22-comet{stroke-dasharray:22 78;stroke-dashoffset:0;animation:d22Comet 5.5s linear infinite}";
-  css += ".d22-ring{transform-box:fill-box;transform-origin:center;animation:d22Ring 2.9s ease-out infinite}";
-  css += "@media (prefers-reduced-motion: reduce){.d22-shimmer,.d22-bar,.d22-comet,.d22-ring{animation:none!important}.d22-comet,.d22-ring{opacity:0!important}}";
+  css += "@keyframes d22Ring{0%{transform:scale(1);opacity:.78}100%{transform:scale(2.55);opacity:0}}";
+  css += "@keyframes d22Scan{0%{transform:translateX(-84px);opacity:0}8%{opacity:1}88%{opacity:1}100%{transform:translateX(840px);opacity:0}}";
+  css += ".d22-shimmer{animation:d22Pulse 3.2s ease-in-out infinite}";
+  css += ".d22-wave{animation:d22Wave 4.4s ease-in-out infinite}";
+  css += ".d22-bar{transform-box:fill-box;transform-origin:left center;animation:d22Breath 4.8s ease-in-out infinite}";
+  css += ".d22-comet{stroke-dasharray:24 76;stroke-dashoffset:0;animation:d22Comet 4.2s linear infinite}";
+  css += ".d22-ring{transform-box:fill-box;transform-origin:center;animation:d22Ring 2.4s ease-out infinite}";
+  css += ".d22-scan{animation:d22Scan 7.2s linear infinite}";
+  css += "@media (prefers-reduced-motion: reduce){.d22-shimmer,.d22-wave,.d22-bar,.d22-comet,.d22-ring,.d22-scan{animation:none!important}.d22-comet,.d22-ring,.d22-scan{opacity:0!important}}";
 
   b += monthTicksPal(d, p, gm.x0, gm.step, 84);
   b += tx(48, 102, "Sun", p.mute, 11.5, 500, "end");
@@ -72,14 +81,17 @@ export default function render(p, d) {
     const strokeCol = isPeak ? p.ink : (c.lv >= 3 ? p.cyan : (c.lv >= 1 ? p.borderHi : p.border));
     const strokeW = isPeak ? "1.35" : (c.lv >= 4 ? "0.9" : (c.lv >= 1 ? "0.65" : "0.5"));
     const isLive = (c.lv >= 4 || isPeak);
-    const del = ((c.wi + c.wd) % 12) * 0.25;
-    const styleAttr = isLive ? (' style="animation-delay:' + f1(del) + 's"') : "";
-    b += '<rect' + (isLive ? ' class="d22-shimmer"' : "") +
+    const isActive = (c.lv >= 1);
+    const cls = isLive ? "d22-shimmer" : (isActive ? "d22-wave" : "");
+    const del = isLive ? (isPeak ? 0 : (((c.wi + c.wd) % 8) * 0.2)) : (((c.wi * 0.08 + c.wd * 0.05) % 4.4));
+    const styleAttr = cls ? (' style="animation-delay:' + f1(del) + 's"') : "";
+    b += '<rect' + (cls ? (' class="' + cls + '"') : "") +
       ' x="' + f1(c.x) + '" y="' + f1(c.y) +
       '" width="' + f1(c.size) + '" height="' + f1(c.size) +
       '" rx="2.8" fill="' + col + '" fill-opacity="' + op +
       '" stroke="' + strokeCol + '" stroke-width="' + strokeW + '"' + styleAttr + ' />';
   }
+  b += '<rect class="d22-scan" x="58" y="90" width="76" height="106" rx="3" fill="url(#d22-scan-grad)" />';
   b += "</g>";
 
   b += tx(58, 214, "Less", p.mute, 11.5, 500, "start");
