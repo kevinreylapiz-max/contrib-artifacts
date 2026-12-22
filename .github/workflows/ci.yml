@@ -27,7 +27,7 @@ jobs:
       - name: Run unit tests
         run: npm test
 
-      - name: Build and verify all 21 plugins against demo fixture
+      - name: Build and verify all 22 plugins against demo fixture
         run: |
           node scripts/build.mjs --all --fixture fixtures/demo-contributions.json --out tmp-out
           node scripts/verify.mjs --dir tmp-out --fixture fixtures/demo-contributions.json
