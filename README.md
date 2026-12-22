@@ -124,14 +124,46 @@ Then embed `active-dark.svg` / `active-light.svg` in your `README.md`:
   <img width="100%" src="assets/preview/21-brutalist-dispatch-dark.svg" alt="Brutalist Editorial Dispatch" />
 </picture>
 
-Browse all 21 verified dual-theme designs in the [Artifact Plugin Catalog](docs/CATALOG.md).
+### 22 · Live Engineering Dashboard
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/preview/22-live-engineering-dashboard-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/preview/22-live-engineering-dashboard-light.svg" />
+  <img width="100%" src="assets/preview/22-live-engineering-dashboard-dark.svg" alt="Live Engineering Dashboard" />
+</picture>
+
+Browse all 22 verified dual-theme designs in the [Artifact Plugin Catalog](docs/CATALOG.md).
+
+## Action Inputs & Outputs
+
+| Input | Required | Default | Description |
+| :--- | :---: | :--- | :--- |
+| `owner` | Yes | `—` | GitHub username to fetch contribution stats for. |
+| `mode` | No | `rotate` | Build mode: `rotate`, `plugin`, or `all`. |
+| `strategy` | No | `data-reactive` | Rotation strategy: `data-reactive`, `weekday-weekend`, `daily-cycle`, or `pinned`. |
+| `theme` | No | `""` | Optional explicit plugin slug override (e.g. `16-hybrid-telemetry-pulse`). |
+| `palette` | No | `auto` | Palette preset (`auto` or any preset listed below). |
+| `clean` | No | `"false"` | Minimal profile chrome (hides gallery index prefix and tier pill). |
+| `active-only` | No | `"false"` | Write only `active-dark.svg` and `active-light.svg`. |
+| `output-dir` | No | `assets/contrib` | Directory in caller workspace where SVGs are written. |
+| `data-file` | No | `data/contributions.json` | Optional snapshot JSON path for fallback rendering. |
+| `config-file` | No | `""` | Optional path to `profile-artifacts.config.json`. |
+| `token` | No | `""` | Optional PAT with `read:user` scope for private contribution counts. |
+
+| Output | Description |
+| :--- | :--- |
+| `active-theme` | Selected plugin slug or `all`. |
+| `active-palette` | Selected palette preset name. |
+| `reason` | Selection reason reported by the rotation engine. |
+| `svg-dark` | Path to generated dark-mode SVG. |
+| `svg-light` | Path to generated light-mode SVG. |
+| `total` | Total contribution count rendered. |
 
 ## Built-In Theme Palettes
 Every plugin declares its own fitting dark/light palette in `meta.json`. Override globally anytime with `--palette <name>` or `palette:` in `action.yml`.
 
 | Preset | Default Designs | Style |
 | :--- | :--- | :--- |
-| `ai-systems-lab` | `16` | Deep slate, monotonic sky-cyan ramp, emerald peaks |
+| `ai-systems-lab` | `16, 22` | Deep slate, monotonic sky-cyan ramp, emerald peaks |
 | `github-classic` | `01, 04–10` | Classic GitHub emerald contribution scale |
 | `arcade-neon` | `17, 18` | Indigo cabinet, neon cyan, magenta & gold |
 | `pcb-emerald` | `12, 14` | FR-4 solder-mask green & copper-gold traces |
