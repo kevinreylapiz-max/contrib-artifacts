@@ -1,6 +1,6 @@
 # Artifact Plugin Catalog
 
-All **21 plugins** rendered in their own dark/light palettes from `fixtures/demo-contributions.json`.
+All **22 plugins** rendered in their own dark/light palettes from `fixtures/demo-contributions.json`.
 
 Override any design's colors anytime with `--palette <preset>` (`ai-systems-lab`, `github-classic`, `arcade-neon`, `pcb-emerald`, `phosphor-tty`, `rpg-parchment`, `swiss-editorial`, `neural-violet`).
 
@@ -222,4 +222,14 @@ Developer RPG card with class, level/XP progress, real-data stat bars, and activ
   <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/19-rpg-character-sheet-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/preview/19-rpg-character-sheet-light.svg" />
   <img width="100%" src="../assets/preview/19-rpg-character-sheet-dark.svg" alt="RPG Character Sheet" />
+</picture>
+
+## Live Dashboard (1)
+
+### 22. Live Engineering Dashboard
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/22-live-engineering-dashboard-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/22-live-engineering-dashboard-light.svg" />
+  <img width="100%" src="../assets/preview/22-live-engineering-dashboard-dark.svg" alt="Live Engineering Dashboard" />
 </picture>
