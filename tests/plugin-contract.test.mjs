@@ -42,10 +42,13 @@ test("all plugins satisfy the { b, css } return contract, zero-SMIL, and reduced
         assert.match(res.css, /@keyframes\s+[A-Za-z0-9_-]+/, `${slug} (${mode}): motion plugin css missing @keyframes`);
       }
 
-      const svg = svgWrap(meta, pal, data, res.b, res.css || "", meta.height || 360, "", "", { clean: true });
+      const svg = svgWrap(meta, pal, data, res.b, res.css || "", meta.height || 360, res.footL || "", res.footR || "", { clean: true, headerExtra: res.headerExtra || "" });
       assert.ok(svg.length >= 2000, `${slug} (${mode}): wrapped SVG unexpectedly small (${svg.length})`);
       assert.doesNotMatch(svg, /<animate/i, `${slug} (${mode}): SMIL <animate> is forbidden`);
       assert.doesNotMatch(svg, /<text[^>]*>[^<]*(\bundefined\b|\bNaN\b|\[object Object\])/, `${slug} (${mode}): placeholder text detected`);
+      assert.doesNotMatch(svg, /zero SMIL/i, `${slug} (${mode}): internal 'zero SMIL' jargon must not appear in SVG text`);
+      assert.equal(svg.includes(meta.id + " · " + meta.title), false, `${slug} (${mode}): clean SVG must omit gallery index prefix`);
+      assert.doesNotMatch(svg, /(FOUNDATIONS|TELEMETRY|ANALYTICAL|FLAGSHIPS)\s+·\s+(MOTION|STATIC)/, `${slug} (${mode}): clean SVG must omit tier pill`);
 
       if (meta.motion === true) {
         assert.match(svg, /prefers-reduced-motion:\s*reduce/, `${slug} (${mode}): missing prefers-reduced-motion guard`);

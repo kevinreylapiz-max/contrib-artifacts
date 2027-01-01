@@ -265,7 +265,7 @@ export default function render(p, d) {
 
   b += "</g>";
 
-  const footL = d.login + " · " + hits.length + " brick collisions solved at dt=1/60s · zero SMIL";
+  const footL = d.login + " · " + hits.length + " brick collisions solved at dt=1/60s";
   const footR = fmt(d.totals.total) + " total · " + d.curStreak + "d streak · peak " + d.peak.count;
   return { b, css, footL, footR };
 }

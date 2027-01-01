@@ -312,7 +312,6 @@ function renderGallery() {
       '    <div class="card-row-1">',
       '      <div class="card-title-wrap">',
       '        <h3 class="card-title">' + esc(pl.title) + "</h3>",
-      '        <span class="card-id">#' + esc(pl.id) + "</span>",
       "      </div>",
       '      <div class="card-badges">',
       (pl.motion ? '<span class="motion-tag">● Motion</span>' : ""),
