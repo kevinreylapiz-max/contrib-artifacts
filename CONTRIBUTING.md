@@ -17,11 +17,16 @@ plugins/<slug>/
 ### Design & CI Contract
 1. Import shared helpers from `../../src/core.mjs` (`tx`, `f1`, `fmt`, `cellColor`, `gridMetrics`, `monthTicksPal`, etc.).
 2. Assign a matching `"palette"` preset from `src/themes.mjs` in your plugin `meta.json` (or propose a new dual-mode preset with monotonic `levels[0..4]`) and use only tokens passed in `p`.
-3. Keep typography at **11.5px or larger**, clip inside `<clipPath>`, and avoid `filter: brightness` or SMIL `<animate>`.
-4. Wrap CSS animations with `prefers-reduced-motion: reduce` (handled automatically by `svgWrap`), include `transform-box` for CSS transforms, and use `pathLength="100"` for animated `stroke-dasharray` traces (`class="ms"`).
-5. Run locally before opening a PR:
+3. **Creator Identity**: Set `"author"` in `meta.json` to your GitHub handle (`"your-handle"`) or an object (`{ "name": "Your Name", "github": "your-handle", "role": "Community Creator", "url": "https://github.com/your-handle" }`). Once merged, your avatar, role, and designs automatically appear in the Studio Dashboard's **Creators & Community** showcase.
+4. **Tier Progression**: Set `"tier"` (`Foundations`, `Telemetry`, `Analytical`, `Flagships`, or `Masterpiece`) or an explicit `"rank"` (`common`, `uncommon`, `rare`, `epic`, `mythic`) to place your design on the Studio progression ladder.
+5. Keep typography at **11.5px or larger**, clip inside `<clipPath>`, and avoid `filter: brightness` or SMIL `<animate>`.
+6. Wrap CSS animations with `prefers-reduced-motion: reduce` (handled automatically by `svgWrap`), include `transform-box` for CSS transforms, and use `pathLength="100"` for animated `stroke-dasharray` traces (`class="ms"`).
+7. Run locally before opening a PR:
 
 ```bash
+npm run lint
+npm test
 npm run build
+npm run gallery
 npm run verify
 ```

@@ -1,0 +1,1061 @@
+{
+  "version": "1.3.4",
+  "totalPlugins": 22,
+  "totalThemes": 8,
+  "totalCreators": 1,
+  "tiers": [
+    {
+      "id": "common",
+      "level": 1,
+      "label": "Common",
+      "group": "Foundations",
+      "color": "#94A3B8",
+      "desc": "Clean, timeless static contribution baselines",
+      "count": 4
+    },
+    {
+      "id": "uncommon",
+      "level": 2,
+      "label": "Uncommon",
+      "group": "Telemetry",
+      "color": "#34D399",
+      "desc": "Statistical distributions, cadence, and log views",
+      "count": 5
+    },
+    {
+      "id": "rare",
+      "level": 3,
+      "label": "Rare",
+      "group": "Analytical",
+      "color": "#38BDF8",
+      "desc": "Multi-signal waveforms, terrain, and editorial layouts",
+      "count": 5
+    },
+    {
+      "id": "epic",
+      "level": 4,
+      "label": "Epic",
+      "group": "Flagships",
+      "color": "#A78BFA",
+      "desc": "Isometric 3D, PCB routing, neural DAGs, arcade & RPG",
+      "count": 7
+    },
+    {
+      "id": "mythic",
+      "level": 5,
+      "label": "Mythic",
+      "group": "Masterpiece",
+      "color": "#F59E0B",
+      "desc": "Unified multi-panel live engineering dashboards",
+      "count": 1
+    }
+  ],
+  "themes": [
+    {
+      "id": "ai-systems-lab",
+      "label": "Slate Cyan",
+      "count": 2,
+      "dark": {
+        "bg": "#080B12",
+        "cyan": "#38BDF8",
+        "indigo": "#818CF8",
+        "green": "#34D399",
+        "levels": [
+          "#1B2436",
+          "#38BDF8",
+          "#38BDF8",
+          "#38BDF8",
+          "#38BDF8"
+        ]
+      },
+      "light": {
+        "bg": "#F7F9FC",
+        "cyan": "#0284C7",
+        "indigo": "#4F46E5",
+        "green": "#059669",
+        "levels": [
+          "#E2E8F0",
+          "#0284C7",
+          "#0284C7",
+          "#0284C7",
+          "#0284C7"
+        ]
+      }
+    },
+    {
+      "id": "github-classic",
+      "label": "GitHub Classic Emerald",
+      "count": 8,
+      "dark": {
+        "bg": "#0D1117",
+        "cyan": "#39D353",
+        "indigo": "#26A641",
+        "green": "#56D364",
+        "levels": [
+          "#21262D",
+          "#0E4429",
+          "#006D32",
+          "#26A641",
+          "#39D353"
+        ]
+      },
+      "light": {
+        "bg": "#F6F8FA",
+        "cyan": "#216E39",
+        "indigo": "#40C463",
+        "green": "#30A14E",
+        "levels": [
+          "#EBEDF0",
+          "#9BE9A8",
+          "#40C463",
+          "#30A14E",
+          "#216E39"
+        ]
+      }
+    },
+    {
+      "id": "arcade-neon",
+      "label": "Arcade Cabinet Neon",
+      "count": 2,
+      "dark": {
+        "bg": "#0A0716",
+        "cyan": "#22D3EE",
+        "indigo": "#F472B6",
+        "green": "#FACC15",
+        "levels": [
+          "#2A1E52",
+          "#1D4E89",
+          "#7C3AED",
+          "#EC4899",
+          "#FACC15"
+        ]
+      },
+      "light": {
+        "bg": "#FAF5FF",
+        "cyan": "#0284C7",
+        "indigo": "#DB2777",
+        "green": "#D97706",
+        "levels": [
+          "#E9D5FF",
+          "#67E8F9",
+          "#A78BFA",
+          "#F472B6",
+          "#F59E0B"
+        ]
+      }
+    },
+    {
+      "id": "pcb-emerald",
+      "label": "PCB Solder Mask",
+      "count": 2,
+      "dark": {
+        "bg": "#06140E",
+        "cyan": "#EAB308",
+        "indigo": "#34D399",
+        "green": "#FACC15",
+        "levels": [
+          "#1A3D2E",
+          "#166534",
+          "#15803D",
+          "#22C55E",
+          "#EAB308"
+        ]
+      },
+      "light": {
+        "bg": "#F3FAF6",
+        "cyan": "#B45309",
+        "indigo": "#047857",
+        "green": "#CA8A04",
+        "levels": [
+          "#D1E7DB",
+          "#86EFAC",
+          "#22C55E",
+          "#047857",
+          "#B45309"
+        ]
+      }
+    },
+    {
+      "id": "phosphor-tty",
+      "label": "CRT Phosphor Terminal",
+      "count": 2,
+      "dark": {
+        "bg": "#050A06",
+        "cyan": "#4ADE80",
+        "indigo": "#FFB000",
+        "green": "#39FF14",
+        "levels": [
+          "#182E1C",
+          "#166534",
+          "#16A34A",
+          "#4ADE80",
+          "#FFB000"
+        ]
+      },
+      "light": {
+        "bg": "#F4F7F3",
+        "cyan": "#15803D",
+        "indigo": "#B45309",
+        "green": "#16A34A",
+        "levels": [
+          "#D4E0D2",
+          "#86EFAC",
+          "#22C55E",
+          "#15803D",
+          "#B45309"
+        ]
+      }
+    },
+    {
+      "id": "rpg-parchment",
+      "label": "RPG Vellum & Gold",
+      "count": 1,
+      "dark": {
+        "bg": "#120F1C",
+        "cyan": "#F59E0B",
+        "indigo": "#A78BFA",
+        "green": "#10B981",
+        "levels": [
+          "#332A4A",
+          "#5B21B6",
+          "#7C3AED",
+          "#D97706",
+          "#FACC15"
+        ]
+      },
+      "light": {
+        "bg": "#FAF5EB",
+        "cyan": "#B45309",
+        "indigo": "#6D28D9",
+        "green": "#047857",
+        "levels": [
+          "#E4D7BE",
+          "#DDD6FE",
+          "#A78BFA",
+          "#D97706",
+          "#92400E"
+        ]
+      }
+    },
+    {
+      "id": "swiss-editorial",
+      "label": "Swiss Editorial Ink",
+      "count": 2,
+      "dark": {
+        "bg": "#111110",
+        "cyan": "#EF4444",
+        "indigo": "#F59E0B",
+        "green": "#EAB308",
+        "levels": [
+          "#2C2C28",
+          "#7F1D1D",
+          "#B91C1C",
+          "#EF4444",
+          "#F87171"
+        ]
+      },
+      "light": {
+        "bg": "#F4F1EA",
+        "cyan": "#C81E1E",
+        "indigo": "#141413",
+        "green": "#B45309",
+        "levels": [
+          "#DDD6C8",
+          "#FCA5A5",
+          "#EF4444",
+          "#B91C1C",
+          "#7F1D1D"
+        ]
+      }
+    },
+    {
+      "id": "neural-violet",
+      "label": "Neural Tensor Violet",
+      "count": 3,
+      "dark": {
+        "bg": "#0C0A1A",
+        "cyan": "#22D3EE",
+        "indigo": "#A78BFA",
+        "green": "#34D399",
+        "levels": [
+          "#282250",
+          "#4C1D95",
+          "#7C3AED",
+          "#06B6D4",
+          "#34D399"
+        ]
+      },
+      "light": {
+        "bg": "#F8F7FF",
+        "cyan": "#0284C7",
+        "indigo": "#7C3AED",
+        "green": "#059669",
+        "levels": [
+          "#E2DBF8",
+          "#C4B5FD",
+          "#8B5CF6",
+          "#0284C7",
+          "#059669"
+        ]
+      }
+    }
+  ],
+  "creators": [
+    {
+      "handle": "kevinreylapiz-max",
+      "name": "kevinreylapiz-max",
+      "github": "kevinreylapiz-max",
+      "url": "https://github.com/kevinreylapiz-max",
+      "avatar": "https://github.com/kevinreylapiz-max.png?size=96",
+      "isCore": true,
+      "role": "Core Maintainer",
+      "plugins": [
+        "01-signal-heatmap",
+        "02-minimal-dot-matrix",
+        "03-binary-ledger",
+        "04-monthly-pill-ribbon",
+        "05-weekday-cadence",
+        "06-cumulative-curve",
+        "07-contribution-mix",
+        "08-weekly-velocity",
+        "09-streak-timeline",
+        "10-topographic-ridgeline",
+        "11-kpi-telemetry-board",
+        "12-oscilloscope-trace",
+        "13-isometric-skyline",
+        "14-pcb-circuit-trace",
+        "15-neural-weight-network",
+        "16-hybrid-telemetry-pulse",
+        "17-pacman-maze",
+        "18-breakout-grid",
+        "19-rpg-character-sheet",
+        "20-boot-log-terminal",
+        "21-brutalist-dispatch",
+        "22-live-engineering-dashboard"
+      ],
+      "count": 22
+    }
+  ],
+  "plugins": [
+    {
+      "id": "01",
+      "slug": "01-signal-heatmap",
+      "title": "Signal Heatmap",
+      "desc": "Rolling 52-54 week contribution calendar with 5-step intensity scale.",
+      "tier": "Foundations",
+      "rank": "common",
+      "rankLevel": 1,
+      "rankLabel": "Common",
+      "rankColor": "#94A3B8",
+      "motion": false,
+      "origin": "Calendar",
+      "height": 260,
+      "palette": "github-classic",
+      "tags": [
+        "foundations",
+        "static"
+      ],
+      "author": {
+        "handle": "kevinreylapiz-max",
+        "name": "kevinreylapiz-max",
+        "github": "kevinreylapiz-max",
+        "url": "https://github.com/kevinreylapiz-max",
+        "avatar": "https://github.com/kevinreylapiz-max.png?size=96",
+        "isCore": true,
+        "role": "Core Maintainer"
+      },
+      "preview": {
+        "dark": "previews/01-signal-heatmap-dark.svg",
+        "light": "previews/01-signal-heatmap-light.svg"
+      }
+    },
+    {
+      "id": "02",
+      "slug": "02-minimal-dot-matrix",
+      "title": "Precision Dot Matrix",
+      "desc": "Sqrt-scaled circles aligned identically to calendar month ticks.",
+      "tier": "Foundations",
+      "rank": "common",
+      "rankLevel": 1,
+      "rankLabel": "Common",
+      "rankColor": "#94A3B8",
+      "motion": false,
+      "origin": "Minimal",
+      "height": 260,
+      "palette": "swiss-editorial",
+      "tags": [
+        "foundations",
+        "static"
+      ],
+      "author": {
+        "handle": "kevinreylapiz-max",
+        "name": "kevinreylapiz-max",
+        "github": "kevinreylapiz-max",
+        "url": "https://github.com/kevinreylapiz-max",
+        "avatar": "https://github.com/kevinreylapiz-max.png?size=96",
+        "isCore": true,
+        "role": "Core Maintainer"
+      },
+      "preview": {
+        "dark": "previews/02-minimal-dot-matrix-dark.svg",
+        "light": "previews/02-minimal-dot-matrix-light.svg"
+      }
+    },
+    {
+      "id": "03",
+      "slug": "03-binary-ledger",
+      "title": "Binary Commit Barcode",
+      "desc": "Daily continuity strip with month markers and clean bar spacing.",
+      "tier": "Foundations",
+      "rank": "common",
+      "rankLevel": 1,
+      "rankLabel": "Common",
+      "rankColor": "#94A3B8",
+      "motion": false,
+      "origin": "Minimal",
+      "height": 260,
+      "palette": "phosphor-tty",
+      "tags": [
+        "foundations",
+        "static"
+      ],
+      "author": {
+        "handle": "kevinreylapiz-max",
+        "name": "kevinreylapiz-max",
+        "github": "kevinreylapiz-max",
+        "url": "https://github.com/kevinreylapiz-max",
+        "avatar": "https://github.com/kevinreylapiz-max.png?size=96",
+        "isCore": true,
+        "role": "Core Maintainer"
+      },
+      "preview": {
+        "dark": "previews/03-binary-ledger-dark.svg",
+        "light": "previews/03-binary-ledger-light.svg"
+      }
+    },
+    {
+      "id": "04",
+      "slug": "04-monthly-pill-ribbon",
+      "title": "Monthly Aggregate Ribbon",
+      "desc": "13 capsule gauges strictly clamped with unique month labels.",
+      "tier": "Foundations",
+      "rank": "common",
+      "rankLevel": 1,
+      "rankLabel": "Common",
+      "rankColor": "#94A3B8",
+      "motion": false,
+      "origin": "Aggregate View",
+      "height": 260,
+      "palette": "github-classic",
+      "tags": [
+        "foundations",
+        "static"
+      ],
+      "author": {
+        "handle": "kevinreylapiz-max",
+        "name": "kevinreylapiz-max",
+        "github": "kevinreylapiz-max",
+        "url": "https://github.com/kevinreylapiz-max",
+        "avatar": "https://github.com/kevinreylapiz-max.png?size=96",
+        "isCore": true,
+        "role": "Core Maintainer"
+      },
+      "preview": {
+        "dark": "previews/04-monthly-pill-ribbon-dark.svg",
+        "light": "previews/04-monthly-pill-ribbon-light.svg"
+      }
+    },
+    {
+      "id": "05",
+      "slug": "05-weekday-cadence",
+      "title": "Weekday Cadence",
+      "desc": "Output distribution across days of the week with share & active days.",
+      "tier": "Telemetry",
+      "rank": "uncommon",
+      "rankLevel": 2,
+      "rankLabel": "Uncommon",
+      "rankColor": "#34D399",
+      "motion": false,
+      "origin": "Analytics",
+      "height": 260,
+      "palette": "github-classic",
+      "tags": [
+        "telemetry",
+        "static"
+      ],
+      "author": {
+        "handle": "kevinreylapiz-max",
+        "name": "kevinreylapiz-max",
+        "github": "kevinreylapiz-max",
+        "url": "https://github.com/kevinreylapiz-max",
+        "avatar": "https://github.com/kevinreylapiz-max.png?size=96",
+        "isCore": true,
+        "role": "Core Maintainer"
+      },
+      "preview": {
+        "dark": "previews/05-weekday-cadence-dark.svg",
+        "light": "previews/05-weekday-cadence-light.svg"
+      }
+    },
+    {
+      "id": "06",
+      "slug": "06-cumulative-curve",
+      "title": "Cumulative Growth Curve",
+      "desc": "Running contribution total across every week in the rolling window.",
+      "tier": "Telemetry",
+      "rank": "uncommon",
+      "rankLevel": 2,
+      "rankLabel": "Uncommon",
+      "rankColor": "#34D399",
+      "motion": false,
+      "origin": "Analytics",
+      "height": 260,
+      "palette": "github-classic",
+      "tags": [
+        "telemetry",
+        "static"
+      ],
+      "author": {
+        "handle": "kevinreylapiz-max",
+        "name": "kevinreylapiz-max",
+        "github": "kevinreylapiz-max",
+        "url": "https://github.com/kevinreylapiz-max",
+        "avatar": "https://github.com/kevinreylapiz-max.png?size=96",
+        "isCore": true,
+        "role": "Core Maintainer"
+      },
+      "preview": {
+        "dark": "previews/06-cumulative-curve-dark.svg",
+        "light": "previews/06-cumulative-curve-light.svg"
+      }
+    },
+    {
+      "id": "07",
+      "slug": "07-contribution-mix",
+      "title": "Contribution Mix",
+      "desc": "True-proportion breakdown of private, commit, PR, repo, and issue activity.",
+      "tier": "Telemetry",
+      "rank": "uncommon",
+      "rankLevel": 2,
+      "rankLabel": "Uncommon",
+      "rankColor": "#34D399",
+      "motion": false,
+      "origin": "Breakdown",
+      "height": 260,
+      "palette": "github-classic",
+      "tags": [
+        "telemetry",
+        "static"
+      ],
+      "author": {
+        "handle": "kevinreylapiz-max",
+        "name": "kevinreylapiz-max",
+        "github": "kevinreylapiz-max",
+        "url": "https://github.com/kevinreylapiz-max",
+        "avatar": "https://github.com/kevinreylapiz-max.png?size=96",
+        "isCore": true,
+        "role": "Core Maintainer"
+      },
+      "preview": {
+        "dark": "previews/07-contribution-mix-dark.svg",
+        "light": "previews/07-contribution-mix-light.svg"
+      }
+    },
+    {
+      "id": "08",
+      "slug": "08-weekly-velocity",
+      "title": "Weekly Velocity",
+      "desc": "Weekly bar chart with 4-week rolling average and non-overlapping legend.",
+      "tier": "Telemetry",
+      "rank": "uncommon",
+      "rankLevel": 2,
+      "rankLabel": "Uncommon",
+      "rankColor": "#34D399",
+      "motion": false,
+      "origin": "Analytics",
+      "height": 260,
+      "palette": "github-classic",
+      "tags": [
+        "telemetry",
+        "static"
+      ],
+      "author": {
+        "handle": "kevinreylapiz-max",
+        "name": "kevinreylapiz-max",
+        "github": "kevinreylapiz-max",
+        "url": "https://github.com/kevinreylapiz-max",
+        "avatar": "https://github.com/kevinreylapiz-max.png?size=96",
+        "isCore": true,
+        "role": "Core Maintainer"
+      },
+      "preview": {
+        "dark": "previews/08-weekly-velocity-dark.svg",
+        "light": "previews/08-weekly-velocity-light.svg"
+      }
+    },
+    {
+      "id": "09",
+      "slug": "09-streak-timeline",
+      "title": "Streak & Spike Timeline",
+      "desc": "Chronological continuous coding runs with clamped peak & month axis.",
+      "tier": "Analytical",
+      "rank": "rare",
+      "rankLevel": 3,
+      "rankLabel": "Rare",
+      "rankColor": "#38BDF8",
+      "motion": false,
+      "origin": "Timeline",
+      "height": 260,
+      "palette": "github-classic",
+      "tags": [
+        "analytical",
+        "static"
+      ],
+      "author": {
+        "handle": "kevinreylapiz-max",
+        "name": "kevinreylapiz-max",
+        "github": "kevinreylapiz-max",
+        "url": "https://github.com/kevinreylapiz-max",
+        "avatar": "https://github.com/kevinreylapiz-max.png?size=96",
+        "isCore": true,
+        "role": "Core Maintainer"
+      },
+      "preview": {
+        "dark": "previews/09-streak-timeline-dark.svg",
+        "light": "previews/09-streak-timeline-light.svg"
+      }
+    },
+    {
+      "id": "10",
+      "slug": "10-topographic-ridgeline",
+      "title": "Topographic Ridgeline",
+      "desc": "Clean static terrain profile of daily intensity across the last 8 months.",
+      "tier": "Analytical",
+      "rank": "rare",
+      "rankLevel": 3,
+      "rankLabel": "Rare",
+      "rankColor": "#38BDF8",
+      "motion": false,
+      "origin": "Terrain",
+      "height": 260,
+      "palette": "github-classic",
+      "tags": [
+        "analytical",
+        "static"
+      ],
+      "author": {
+        "handle": "kevinreylapiz-max",
+        "name": "kevinreylapiz-max",
+        "github": "kevinreylapiz-max",
+        "url": "https://github.com/kevinreylapiz-max",
+        "avatar": "https://github.com/kevinreylapiz-max.png?size=96",
+        "isCore": true,
+        "role": "Core Maintainer"
+      },
+      "preview": {
+        "dark": "previews/10-topographic-ridgeline-dark.svg",
+        "light": "previews/10-topographic-ridgeline-light.svg"
+      }
+    },
+    {
+      "id": "11",
+      "slug": "11-kpi-telemetry-board",
+      "title": "Metrics Overview Board",
+      "desc": "Clean live metrics cards with crisp separators and subtle status pulse.",
+      "tier": "Analytical",
+      "rank": "rare",
+      "rankLevel": 3,
+      "rankLabel": "Rare",
+      "rankColor": "#38BDF8",
+      "motion": true,
+      "origin": "Summary",
+      "height": 260,
+      "palette": "neural-violet",
+      "tags": [
+        "analytical",
+        "motion"
+      ],
+      "author": {
+        "handle": "kevinreylapiz-max",
+        "name": "kevinreylapiz-max",
+        "github": "kevinreylapiz-max",
+        "url": "https://github.com/kevinreylapiz-max",
+        "avatar": "https://github.com/kevinreylapiz-max.png?size=96",
+        "isCore": true,
+        "role": "Core Maintainer"
+      },
+      "preview": {
+        "dark": "previews/11-kpi-telemetry-board-dark.svg",
+        "light": "previews/11-kpi-telemetry-board-light.svg"
+      }
+    },
+    {
+      "id": "12",
+      "slug": "12-oscilloscope-trace",
+      "title": "Oscilloscope Trace",
+      "desc": "Single normalized pathLength sweep over a real daily CRT graticule.",
+      "tier": "Analytical",
+      "rank": "rare",
+      "rankLevel": 3,
+      "rankLabel": "Rare",
+      "rankColor": "#38BDF8",
+      "motion": true,
+      "origin": "Instrument",
+      "height": 260,
+      "palette": "pcb-emerald",
+      "tags": [
+        "analytical",
+        "motion"
+      ],
+      "author": {
+        "handle": "kevinreylapiz-max",
+        "name": "kevinreylapiz-max",
+        "github": "kevinreylapiz-max",
+        "url": "https://github.com/kevinreylapiz-max",
+        "avatar": "https://github.com/kevinreylapiz-max.png?size=96",
+        "isCore": true,
+        "role": "Core Maintainer"
+      },
+      "preview": {
+        "dark": "previews/12-oscilloscope-trace-dark.svg",
+        "light": "previews/12-oscilloscope-trace-light.svg"
+      }
+    },
+    {
+      "id": "13",
+      "slug": "13-isometric-skyline",
+      "title": "Centered Isometric Skyline",
+      "desc": "Gap-free centered 27x7 oblique extrusion with clamped peaks & glow caps.",
+      "tier": "Flagships",
+      "rank": "epic",
+      "rankLevel": 4,
+      "rankLabel": "Epic",
+      "rankColor": "#A78BFA",
+      "motion": true,
+      "origin": "3D Projection",
+      "height": 260,
+      "palette": "neural-violet",
+      "tags": [
+        "flagships",
+        "motion"
+      ],
+      "author": {
+        "handle": "kevinreylapiz-max",
+        "name": "kevinreylapiz-max",
+        "github": "kevinreylapiz-max",
+        "url": "https://github.com/kevinreylapiz-max",
+        "avatar": "https://github.com/kevinreylapiz-max.png?size=96",
+        "isCore": true,
+        "role": "Core Maintainer"
+      },
+      "preview": {
+        "dark": "previews/13-isometric-skyline-dark.svg",
+        "light": "previews/13-isometric-skyline-light.svg"
+      }
+    },
+    {
+      "id": "14",
+      "slug": "14-pcb-circuit-trace",
+      "title": "PCB Circuit Trace",
+      "desc": "Orthogonal Manhattan bus routed ON TOP of each week peak cell.",
+      "tier": "Flagships",
+      "rank": "epic",
+      "rankLevel": 4,
+      "rankLabel": "Epic",
+      "rankColor": "#A78BFA",
+      "motion": true,
+      "origin": "Hardware",
+      "height": 260,
+      "palette": "pcb-emerald",
+      "tags": [
+        "flagships",
+        "motion"
+      ],
+      "author": {
+        "handle": "kevinreylapiz-max",
+        "name": "kevinreylapiz-max",
+        "github": "kevinreylapiz-max",
+        "url": "https://github.com/kevinreylapiz-max",
+        "avatar": "https://github.com/kevinreylapiz-max.png?size=96",
+        "isCore": true,
+        "role": "Core Maintainer"
+      },
+      "preview": {
+        "dark": "previews/14-pcb-circuit-trace-dark.svg",
+        "light": "previews/14-pcb-circuit-trace-light.svg"
+      }
+    },
+    {
+      "id": "15",
+      "slug": "15-neural-weight-network",
+      "title": "Neural Weight Network",
+      "desc": "4-layer DAG summing ALL 53+ weeks, real bucket counts & live outputs.",
+      "tier": "Flagships",
+      "rank": "epic",
+      "rankLevel": 4,
+      "rankLabel": "Epic",
+      "rankColor": "#A78BFA",
+      "motion": true,
+      "origin": "Graph",
+      "height": 260,
+      "palette": "neural-violet",
+      "tags": [
+        "flagships",
+        "motion"
+      ],
+      "author": {
+        "handle": "kevinreylapiz-max",
+        "name": "kevinreylapiz-max",
+        "github": "kevinreylapiz-max",
+        "url": "https://github.com/kevinreylapiz-max",
+        "avatar": "https://github.com/kevinreylapiz-max.png?size=96",
+        "isCore": true,
+        "role": "Core Maintainer"
+      },
+      "preview": {
+        "dark": "previews/15-neural-weight-network-dark.svg",
+        "light": "previews/15-neural-weight-network-light.svg"
+      }
+    },
+    {
+      "id": "16",
+      "slug": "16-hybrid-telemetry-pulse",
+      "title": "Contribution Activity",
+      "desc": "Contribution heatmap with peak-day trace and summary metrics.",
+      "tier": "Flagships",
+      "rank": "epic",
+      "rankLevel": 4,
+      "rankLabel": "Epic",
+      "rankColor": "#A78BFA",
+      "motion": true,
+      "origin": "Composite",
+      "height": 292,
+      "palette": "ai-systems-lab",
+      "tags": [
+        "flagships",
+        "motion"
+      ],
+      "author": {
+        "handle": "kevinreylapiz-max",
+        "name": "kevinreylapiz-max",
+        "github": "kevinreylapiz-max",
+        "url": "https://github.com/kevinreylapiz-max",
+        "avatar": "https://github.com/kevinreylapiz-max.png?size=96",
+        "isCore": true,
+        "role": "Core Maintainer"
+      },
+      "preview": {
+        "dark": "previews/16-hybrid-telemetry-pulse-dark.svg",
+        "light": "previews/16-hybrid-telemetry-pulse-light.svg"
+      }
+    },
+    {
+      "id": "17",
+      "slug": "17-pacman-maze",
+      "title": "Contribution Pac-Man Maze",
+      "desc": "Weighted BFS route clears active contribution pellets with lane-bound ghosts",
+      "tier": "Flagships",
+      "rank": "epic",
+      "rankLevel": 4,
+      "rankLabel": "Epic",
+      "rankColor": "#A78BFA",
+      "motion": true,
+      "origin": "Arcade",
+      "height": 280,
+      "palette": "arcade-neon",
+      "tags": [
+        "flagships",
+        "motion",
+        "arcade",
+        "pacman",
+        "bfs"
+      ],
+      "author": {
+        "handle": "kevinreylapiz-max",
+        "name": "kevinreylapiz-max",
+        "github": "kevinreylapiz-max",
+        "url": "https://github.com/kevinreylapiz-max",
+        "avatar": "https://github.com/kevinreylapiz-max.png?size=96",
+        "isCore": true,
+        "role": "Core Maintainer"
+      },
+      "preview": {
+        "dark": "previews/17-pacman-maze-dark.svg",
+        "light": "previews/17-pacman-maze-light.svg"
+      }
+    },
+    {
+      "id": "18",
+      "slug": "18-breakout-grid",
+      "title": "Contribution Breakout Grid",
+      "desc": "Precomputed bounce physics clears active contribution bricks with tracking paddle",
+      "tier": "Flagships",
+      "rank": "epic",
+      "rankLevel": 4,
+      "rankLabel": "Epic",
+      "rankColor": "#A78BFA",
+      "motion": true,
+      "origin": "Arcade",
+      "height": 280,
+      "palette": "arcade-neon",
+      "tags": [
+        "flagships",
+        "motion",
+        "arcade",
+        "breakout",
+        "physics"
+      ],
+      "author": {
+        "handle": "kevinreylapiz-max",
+        "name": "kevinreylapiz-max",
+        "github": "kevinreylapiz-max",
+        "url": "https://github.com/kevinreylapiz-max",
+        "avatar": "https://github.com/kevinreylapiz-max.png?size=96",
+        "isCore": true,
+        "role": "Core Maintainer"
+      },
+      "preview": {
+        "dark": "previews/18-breakout-grid-dark.svg",
+        "light": "previews/18-breakout-grid-light.svg"
+      }
+    },
+    {
+      "id": "19",
+      "slug": "19-rpg-character-sheet",
+      "title": "RPG Character Sheet",
+      "desc": "Developer RPG card with class, level/XP progress, real-data stat bars, and active quests",
+      "tier": "Flagships",
+      "rank": "epic",
+      "rankLevel": 4,
+      "rankLabel": "Epic",
+      "rankColor": "#A78BFA",
+      "motion": true,
+      "origin": "Creative",
+      "height": 280,
+      "palette": "rpg-parchment",
+      "tags": [
+        "flagships",
+        "motion",
+        "rpg",
+        "character-sheet",
+        "stats"
+      ],
+      "author": {
+        "handle": "kevinreylapiz-max",
+        "name": "kevinreylapiz-max",
+        "github": "kevinreylapiz-max",
+        "url": "https://github.com/kevinreylapiz-max",
+        "avatar": "https://github.com/kevinreylapiz-max.png?size=96",
+        "isCore": true,
+        "role": "Core Maintainer"
+      },
+      "preview": {
+        "dark": "previews/19-rpg-character-sheet-dark.svg",
+        "light": "previews/19-rpg-character-sheet-light.svg"
+      }
+    },
+    {
+      "id": "20",
+      "slug": "20-boot-log-terminal",
+      "title": "Boot-Log Terminal",
+      "desc": "Monospace kernel boot log summarizing live telemetry with 16-week velocity bars",
+      "tier": "Telemetry",
+      "rank": "uncommon",
+      "rankLevel": 2,
+      "rankLabel": "Uncommon",
+      "rankColor": "#34D399",
+      "motion": true,
+      "origin": "Terminal",
+      "height": 280,
+      "palette": "phosphor-tty",
+      "tags": [
+        "telemetry",
+        "motion",
+        "terminal",
+        "boot-log",
+        "monospace"
+      ],
+      "author": {
+        "handle": "kevinreylapiz-max",
+        "name": "kevinreylapiz-max",
+        "github": "kevinreylapiz-max",
+        "url": "https://github.com/kevinreylapiz-max",
+        "avatar": "https://github.com/kevinreylapiz-max.png?size=96",
+        "isCore": true,
+        "role": "Core Maintainer"
+      },
+      "preview": {
+        "dark": "previews/20-boot-log-terminal-dark.svg",
+        "light": "previews/20-boot-log-terminal-light.svg"
+      }
+    },
+    {
+      "id": "21",
+      "slug": "21-brutalist-dispatch",
+      "title": "Editorial Dispatch",
+      "desc": "Swiss wire-sheet layout with hero totals, quarterly ledger, and weekly cadence barcode",
+      "tier": "Analytical",
+      "rank": "rare",
+      "rankLevel": 3,
+      "rankLabel": "Rare",
+      "rankColor": "#38BDF8",
+      "motion": false,
+      "origin": "Editorial",
+      "height": 280,
+      "palette": "swiss-editorial",
+      "tags": [
+        "analytical",
+        "static",
+        "editorial",
+        "brutalist",
+        "swiss"
+      ],
+      "author": {
+        "handle": "kevinreylapiz-max",
+        "name": "kevinreylapiz-max",
+        "github": "kevinreylapiz-max",
+        "url": "https://github.com/kevinreylapiz-max",
+        "avatar": "https://github.com/kevinreylapiz-max.png?size=96",
+        "isCore": true,
+        "role": "Core Maintainer"
+      },
+      "preview": {
+        "dark": "previews/21-brutalist-dispatch-dark.svg",
+        "light": "previews/21-brutalist-dispatch-light.svg"
+      }
+    },
+    {
+      "id": "22",
+      "slug": "22-live-engineering-dashboard",
+      "title": "Live Engineering Dashboard",
+      "desc": "Unified 52-week heatmap, activity mix, top languages, and rolling weekly cadence.",
+      "tier": "Masterpiece",
+      "rank": "mythic",
+      "rankLevel": 5,
+      "rankLabel": "Mythic",
+      "rankColor": "#F59E0B",
+      "motion": true,
+      "origin": "Composite",
+      "height": 408,
+      "palette": "ai-systems-lab",
+      "tags": [
+        "flagships",
+        "motion",
+        "dashboard"
+      ],
+      "author": {
+        "handle": "kevinreylapiz-max",
+        "name": "kevinreylapiz-max",
+        "github": "kevinreylapiz-max",
+        "url": "https://github.com/kevinreylapiz-max",
+        "avatar": "https://github.com/kevinreylapiz-max.png?size=96",
+        "isCore": true,
+        "role": "Core Maintainer"
+      },
+      "preview": {
+        "dark": "previews/22-live-engineering-dashboard-dark.svg",
+        "light": "previews/22-live-engineering-dashboard-light.svg"
+      }
+    }
+  ]
+}
