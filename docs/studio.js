@@ -1,3 +1,5 @@
+const STORAGE_THEME_KEY = "contrib-artifacts-studio-theme";
+
 const state = {
   registry: null,
   mode: "dark",
@@ -8,7 +10,8 @@ const state = {
   creator: "all",
   search: "",
   sort: "id-asc",
-  activePlugin: null
+  activePlugin: null,
+  lastFocused: null
 };
 
 const els = {
@@ -48,6 +51,21 @@ const els = {
 
 let toastTimer = null;
 
+function prefersReducedMotion() {
+  return Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+}
+
+function resolveInitialMode() {
+  try {
+    const saved = localStorage.getItem(STORAGE_THEME_KEY);
+    if (saved === "light" || saved === "dark") return saved;
+  } catch {}
+  if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
+    return "light";
+  }
+  return "dark";
+}
+
 function showToast(msg) {
   els.toast.textContent = msg;
   els.toast.classList.add("show");
@@ -66,14 +84,14 @@ function esc(str) {
 function renderPips(level, color) {
   let html = '<span class="pips" aria-label="Tier level ' + level + ' of 5">';
   for (let i = 1; i <= 5; i++) {
-    html += '<span class="pip' + (i <= level ? " on" : "") + '" style="--tier-color:' + color + '"></span>';
+    html += '<span class="pip' + (i <= level ? " on" : "") + '" style="--tier-color:' + color + '" aria-hidden="true"></span>';
   }
   html += "</span>";
   return html;
 }
 
 function renderSwatches(levels) {
-  return '<span class="swatches">' +
+  return '<span class="swatches" aria-hidden="true">' +
     (levels || []).map((hex) => '<span class="swatch" style="background:' + esc(hex) + '"></span>').join("") +
     "</span>";
 }
@@ -87,7 +105,7 @@ function fallbackPreviewSrc(plugin, mode) {
 }
 
 function buildYamlSnippet(plugin) {
-  const version = (state.registry && state.registry.version) || "1.3.4";
+  const version = (state.registry && state.registry.version) || "1.4.0";
   return [
     "- uses: kevinreylapiz-max/contrib-artifacts@v" + version,
     "  with:",
@@ -116,7 +134,7 @@ async function copyText(text, label) {
     await navigator.clipboard.writeText(text);
     showToast("Copied " + label);
   } catch {
-    showToast("Copy blocked by browser");
+    showToast("Copy blocked by browser — select text manually");
   }
 }
 
@@ -128,17 +146,17 @@ function renderTierLadder() {
   const reg = state.registry;
   const allActive = state.rank === "all";
   const allBtn = [
-    '<button class="tier-btn' + (allActive ? " active" : "") + '" data-rank="all" type="button" style="--tier-color:var(--cyan)">',
+    '<button class="tier-btn' + (allActive ? " active" : "") + '" role="tab" aria-selected="' + allActive + '" data-rank="all" type="button" style="--tier-color:var(--cyan)">',
     '  <div class="tier-top"><span class="tier-name">All Tiers</span><span class="tier-count">' + reg.totalPlugins + "</span></div>",
     '  <div class="tier-group">Full Catalog</div>',
-    '  <div class="pips">' + '<span class="pip on"></span>'.repeat(5) + "</div>",
+    '  <div class="pips" aria-hidden="true">' + '<span class="pip on"></span>'.repeat(5) + "</div>",
     "</button>"
   ].join("");
 
   const tierBtns = reg.tiers.map((t) => {
     const active = state.rank === t.id;
     return [
-      '<button class="tier-btn' + (active ? " active" : "") + '" data-rank="' + esc(t.id) + '" type="button" style="--tier-color:' + esc(t.color) + '" title="' + esc(t.desc) + '">',
+      '<button class="tier-btn' + (active ? " active" : "") + '" role="tab" aria-selected="' + active + '" data-rank="' + esc(t.id) + '" type="button" style="--tier-color:' + esc(t.color) + '" title="' + esc(t.desc) + '">',
       '  <div class="tier-top"><span class="tier-name">' + esc(t.label) + '</span><span class="tier-count">' + t.count + "</span></div>",
       '  <div class="tier-group">' + esc(t.group) + "</div>",
       "  " + renderPips(t.level, t.color),
@@ -156,11 +174,12 @@ function renderTierLadder() {
 function renderPaletteStrip() {
   const reg = state.registry;
   const modeKey = state.mode === "light" ? "light" : "dark";
-  const allPill = '<button class="pal-pill' + (state.palette === "all" ? " active" : "") + '" data-palette="all" type="button">All Palettes (' + reg.totalThemes + ")</button>";
+  const allActive = state.palette === "all";
+  const allPill = '<button class="pal-pill' + (allActive ? " active" : "") + '" aria-pressed="' + allActive + '" data-palette="all" type="button">All Palettes (' + reg.totalThemes + ")</button>";
   const pills = reg.themes.map((t) => {
     const active = state.palette === t.id;
     return [
-      '<button class="pal-pill' + (active ? " active" : "") + '" data-palette="' + esc(t.id) + '" type="button">',
+      '<button class="pal-pill' + (active ? " active" : "") + '" aria-pressed="' + active + '" data-palette="' + esc(t.id) + '" type="button">',
       "  " + renderSwatches(t[modeKey].levels),
       "  <span>" + esc(t.label) + "</span>",
       '  <span class="mono-hint">(' + t.count + ")</span>",
@@ -246,10 +265,13 @@ function renderGallery() {
     return;
   }
 
-  els.galleryGrid.innerHTML = items.map((pl) => {
+  els.galleryGrid.innerHTML = items.map((pl, idx) => {
     const theme = getThemeById(pl.palette);
     const src = previewSrc(pl, modeKey);
     const fb = fallbackPreviewSrc(pl, modeKey);
+    const imgLoad = idx < 2
+      ? 'loading="eager" fetchpriority="high"'
+      : 'loading="lazy" decoding="async"';
     return [
       '<article class="card" data-slug="' + esc(pl.slug) + '">',
       '  <div class="card-top">',
@@ -259,9 +281,9 @@ function renderGallery() {
       '      <span class="tag-pill">#' + esc(pl.id) + "</span>",
       "    </div>",
       "  </div>",
-      '  <div class="preview-stage" data-inspect="' + esc(pl.slug) + '" title="Click to inspect and copy embed">',
-      '    <img src="' + esc(src) + '" data-fallback="' + esc(fb) + '" alt="' + esc(pl.title) + ' (' + modeKey + ' preview)" loading="lazy" />',
-      "  </div>",
+      '  <button class="preview-stage" type="button" data-inspect="' + esc(pl.slug) + '" aria-label="Inspect ' + esc(pl.title) + ' and copy embed code">',
+      '    <img src="' + esc(src) + '" data-fallback="' + esc(fb) + '" width="920" height="' + pl.height + '" alt="' + esc(pl.title) + ' (' + modeKey + ' preview)" ' + imgLoad + " />",
+      "  </button>",
       '  <div class="card-body">',
       '    <div class="card-title-row">',
       '      <h3 class="card-title">' + esc(pl.title) + "</h3>",
@@ -270,8 +292,8 @@ function renderGallery() {
       '    <p class="card-desc">' + esc(pl.desc) + "</p>",
       '    <div class="card-meta-row">',
       '      <span class="mono-hint" title="Native palette">' + renderSwatches(theme[modeKey].levels) + " " + esc(pl.palette) + "</span>",
-      '      <button class="author-chip" data-filter-creator="' + esc(pl.author.handle) + '" type="button" title="Filter by @' + esc(pl.author.handle) + '">',
-      '        <img class="avatar" src="' + esc(pl.author.avatar) + '" alt="" loading="lazy" />',
+      '      <button class="author-chip" data-filter-creator="' + esc(pl.author.handle) + '" type="button" aria-label="Filter designs by @' + esc(pl.author.handle) + '">',
+      '        <img class="avatar" src="' + esc(pl.author.avatar) + '" width="20" height="20" alt="" loading="lazy" decoding="async" />',
       "        <span>@" + esc(pl.author.handle) + "</span>",
       "      </button>",
       "    </div>",
@@ -298,7 +320,7 @@ function renderCreators() {
   const cards = reg.creators.map((c) => [
     '<div class="creator-card">',
     '  <div class="creator-head">',
-    '    <img class="creator-avatar" src="' + esc(c.avatar) + '" alt="@' + esc(c.handle) + '" loading="lazy" />',
+    '    <img class="creator-avatar" src="' + esc(c.avatar) + '" width="42" height="42" alt="" loading="lazy" decoding="async" />',
     "    <div>",
     '      <div class="creator-name">' + esc(c.name) + "</div>",
     '      <div class="creator-role">' + esc(c.role) + " · @" + esc(c.handle) + "</div>",
@@ -335,6 +357,8 @@ function updateModalPreview() {
   if (!pl) return;
   const modeKey = state.modalMode === "light" ? "light" : "dark";
   els.modalPreview.dataset.triedFallback = "";
+  els.modalPreview.width = 920;
+  els.modalPreview.height = pl.height;
   els.modalPreview.src = previewSrc(pl, modeKey);
   els.modalPreview.dataset.fallback = fallbackPreviewSrc(pl, modeKey);
   els.modalPreview.alt = pl.title + " (" + modeKey + " preview)";
@@ -344,6 +368,7 @@ function updateModalPreview() {
 function openInspector(slug) {
   const pl = state.registry.plugins.find((item) => item.slug === slug);
   if (!pl) return;
+  state.lastFocused = document.activeElement;
   state.activePlugin = pl;
   state.modalMode = state.mode;
   const theme = getThemeById(pl.palette);
@@ -356,12 +381,12 @@ function openInspector(slug) {
   els.modalSpecs.innerHTML = [
     "<span><strong>Tier:</strong> " + esc(pl.rankLabel) + " (" + esc(pl.tier) + ")</span>",
     "<span><strong>Type:</strong> " + (pl.motion ? "Animated (CSS)" : "Static") + " · " + esc(pl.origin) + "</span>",
-    "<span><strong>Canvas:</strong> 880 × " + pl.height + "px</span>",
+    "<span><strong>Canvas:</strong> 920 × " + pl.height + "px</span>",
     "<span><strong>Palette:</strong> " + esc(pl.palette) + " " + renderSwatches(theme[state.mode].levels) + "</span>"
   ].join("");
 
   els.modalAuthor.innerHTML = [
-    '<img class="creator-avatar" src="' + esc(pl.author.avatar) + '" alt="" />',
+    '<img class="creator-avatar" src="' + esc(pl.author.avatar) + '" width="42" height="42" alt="" />',
     "<div>",
     '  <div class="creator-name">' + esc(pl.author.name) + "</div>",
     '  <div class="creator-role">' + esc(pl.author.role) + "</div>",
@@ -373,6 +398,7 @@ function openInspector(slug) {
   els.modalMd.textContent = buildMdSnippet(pl);
   updateModalPreview();
   els.inspectModal.showModal();
+  els.modalClose.focus();
 }
 
 function resetFilters() {
@@ -386,18 +412,26 @@ function resetFilters() {
   els.creatorSelect.value = "all";
   els.sortSelect.value = "id-asc";
   document.querySelectorAll(".seg[data-motion]").forEach((b) => {
-    b.classList.toggle("active", b.dataset.motion === "all");
+    const isAll = b.dataset.motion === "all";
+    b.classList.toggle("active", isAll);
+    b.setAttribute("aria-pressed", String(isAll));
   });
   renderAll();
 }
 
-function applyThemeMode(mode) {
+function applyThemeMode(mode, persist = true) {
   state.mode = mode === "light" ? "light" : "dark";
   document.documentElement.setAttribute("data-theme", state.mode);
   els.themeBtn.textContent = state.mode === "dark" ? "Light Mode" : "Dark Mode";
+  els.themeBtn.setAttribute("aria-pressed", String(state.mode === "light"));
   els.statMode.textContent = state.mode.toUpperCase();
-  renderPaletteStrip();
-  renderGallery();
+  if (persist) {
+    try { localStorage.setItem(STORAGE_THEME_KEY, state.mode); } catch {}
+  }
+  if (state.registry) {
+    renderPaletteStrip();
+    renderGallery();
+  }
 }
 
 function renderAll() {
@@ -408,7 +442,7 @@ function renderAll() {
 
 function bindEvents() {
   els.themeBtn.addEventListener("click", () => {
-    applyThemeMode(state.mode === "dark" ? "light" : "dark");
+    applyThemeMode(state.mode === "dark" ? "light" : "dark", true);
   });
 
   els.tierLadder.addEventListener("click", (e) => {
@@ -429,7 +463,9 @@ function bindEvents() {
     btn.addEventListener("click", () => {
       state.motion = btn.dataset.motion;
       document.querySelectorAll(".seg[data-motion]").forEach((b) => {
-        b.classList.toggle("active", b === btn);
+        const active = b === btn;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-pressed", String(active));
       });
       renderGallery();
     });
@@ -458,7 +494,10 @@ function bindEvents() {
       state.creator = creatorBtn.dataset.filterCreator;
       els.creatorSelect.value = state.creator;
       renderGallery();
-      els.galleryGrid.scrollIntoView({ behavior: "smooth", block: "start" });
+      els.galleryGrid.scrollIntoView({
+        behavior: prefersReducedMotion() ? "auto" : "smooth",
+        block: "start"
+      });
       return;
     }
     const inspectBtn = e.target.closest("[data-inspect]");
@@ -488,6 +527,12 @@ function bindEvents() {
   els.inspectModal.addEventListener("click", (e) => {
     if (e.target === els.inspectModal) els.inspectModal.close();
   });
+  els.inspectModal.addEventListener("close", () => {
+    if (state.lastFocused && typeof state.lastFocused.focus === "function") {
+      state.lastFocused.focus();
+    }
+    state.lastFocused = null;
+  });
 
   els.copyYamlBtn.addEventListener("click", () => {
     if (state.activePlugin) copyText(els.modalYaml.textContent, "GitHub Actions YAML");
@@ -498,8 +543,7 @@ function bindEvents() {
   });
 }
 
-async function init() {
-  bindEvents();
+async function loadRegistry() {
   try {
     const res = await fetch("./registry.json", { cache: "no-store" });
     if (!res.ok) throw new Error("HTTP " + res.status);
@@ -512,8 +556,22 @@ async function init() {
     renderCreators();
     renderAll();
   } catch (err) {
-    els.galleryGrid.innerHTML = '<div class="empty-state">Failed to load registry.json (' + esc(err.message) + "). Run <code>npm run gallery</code> to generate it.</div>";
+    els.resultsCount.textContent = "Could not load catalog";
+    els.galleryGrid.innerHTML = [
+      '<div class="empty-state">',
+      "  <p>Failed to load <code>registry.json</code> (" + esc(err.message) + "). Run <code>npm run gallery</code> locally or retry.</p>",
+      '  <button class="btn btn-accent" id="retryLoadBtn" type="button">Retry</button>',
+      "</div>"
+    ].join("");
+    const retryBtn = document.getElementById("retryLoadBtn");
+    if (retryBtn) retryBtn.addEventListener("click", loadRegistry);
   }
+}
+
+function init() {
+  applyThemeMode(resolveInitialMode(), false);
+  bindEvents();
+  loadRegistry();
 }
 
 init();
