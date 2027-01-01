@@ -38,4 +38,14 @@ test("Studio Dashboard satisfies accessibility, motion-polish, and UX invariants
   for (const px of fontSizes) {
     assert.ok(px >= 12, "found font-size below 12px: " + px + "px");
   }
+
+  // Live 13-palette switcher, shareable URL state, and Arcade parity
+  assert.ok(html.includes('id="modalPaletteStrip"'), "missing live palette switcher strip in modal");
+  assert.ok(js.includes("function remapSvgPalette("), "missing live SVG palette remapper in studio.js");
+  assert.ok(js.includes("function syncUrlState("), "missing shareable URL query state sync in studio.js");
+
+  const arcadeHtml = fs.readFileSync(path.join(ROOT, "docs", "arcade", "index.html"), "utf8");
+  const arcadeJs = fs.readFileSync(path.join(ROOT, "docs", "arcade", "game.js"), "utf8");
+  assert.ok(arcadeHtml.includes('class="navbar"'), "arcade page should share Studio navbar");
+  assert.ok(arcadeJs.includes("contrib-artifacts-studio-theme"), "arcade should sync theme preference with Studio");
 });

@@ -187,20 +187,8 @@ export function buildRegistry({ rootDir, previewsRelDir = "previews" }) {
     id,
     label: THEMES[id].label,
     count: themeCounts[id] || 0,
-    dark: {
-      bg: THEMES[id].dark.bg,
-      cyan: THEMES[id].dark.cyan,
-      indigo: THEMES[id].dark.indigo,
-      green: THEMES[id].dark.green,
-      levels: THEMES[id].dark.levels
-    },
-    light: {
-      bg: THEMES[id].light.bg,
-      cyan: THEMES[id].light.cyan,
-      indigo: THEMES[id].light.indigo,
-      green: THEMES[id].light.green,
-      levels: THEMES[id].light.levels
-    }
+    dark: { ...THEMES[id].dark },
+    light: { ...THEMES[id].light }
   }));
 
   const collections = COLLECTIONS.map((c) => ({ ...c, count: colCounts[c.id] || 0 }));
