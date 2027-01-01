@@ -2,6 +2,13 @@
 
 All notable changes to **contrib-artifacts** follow Semantic Versioning starting at `v1.0.0`.
 
+## [1.4.0] - 2027-01-01 (Studio Dashboard, 5-Tier Progression, 5 New Themes & Snake)
+- Launches the **Contrib Artifacts Studio Dashboard** (`docs/index.html`) on GitHub Pages alongside the Playable Arcade (`docs/arcade/`), driven by auto-generated `docs/registry.json` (`npm run gallery`).
+- Adds a **5-tier progression system** (`Common` -> `Uncommon` -> `Rare` -> `Epic` -> `Mythic`) and normalized **Creator Identity & Community Showcase** (`src/registry.mjs`), supporting both string handles and rich creator objects in `meta.json`.
+- Adds **5 new dual-mode theme palettes** in `src/themes.mjs` (13 total): `tokyo-night`, `catppuccin`, `nord-frost`, `synthwave-84`, and `monochrome-ink`.
+- Adds plugin **`23-contribution-snake`** (zero-SMIL multi-segment CSS snake with staggered trail, peak target, and `synthwave-84` native palette), completing the Arcade Lab trio (23 plugins / 46 SVGs).
+- Adds `AGENTS.md`, cross-platform `npm run lint` (`scripts/lint.mjs`), `.editorconfig`, `.github/dependabot.yml`, `docs/adr/0001-record-decisions.md`, and unit tests (`tests/registry.test.mjs`).
+
 ## v1.2.0 - 2026-12-20 (Clean Labels & CI Unit Tests)
 - Replaces internal/template plugin titles, origins, and descriptions (including `16-hybrid-telemetry-pulse` -> `Contribution Activity` with clean `aria-label` text).
 - Renames `ai-systems-lab` display label to `Slate Cyan` while keeping the preset key backwards-compatible.
