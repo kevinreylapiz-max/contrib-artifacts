@@ -85,7 +85,7 @@ export default function render(p, d) {
 
   b += "</g>";
 
-  const footL = d.login + " · tty0 boot telemetry · zero SMIL";
+  const footL = d.login + " · tty0 boot telemetry · " + d.span;
   const footR = fmt(d.totals.total) + " total · " + d.curStreak + "d streak · peak " + d.peak.count;
   return { b, css, footL, footR };
 }

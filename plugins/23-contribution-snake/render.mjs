@@ -180,7 +180,7 @@ export default function render(p, d) {
   }
 
   let b = "";
-  b += tx(44, 86, "ARCADE 03  ·  WEIGHTED SNAKE SOLVER", p.cyan, 11.5, 700, "start", MONO);
+  b += tx(44, 86, "SNAKE  ·  WEIGHTED PATH SOLVER", p.cyan, 11.5, 700, "start", MONO);
   b += tx(460, 86, "EATEN/LOOP: " + eatFrac.size + " / " + active.length + " CELLS", p.ink2, 11.5, 600, "middle", MONO);
   b += tx(876, 86, "PEAK APPLE: " + d.peak.count + " (" + d.peak.date + ")", p.green, 11.5, 700, "end", MONO);
 
@@ -239,7 +239,7 @@ export default function render(p, d) {
 
   b += "</g>";
 
-  const footL = d.login + " · snake path: " + route.length + " steps · " + targets.length + " targets · zero SMIL";
+  const footL = d.login + " · snake path: " + route.length + " steps · " + targets.length + " targets";
   const footR = fmt(d.totals.total) + " total · " + d.curStreak + "d streak · peak " + d.peak.count;
   return { b, css, footL, footR };
 }

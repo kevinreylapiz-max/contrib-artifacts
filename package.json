@@ -9,7 +9,7 @@
   },
   "scripts": {
     "lint": "node scripts/lint.mjs",
-    "build": "node scripts/build.mjs --all --fixture fixtures/demo-contributions.json --out assets/preview",
+    "build": "node scripts/build.mjs --all --clean --fixture fixtures/demo-contributions.json --out assets/preview",
     "gallery": "node scripts/build-gallery.mjs",
     "rotate": "node scripts/rotate.mjs --config profile-artifacts.config.json --fixture fixtures/demo-contributions.json",
     "verify": "node scripts/verify.mjs --dir assets/preview --fixture fixtures/demo-contributions.json",

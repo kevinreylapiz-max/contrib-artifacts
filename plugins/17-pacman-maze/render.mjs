@@ -276,7 +276,7 @@ export default function render(p, d) {
   b += "</g></g></g>";
   b += "</g>";
 
-  const footL = d.login + " · BFS path: " + route.length + " steps · " + targets.length + " target nodes · zero SMIL";
+  const footL = d.login + " · BFS path: " + route.length + " steps · " + targets.length + " target nodes";
   const footR = fmt(d.totals.total) + " total · " + d.curStreak + "d streak · peak " + d.peak.count;
   return { b, css, footL, footR };
 }
