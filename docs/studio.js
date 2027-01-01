@@ -1,26 +1,42 @@
 const STORAGE_THEME_KEY = "contrib-artifacts-studio-theme";
 
+const SPOTLIGHT_SLUGS = [
+  { slug: "22-live-engineering-dashboard", short: "Dashboard" },
+  { slug: "16-hybrid-telemetry-pulse", short: "Telemetry" },
+  { slug: "23-contribution-snake", short: "Snake" },
+  { slug: "13-isometric-skyline", short: "Skyline" }
+];
+
 const state = {
   registry: null,
   mode: "dark",
   modalMode: "dark",
+  modalTab: "yaml",
+  spotlightSlug: SPOTLIGHT_SLUGS[0].slug,
   rank: "all",
   palette: "all",
   motion: "all",
   creator: "all",
   search: "",
-  sort: "id-asc",
+  sort: "rank-desc",
   activePlugin: null,
   lastFocused: null
 };
 
 const els = {
+  navVersion: document.getElementById("navVersion"),
+  heroStats: document.getElementById("heroStats"),
   themeBtn: document.getElementById("themeBtn"),
+  themeBtnLabel: document.getElementById("themeBtnLabel"),
   statPlugins: document.getElementById("statPlugins"),
   statThemes: document.getElementById("statThemes"),
   statTiers: document.getElementById("statTiers"),
   statCreators: document.getElementById("statCreators"),
-  statMode: document.getElementById("statMode"),
+  spotlightTabs: document.getElementById("spotlightTabs"),
+  spotlightInspect: document.getElementById("spotlightInspect"),
+  spotlightImg: document.getElementById("spotlightImg"),
+  spotlightTitle: document.getElementById("spotlightTitle"),
+  spotlightMeta: document.getElementById("spotlightMeta"),
   tierLadder: document.getElementById("tierLadder"),
   tierActiveHint: document.getElementById("tierActiveHint"),
   paletteStrip: document.getElementById("paletteStrip"),
@@ -29,7 +45,6 @@ const els = {
   sortSelect: document.getElementById("sortSelect"),
   resetBtn: document.getElementById("resetBtn"),
   resultsCount: document.getElementById("resultsCount"),
-  activeFilters: document.getElementById("activeFilters"),
   galleryGrid: document.getElementById("galleryGrid"),
   creatorsGrid: document.getElementById("creatorsGrid"),
   inspectModal: document.getElementById("inspectModal"),
@@ -42,10 +57,10 @@ const els = {
   modalDesc: document.getElementById("modalDesc"),
   modalSpecs: document.getElementById("modalSpecs"),
   modalAuthor: document.getElementById("modalAuthor"),
-  modalYaml: document.getElementById("modalYaml"),
-  modalMd: document.getElementById("modalMd"),
-  copyYamlBtn: document.getElementById("copyYamlBtn"),
-  copyMdBtn: document.getElementById("copyMdBtn"),
+  tabYaml: document.getElementById("tabYaml"),
+  tabMd: document.getElementById("tabMd"),
+  modalCode: document.getElementById("modalCode"),
+  copyCodeBtn: document.getElementById("copyCodeBtn"),
   toast: document.getElementById("toast")
 };
 
@@ -79,15 +94,6 @@ function esc(str) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
-}
-
-function renderPips(level, color) {
-  let html = '<span class="pips" aria-label="Tier level ' + level + ' of 5">';
-  for (let i = 1; i <= 5; i++) {
-    html += '<span class="pip' + (i <= level ? " on" : "") + '" style="--tier-color:' + color + '" aria-hidden="true"></span>';
-  }
-  html += "</span>";
-  return html;
 }
 
 function renderSwatches(levels) {
@@ -142,24 +148,52 @@ function getThemeById(id) {
   return state.registry.themes.find((t) => t.id === id) || state.registry.themes[0];
 }
 
+function renderSpotlight() {
+  const reg = state.registry;
+  if (!reg) return;
+  const available = SPOTLIGHT_SLUGS
+    .map((s) => ({ ...s, plugin: reg.plugins.find((p) => p.slug === s.slug) }))
+    .filter((s) => s.plugin);
+  const current = available.find((s) => s.slug === state.spotlightSlug) || available[0];
+  if (!current) return;
+  state.spotlightSlug = current.slug;
+
+  els.spotlightTabs.innerHTML = available.map((s) => {
+    const active = s.slug === current.slug;
+    return '<button class="stage-tab' + (active ? " active" : "") + '" role="tab" aria-selected="' + active + '" data-spotlight="' + esc(s.slug) + '" type="button">' + esc(s.short) + "</button>";
+  }).join("");
+
+  const pl = current.plugin;
+  const modeKey = state.mode === "light" ? "light" : "dark";
+  els.spotlightImg.dataset.triedFallback = "";
+  els.spotlightImg.width = 920;
+  els.spotlightImg.height = pl.height;
+  els.spotlightImg.src = previewSrc(pl, modeKey);
+  els.spotlightImg.dataset.fallback = fallbackPreviewSrc(pl, modeKey);
+  els.spotlightImg.alt = pl.title + " (" + modeKey + " preview)";
+  els.spotlightTitle.textContent = pl.title;
+  els.spotlightMeta.textContent = pl.rankLabel + " · " + pl.palette;
+}
+
 function renderTierLadder() {
   const reg = state.registry;
   const allActive = state.rank === "all";
+  const orderedTiers = [...reg.tiers].reverse();
   const allBtn = [
-    '<button class="tier-btn' + (allActive ? " active" : "") + '" role="tab" aria-selected="' + allActive + '" data-rank="all" type="button" style="--tier-color:var(--cyan)">',
-    '  <div class="tier-top"><span class="tier-name">All Tiers</span><span class="tier-count">' + reg.totalPlugins + "</span></div>",
-    '  <div class="tier-group">Full Catalog</div>',
-    '  <div class="pips" aria-hidden="true">' + '<span class="pip on"></span>'.repeat(5) + "</div>",
+    '<button class="tier-pill' + (allActive ? " active" : "") + '" role="tab" aria-selected="' + allActive + '" data-rank="all" type="button" style="--tier-color:var(--accent)">',
+    '  <span class="tier-dot" aria-hidden="true"></span>',
+    "  <span>All</span>",
+    '  <span class="tier-count">' + reg.totalPlugins + "</span>",
     "</button>"
   ].join("");
 
-  const tierBtns = reg.tiers.map((t) => {
+  const tierBtns = orderedTiers.map((t) => {
     const active = state.rank === t.id;
     return [
-      '<button class="tier-btn' + (active ? " active" : "") + '" role="tab" aria-selected="' + active + '" data-rank="' + esc(t.id) + '" type="button" style="--tier-color:' + esc(t.color) + '" title="' + esc(t.desc) + '">',
-      '  <div class="tier-top"><span class="tier-name">' + esc(t.label) + '</span><span class="tier-count">' + t.count + "</span></div>",
-      '  <div class="tier-group">' + esc(t.group) + "</div>",
-      "  " + renderPips(t.level, t.color),
+      '<button class="tier-pill' + (active ? " active" : "") + '" role="tab" aria-selected="' + active + '" data-rank="' + esc(t.id) + '" type="button" style="--tier-color:' + esc(t.color) + '" title="' + esc(t.desc) + '">',
+      '  <span class="tier-dot" aria-hidden="true"></span>',
+      "  <span>" + esc(t.label) + "</span>",
+      '  <span class="tier-count">' + t.count + "</span>",
       "</button>"
     ].join("");
   }).join("");
@@ -167,22 +201,21 @@ function renderTierLadder() {
   els.tierLadder.innerHTML = allBtn + tierBtns;
   const activeTier = reg.tiers.find((t) => t.id === state.rank);
   els.tierActiveHint.textContent = activeTier
-    ? ("Tier " + activeTier.level + " · " + activeTier.label + " — " + activeTier.desc)
-    : "Showing all 5 progression tiers";
+    ? ("Tier " + activeTier.level + " · " + activeTier.label + " (" + activeTier.group + ") — " + activeTier.desc)
+    : "From clean static baselines to animated flagships and full live dashboards.";
 }
 
 function renderPaletteStrip() {
   const reg = state.registry;
   const modeKey = state.mode === "light" ? "light" : "dark";
   const allActive = state.palette === "all";
-  const allPill = '<button class="pal-pill' + (allActive ? " active" : "") + '" aria-pressed="' + allActive + '" data-palette="all" type="button">All Palettes (' + reg.totalThemes + ")</button>";
+  const allPill = '<button class="pal-pill' + (allActive ? " active" : "") + '" aria-pressed="' + allActive + '" data-palette="all" type="button">All Palettes</button>';
   const pills = reg.themes.map((t) => {
     const active = state.palette === t.id;
     return [
       '<button class="pal-pill' + (active ? " active" : "") + '" aria-pressed="' + active + '" data-palette="' + esc(t.id) + '" type="button">',
       "  " + renderSwatches(t[modeKey].levels),
       "  <span>" + esc(t.label) + "</span>",
-      '  <span class="mono-hint">(' + t.count + ")</span>",
       "</button>"
     ].join("");
   }).join("");
@@ -201,6 +234,10 @@ function renderCreatorOptions() {
   }
   els.creatorSelect.innerHTML = opts.join("");
   els.creatorSelect.value = state.creator;
+}
+
+function hasActiveFilters() {
+  return state.rank !== "all" || state.palette !== "all" || state.motion !== "all" || state.creator !== "all" || Boolean(state.search.trim());
 }
 
 function filteredPlugins() {
@@ -227,7 +264,7 @@ function filteredPlugins() {
 
   const sorted = [...list];
   if (state.sort === "rank-desc") {
-    sorted.sort((a, b) => b.rankLevel - a.rankLevel || a.slug.localeCompare(b.slug));
+    sorted.sort((a, b) => b.rankLevel - a.rankLevel || b.slug.localeCompare(a.slug));
   } else if (state.sort === "rank-asc") {
     sorted.sort((a, b) => a.rankLevel - b.rankLevel || a.slug.localeCompare(b.slug));
   } else if (state.sort === "motion-first") {
@@ -243,21 +280,14 @@ function filteredPlugins() {
 function renderGallery() {
   const items = filteredPlugins();
   const modeKey = state.mode === "light" ? "light" : "dark";
-  els.resultsCount.textContent = "Showing " + items.length + " of " + state.registry.totalPlugins + " designs";
-
-  const activeTags = [];
-  if (state.rank !== "all") activeTags.push("tier:" + state.rank);
-  if (state.palette !== "all") activeTags.push("palette:" + state.palette);
-  if (state.motion !== "all") activeTags.push("type:" + state.motion);
-  if (state.creator !== "all") activeTags.push("creator:" + state.creator);
-  if (state.search.trim()) activeTags.push('search:"' + state.search.trim() + '"');
-  els.activeFilters.textContent = activeTags.length ? ("Active: " + activeTags.join(" · ")) : "";
+  els.resultsCount.textContent = items.length + " of " + state.registry.totalPlugins + " designs";
+  els.resetBtn.classList.toggle("hidden", !hasActiveFilters());
 
   if (!items.length) {
     els.galleryGrid.innerHTML = [
       '<div class="empty-state">',
       "  <p>No designs match the current filters.</p>",
-      '  <button class="btn btn-accent" id="emptyResetBtn" type="button">Reset Filters</button>',
+      '  <button class="btn btn-primary btn-sm" id="emptyResetBtn" type="button">Reset Filters</button>',
       "</div>"
     ].join("");
     const emptyReset = document.getElementById("emptyResetBtn");
@@ -273,32 +303,31 @@ function renderGallery() {
       ? 'loading="eager" fetchpriority="high"'
       : 'loading="lazy" decoding="async"';
     return [
-      '<article class="card" data-slug="' + esc(pl.slug) + '">',
-      '  <div class="card-top">',
-      '    <span class="rank-pill" style="--tier-color:' + esc(pl.rankColor) + '">' + esc(pl.rankLabel.toUpperCase()) + " " + renderPips(pl.rankLevel, pl.rankColor) + "</span>",
-      '    <div class="card-badges">',
-      '      <span class="tag-pill' + (pl.motion ? " motion" : "") + '">' + (pl.motion ? "MOTION" : "STATIC") + "</span>",
-      '      <span class="tag-pill">#' + esc(pl.id) + "</span>",
-      "    </div>",
-      "  </div>",
+      '<article class="card' + (pl.rank === "mythic" ? " is-mythic" : "") + '" data-slug="' + esc(pl.slug) + '">',
       '  <button class="preview-stage" type="button" data-inspect="' + esc(pl.slug) + '" aria-label="Inspect ' + esc(pl.title) + ' and copy embed code">',
       '    <img src="' + esc(src) + '" data-fallback="' + esc(fb) + '" width="920" height="' + pl.height + '" alt="' + esc(pl.title) + ' (' + modeKey + ' preview)" ' + imgLoad + " />",
+      '    <span class="stage-hover-pill" aria-hidden="true">Inspect &amp; Copy →</span>',
       "  </button>",
-      '  <div class="card-body">',
-      '    <div class="card-title-row">',
-      '      <h3 class="card-title">' + esc(pl.title) + "</h3>",
-      '      <span class="mono-slug">' + esc(pl.origin) + "</span>",
+      '  <div class="card-footer">',
+      '    <div class="card-row-1">',
+      '      <div class="card-title-wrap">',
+      '        <h3 class="card-title">' + esc(pl.title) + "</h3>",
+      '        <span class="card-id">#' + esc(pl.id) + "</span>",
+      "      </div>",
+      '      <div class="card-badges">',
+      (pl.motion ? '<span class="motion-tag">● Motion</span>' : ""),
+      '        <span class="rank-pill" style="--tier-color:' + esc(pl.rankColor) + '"><span class="tier-dot" aria-hidden="true"></span>' + esc(pl.rankLabel) + "</span>",
+      "      </div>",
       "    </div>",
       '    <p class="card-desc">' + esc(pl.desc) + "</p>",
-      '    <div class="card-meta-row">',
-      '      <span class="mono-hint" title="Native palette">' + renderSwatches(theme[modeKey].levels) + " " + esc(pl.palette) + "</span>",
-      '      <button class="author-chip" data-filter-creator="' + esc(pl.author.handle) + '" type="button" aria-label="Filter designs by @' + esc(pl.author.handle) + '">',
-      '        <img class="avatar" src="' + esc(pl.author.avatar) + '" width="20" height="20" alt="" loading="lazy" decoding="async" />',
-      "        <span>@" + esc(pl.author.handle) + "</span>",
-      "      </button>",
-      "    </div>",
-      '    <div class="card-actions">',
-      '      <button class="btn btn-accent btn-sm" data-inspect="' + esc(pl.slug) + '" type="button">Inspect &amp; Embed</button>',
+      '    <div class="card-row-2">',
+      '      <div class="card-meta-left">',
+      '        <span title="Native palette: ' + esc(pl.palette) + '">' + renderSwatches(theme[modeKey].levels) + "</span>",
+      '        <button class="author-chip" data-filter-creator="' + esc(pl.author.handle) + '" type="button" aria-label="Filter designs by @' + esc(pl.author.handle) + '">',
+      '          <img class="avatar" src="' + esc(pl.author.avatar) + '" width="20" height="20" alt="" loading="lazy" decoding="async" />',
+      "          <span>@" + esc(pl.author.handle) + "</span>",
+      "        </button>",
+      "      </div>",
       '      <button class="btn btn-ghost btn-sm" data-copy-yaml="' + esc(pl.slug) + '" type="button">Copy YAML</button>',
       "    </div>",
       "  </div>",
@@ -320,7 +349,7 @@ function renderCreators() {
   const cards = reg.creators.map((c) => [
     '<div class="creator-card">',
     '  <div class="creator-head">',
-    '    <img class="creator-avatar" src="' + esc(c.avatar) + '" width="42" height="42" alt="" loading="lazy" decoding="async" />',
+    '    <img class="creator-avatar" src="' + esc(c.avatar) + '" width="48" height="48" alt="" loading="lazy" decoding="async" />',
     "    <div>",
     '      <div class="creator-name">' + esc(c.name) + "</div>",
     '      <div class="creator-role">' + esc(c.role) + " · @" + esc(c.handle) + "</div>",
@@ -329,27 +358,39 @@ function renderCreators() {
     '  <div class="creator-foot">',
     "    <span>" + c.count + " verified " + (c.count === 1 ? "design" : "designs") + "</span>",
     '    <div class="card-badges">',
-    '      <button class="btn btn-sm btn-ghost" data-filter-creator="' + esc(c.handle) + '" type="button">Filter</button>',
-    '      <a class="btn btn-sm btn-ghost" href="' + esc(c.url) + '" target="_blank" rel="noopener">Profile</a>',
+    '      <button class="btn btn-secondary btn-sm" data-filter-creator="' + esc(c.handle) + '" type="button">View Designs</button>',
+    '      <a class="btn btn-ghost btn-sm" href="' + esc(c.url) + '" target="_blank" rel="noopener">GitHub ↗</a>',
     "    </div>",
     "  </div>",
     "</div>"
   ].join("")).join("");
 
   const inviteCard = [
-    '<div class="creator-card invite">',
+    '<div class="creator-card">',
     "  <div>",
-    '    <div class="creator-name">Contribute Your Own Design</div>',
-    '    <p class="section-sub">Add <code>plugins/&lt;slug&gt;/meta.json</code> + <code>render.mjs</code> with your GitHub handle. Once merged, your identity and portfolio appear here automatically.</p>',
+    '    <div class="creator-name">Publish Your Own Plugin</div>',
+    '    <p class="section-sub">Add a 2-file folder under <code>plugins/&lt;slug&gt;/</code> with your GitHub handle. Once merged, your identity and designs appear here automatically.</p>',
+    '    <pre class="code-mini"><code>plugins/24-your-design/\n  meta.json   # title, tier, palette, author\n  render.mjs  # export default (p, d) =&gt; ({ b, css })</code></pre>',
     "  </div>",
     '  <div class="creator-foot">',
-    "    <span>Zero-dependency ESM contract</span>",
-    '    <a class="btn btn-sm btn-accent" href="https://github.com/kevinreylapiz-max/contrib-artifacts/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Open Guide →</a>',
+    "    <span>Zero-dependency ESM · Auto-verified in CI</span>",
+    '    <a class="btn btn-primary btn-sm" href="https://github.com/kevinreylapiz-max/contrib-artifacts/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Open Guide →</a>',
     "  </div>",
     "</div>"
   ].join("");
 
   els.creatorsGrid.innerHTML = cards + inviteCard;
+}
+
+function updateModalCode() {
+  const pl = state.activePlugin;
+  if (!pl) return;
+  const isYaml = state.modalTab === "yaml";
+  els.tabYaml.classList.toggle("active", isYaml);
+  els.tabYaml.setAttribute("aria-selected", String(isYaml));
+  els.tabMd.classList.toggle("active", !isYaml);
+  els.tabMd.setAttribute("aria-selected", String(!isYaml));
+  els.modalCode.textContent = isYaml ? buildYamlSnippet(pl) : buildMdSnippet(pl);
 }
 
 function updateModalPreview() {
@@ -362,7 +403,7 @@ function updateModalPreview() {
   els.modalPreview.src = previewSrc(pl, modeKey);
   els.modalPreview.dataset.fallback = fallbackPreviewSrc(pl, modeKey);
   els.modalPreview.alt = pl.title + " (" + modeKey + " preview)";
-  els.modalThemeToggle.textContent = modeKey === "dark" ? "Switch Light" : "Switch Dark";
+  els.modalThemeToggle.textContent = modeKey === "dark" ? "Light Preview" : "Dark Preview";
 }
 
 function openInspector(slug) {
@@ -371,31 +412,30 @@ function openInspector(slug) {
   state.lastFocused = document.activeElement;
   state.activePlugin = pl;
   state.modalMode = state.mode;
+  state.modalTab = "yaml";
   const theme = getThemeById(pl.palette);
 
   els.modalRank.style.setProperty("--tier-color", pl.rankColor);
-  els.modalRank.innerHTML = esc(pl.rankLabel.toUpperCase()) + " " + renderPips(pl.rankLevel, pl.rankColor);
+  els.modalRank.innerHTML = '<span class="tier-dot" aria-hidden="true"></span>' + esc(pl.rankLabel);
   els.modalTitle.textContent = pl.title;
   els.modalSlug.textContent = pl.slug;
   els.modalDesc.textContent = pl.desc;
   els.modalSpecs.innerHTML = [
-    "<span><strong>Tier:</strong> " + esc(pl.rankLabel) + " (" + esc(pl.tier) + ")</span>",
-    "<span><strong>Type:</strong> " + (pl.motion ? "Animated (CSS)" : "Static") + " · " + esc(pl.origin) + "</span>",
-    "<span><strong>Canvas:</strong> 920 × " + pl.height + "px</span>",
-    "<span><strong>Palette:</strong> " + esc(pl.palette) + " " + renderSwatches(theme[state.mode].levels) + "</span>"
+    '<span class="spec-chip">' + (pl.motion ? "Animated CSS" : "Static SVG") + "</span>",
+    '<span class="spec-chip">920 × ' + pl.height + "px</span>",
+    '<span class="spec-chip">' + esc(pl.origin) + "</span>",
+    '<span class="spec-chip">' + renderSwatches(theme[state.mode].levels) + " " + esc(pl.palette) + "</span>"
   ].join("");
 
   els.modalAuthor.innerHTML = [
-    '<img class="creator-avatar" src="' + esc(pl.author.avatar) + '" width="42" height="42" alt="" />',
+    '<img class="creator-avatar" src="' + esc(pl.author.avatar) + '" width="40" height="40" alt="" />',
     "<div>",
     '  <div class="creator-name">' + esc(pl.author.name) + "</div>",
-    '  <div class="creator-role">' + esc(pl.author.role) + "</div>",
-    '  <a class="mono-hint" href="' + esc(pl.author.url) + '" target="_blank" rel="noopener">github.com/' + esc(pl.author.handle) + " ↗</a>",
+    '  <a class="creator-role" href="' + esc(pl.author.url) + '" target="_blank" rel="noopener">@' + esc(pl.author.handle) + " ↗</a>",
     "</div>"
   ].join("");
 
-  els.modalYaml.textContent = buildYamlSnippet(pl);
-  els.modalMd.textContent = buildMdSnippet(pl);
+  updateModalCode();
   updateModalPreview();
   els.inspectModal.showModal();
   els.modalClose.focus();
@@ -407,10 +447,10 @@ function resetFilters() {
   state.motion = "all";
   state.creator = "all";
   state.search = "";
-  state.sort = "id-asc";
+  state.sort = "rank-desc";
   els.searchInput.value = "";
   els.creatorSelect.value = "all";
-  els.sortSelect.value = "id-asc";
+  els.sortSelect.value = "rank-desc";
   document.querySelectorAll(".seg[data-motion]").forEach((b) => {
     const isAll = b.dataset.motion === "all";
     b.classList.toggle("active", isAll);
@@ -422,13 +462,13 @@ function resetFilters() {
 function applyThemeMode(mode, persist = true) {
   state.mode = mode === "light" ? "light" : "dark";
   document.documentElement.setAttribute("data-theme", state.mode);
-  els.themeBtn.textContent = state.mode === "dark" ? "Light Mode" : "Dark Mode";
+  els.themeBtnLabel.textContent = state.mode === "dark" ? "Light" : "Dark";
   els.themeBtn.setAttribute("aria-pressed", String(state.mode === "light"));
-  els.statMode.textContent = state.mode.toUpperCase();
   if (persist) {
     try { localStorage.setItem(STORAGE_THEME_KEY, state.mode); } catch {}
   }
   if (state.registry) {
+    renderSpotlight();
     renderPaletteStrip();
     renderGallery();
   }
@@ -443,6 +483,23 @@ function renderAll() {
 function bindEvents() {
   els.themeBtn.addEventListener("click", () => {
     applyThemeMode(state.mode === "dark" ? "light" : "dark", true);
+  });
+
+  els.spotlightTabs.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-spotlight]");
+    if (!btn) return;
+    state.spotlightSlug = btn.dataset.spotlight;
+    renderSpotlight();
+  });
+
+  els.spotlightInspect.addEventListener("click", () => {
+    if (state.spotlightSlug) openInspector(state.spotlightSlug);
+  });
+
+  els.spotlightImg.addEventListener("error", () => {
+    if (els.spotlightImg.dataset.triedFallback) return;
+    els.spotlightImg.dataset.triedFallback = "1";
+    els.spotlightImg.src = els.spotlightImg.dataset.fallback;
   });
 
   els.tierLadder.addEventListener("click", (e) => {
@@ -488,6 +545,16 @@ function bindEvents() {
 
   els.resetBtn.addEventListener("click", resetFilters);
 
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "/" && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      const tag = (document.activeElement && document.activeElement.tagName) || "";
+      if (tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT" && !els.inspectModal.open) {
+        e.preventDefault();
+        els.searchInput.focus();
+      }
+    }
+  });
+
   document.addEventListener("click", (e) => {
     const creatorBtn = e.target.closest("[data-filter-creator]");
     if (creatorBtn) {
@@ -523,6 +590,21 @@ function bindEvents() {
     updateModalPreview();
   });
 
+  els.tabYaml.addEventListener("click", () => {
+    state.modalTab = "yaml";
+    updateModalCode();
+  });
+
+  els.tabMd.addEventListener("click", () => {
+    state.modalTab = "md";
+    updateModalCode();
+  });
+
+  els.copyCodeBtn.addEventListener("click", () => {
+    if (!state.activePlugin) return;
+    copyText(els.modalCode.textContent, state.modalTab === "yaml" ? "GitHub Actions YAML" : "README HTML snippet");
+  });
+
   els.modalClose.addEventListener("click", () => els.inspectModal.close());
   els.inspectModal.addEventListener("click", (e) => {
     if (e.target === els.inspectModal) els.inspectModal.close();
@@ -533,14 +615,6 @@ function bindEvents() {
     }
     state.lastFocused = null;
   });
-
-  els.copyYamlBtn.addEventListener("click", () => {
-    if (state.activePlugin) copyText(els.modalYaml.textContent, "GitHub Actions YAML");
-  });
-
-  els.copyMdBtn.addEventListener("click", () => {
-    if (state.activePlugin) copyText(els.modalMd.textContent, "README HTML snippet");
-  });
 }
 
 async function loadRegistry() {
@@ -548,10 +622,13 @@ async function loadRegistry() {
     const res = await fetch("./registry.json", { cache: "no-store" });
     if (!res.ok) throw new Error("HTTP " + res.status);
     state.registry = await res.json();
+    els.navVersion.textContent = "v" + state.registry.version;
+    els.heroStats.textContent = state.registry.totalPlugins + " verified designs · " + state.registry.totalThemes + " dual-mode palettes · zero SMIL";
     els.statPlugins.textContent = String(state.registry.totalPlugins);
     els.statThemes.textContent = String(state.registry.totalThemes);
     els.statTiers.textContent = String(state.registry.tiers.length);
     els.statCreators.textContent = String(state.registry.totalCreators);
+    renderSpotlight();
     renderCreatorOptions();
     renderCreators();
     renderAll();
@@ -560,7 +637,7 @@ async function loadRegistry() {
     els.galleryGrid.innerHTML = [
       '<div class="empty-state">',
       "  <p>Failed to load <code>registry.json</code> (" + esc(err.message) + "). Run <code>npm run gallery</code> locally or retry.</p>",
-      '  <button class="btn btn-accent" id="retryLoadBtn" type="button">Retry</button>',
+      '  <button class="btn btn-primary btn-sm" id="retryLoadBtn" type="button">Retry</button>',
       "</div>"
     ].join("");
     const retryBtn = document.getElementById("retryLoadBtn");
