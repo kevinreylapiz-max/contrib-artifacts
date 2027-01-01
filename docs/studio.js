@@ -11,6 +11,7 @@ const state = {
   registry: null,
   mode: "dark",
   modalMode: "dark",
+  modalPalette: null,
   modalTab: "yaml",
   spotlightSlug: SPOTLIGHT_SLUGS[0].slug,
   collection: "all",
@@ -20,8 +21,12 @@ const state = {
   search: "",
   sort: "featured",
   activePlugin: null,
-  lastFocused: null
+  lastFocused: null,
+  pendingInspect: null
 };
+
+const svgTextCache = new Map();
+let activeBlobUrl = null;
 
 const els = {
   navVersion: document.getElementById("navVersion"),
@@ -52,8 +57,10 @@ const els = {
   modalTitle: document.getElementById("modalTitle"),
   modalSlug: document.getElementById("modalSlug"),
   modalThemeToggle: document.getElementById("modalThemeToggle"),
+  modalShareBtn: document.getElementById("modalShareBtn"),
   modalClose: document.getElementById("modalClose"),
   modalPreview: document.getElementById("modalPreview"),
+  modalPaletteStrip: document.getElementById("modalPaletteStrip"),
   modalDesc: document.getElementById("modalDesc"),
   modalSpecs: document.getElementById("modalSpecs"),
   modalAuthor: document.getElementById("modalAuthor"),
@@ -110,15 +117,16 @@ function fallbackPreviewSrc(plugin, mode) {
   return "../assets/preview/" + plugin.slug + "-" + (mode === "light" ? "light" : "dark") + ".svg";
 }
 
-function buildYamlSnippet(plugin) {
+function buildYamlSnippet(plugin, paletteOverride) {
   const version = (state.registry && state.registry.version) || "1.4.0";
+  const pal = paletteOverride || plugin.palette;
   return [
     "- uses: kevinreylapiz-max/contrib-artifacts@v" + version,
     "  with:",
     "    owner: ${{ github.repository_owner }}",
     "    mode: plugin",
     "    theme: " + plugin.slug,
-    "    palette: " + plugin.palette,
+    "    palette: " + pal,
     "    clean: \"true\"",
     "    active-only: \"true\"",
     "    output-dir: assets/contrib"
@@ -356,6 +364,7 @@ function renderGallery() {
       img.src = img.dataset.fallback;
     });
   });
+  if (!els.inspectModal.open) syncUrlState();
 }
 
 function renderCreators() {
@@ -396,6 +405,92 @@ function renderCreators() {
   els.creatorsGrid.innerHTML = cards + inviteCard;
 }
 
+function readUrlState() {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("collection")) state.collection = params.get("collection");
+  if (params.get("palette")) state.palette = params.get("palette");
+  if (params.get("motion")) state.motion = params.get("motion");
+  if (params.get("creator")) state.creator = params.get("creator");
+  if (params.get("q")) {
+    state.search = params.get("q");
+    els.searchInput.value = state.search;
+  }
+  if (params.get("sort")) {
+    state.sort = params.get("sort");
+    els.sortSelect.value = state.sort;
+  }
+  if (params.get("inspect")) state.pendingInspect = params.get("inspect");
+}
+
+function syncUrlState() {
+  if (!window.history || !window.history.replaceState) return;
+  const params = new URLSearchParams();
+  if (state.collection !== "all") params.set("collection", state.collection);
+  if (state.palette !== "all") params.set("palette", state.palette);
+  if (state.motion !== "all") params.set("motion", state.motion);
+  if (state.creator !== "all") params.set("creator", state.creator);
+  if (state.search.trim()) params.set("q", state.search.trim());
+  if (state.sort !== "featured") params.set("sort", state.sort);
+  if (state.activePlugin && els.inspectModal.open) {
+    params.set("inspect", state.activePlugin.slug);
+    if (state.modalPalette && state.modalPalette !== state.activePlugin.palette) {
+      params.set("try", state.modalPalette);
+    }
+  }
+  const qs = params.toString();
+  const next = window.location.pathname + (qs ? "?" + qs : "") + window.location.hash;
+  window.history.replaceState(null, "", next);
+}
+
+function remapSvgPalette(svgText, fromPal, toPal) {
+  const keys = ["bg", "panel", "card", "grid", "border", "borderHi", "ink", "ink2", "mute", "cyan", "cyanBg", "indigo", "green"];
+  const map = new Map();
+  for (const k of keys) {
+    if (fromPal[k] && toPal[k]) map.set(String(fromPal[k]).toUpperCase(), String(toPal[k]));
+  }
+  if (Array.isArray(fromPal.levels) && Array.isArray(toPal.levels)) {
+    for (let i = 0; i < Math.min(fromPal.levels.length, toPal.levels.length); i++) {
+      const f = String(fromPal.levels[i]).toUpperCase();
+      if (!map.has(f)) map.set(f, String(toPal.levels[i]));
+    }
+  }
+  return svgText.replace(/#[0-9A-Fa-f]{6}/g, (hex) => map.get(hex.toUpperCase()) || hex);
+}
+
+async function fetchSvgSource(plugin, modeKey) {
+  const key = plugin.slug + ":" + modeKey;
+  if (svgTextCache.has(key)) return svgTextCache.get(key);
+  for (const url of [previewSrc(plugin, modeKey), fallbackPreviewSrc(plugin, modeKey)]) {
+    try {
+      const res = await fetch(url);
+      if (res.ok) {
+        const text = await res.text();
+        if (text.includes("<svg")) {
+          svgTextCache.set(key, text);
+          return text;
+        }
+      }
+    } catch {}
+  }
+  return null;
+}
+
+function renderModalPaletteStrip() {
+  const reg = state.registry;
+  const modeKey = state.modalMode === "light" ? "light" : "dark";
+  const chosen = state.modalPalette || (state.activePlugin && state.activePlugin.palette);
+  els.modalPaletteStrip.innerHTML = reg.themes.map((t) => {
+    const active = t.id === chosen;
+    const isNative = state.activePlugin && t.id === state.activePlugin.palette;
+    return [
+      '<button class="pal-pill' + (active ? " active" : "") + '" aria-pressed="' + active + '" data-modal-palette="' + esc(t.id) + '" type="button">',
+      "  " + renderSwatches(t[modeKey].levels),
+      "  <span>" + esc(t.label) + (isNative ? " (native)" : "") + "</span>",
+      "</button>"
+    ].join("");
+  }).join("");
+}
+
 function updateModalCode() {
   const pl = state.activePlugin;
   if (!pl) return;
@@ -404,42 +499,69 @@ function updateModalCode() {
   els.tabYaml.setAttribute("aria-selected", String(isYaml));
   els.tabMd.classList.toggle("active", !isYaml);
   els.tabMd.setAttribute("aria-selected", String(!isYaml));
-  els.modalCode.textContent = isYaml ? buildYamlSnippet(pl) : buildMdSnippet(pl);
+  els.modalCode.textContent = isYaml ? buildYamlSnippet(pl, state.modalPalette || pl.palette) : buildMdSnippet(pl);
 }
 
-function updateModalPreview() {
+function updateModalSpecs() {
+  const pl = state.activePlugin;
+  if (!pl) return;
+  const palId = state.modalPalette || pl.palette;
+  const theme = getThemeById(palId);
+  const modeKey = state.modalMode === "light" ? "light" : "dark";
+  els.modalSpecs.innerHTML = [
+    '<span class="spec-chip">' + (pl.motion ? "Animated CSS" : "Static SVG") + "</span>",
+    '<span class="spec-chip">920 × ' + pl.height + "px</span>",
+    '<span class="spec-chip">' + esc(pl.origin) + "</span>",
+    '<span class="spec-chip">' + renderSwatches(theme[modeKey].levels) + " " + esc(palId) + "</span>"
+  ].join("");
+}
+
+async function updateModalPreview() {
   const pl = state.activePlugin;
   if (!pl) return;
   const modeKey = state.modalMode === "light" ? "light" : "dark";
-  els.modalPreview.dataset.triedFallback = "";
+  const targetPalId = state.modalPalette || pl.palette;
   els.modalPreview.width = 920;
   els.modalPreview.height = pl.height;
-  els.modalPreview.src = previewSrc(pl, modeKey);
-  els.modalPreview.dataset.fallback = fallbackPreviewSrc(pl, modeKey);
-  els.modalPreview.alt = pl.title + " (" + modeKey + " preview)";
+  els.modalPreview.alt = pl.title + " (" + modeKey + " · " + targetPalId + " preview)";
   els.modalThemeToggle.textContent = modeKey === "dark" ? "Light Preview" : "Dark Preview";
+  renderModalPaletteStrip();
+  updateModalSpecs();
+  updateModalCode();
+  syncUrlState();
+
+  if (targetPalId === pl.palette) {
+    if (activeBlobUrl) { URL.revokeObjectURL(activeBlobUrl); activeBlobUrl = null; }
+    els.modalPreview.dataset.triedFallback = "";
+    els.modalPreview.src = previewSrc(pl, modeKey);
+    els.modalPreview.dataset.fallback = fallbackPreviewSrc(pl, modeKey);
+    return;
+  }
+
+  const raw = await fetchSvgSource(pl, modeKey);
+  if (!raw || state.activePlugin !== pl) return;
+  const fromTheme = getThemeById(pl.palette)[modeKey];
+  const toTheme = getThemeById(targetPalId)[modeKey];
+  const remapped = remapSvgPalette(raw, fromTheme, toTheme);
+  if (activeBlobUrl) URL.revokeObjectURL(activeBlobUrl);
+  activeBlobUrl = URL.createObjectURL(new Blob([remapped], { type: "image/svg+xml" }));
+  els.modalPreview.src = activeBlobUrl;
 }
 
-function openInspector(slug) {
+function openInspector(slug, tryPalette) {
   const pl = state.registry.plugins.find((item) => item.slug === slug);
   if (!pl) return;
   state.lastFocused = document.activeElement;
   state.activePlugin = pl;
   state.modalMode = state.mode;
+  state.modalPalette = (tryPalette && state.registry.themes.some((t) => t.id === tryPalette)) ? tryPalette : pl.palette;
   state.modalTab = "yaml";
-  const theme = getThemeById(pl.palette);
 
   els.modalRank.style.setProperty("--tier-color", pl.collectionColor);
   els.modalRank.innerHTML = '<span class="tier-dot" aria-hidden="true"></span>' + esc(pl.collectionLabel);
   els.modalTitle.textContent = pl.title;
   els.modalSlug.textContent = pl.slug;
   els.modalDesc.textContent = pl.desc;
-  els.modalSpecs.innerHTML = [
-    '<span class="spec-chip">' + (pl.motion ? "Animated CSS" : "Static SVG") + "</span>",
-    '<span class="spec-chip">920 × ' + pl.height + "px</span>",
-    '<span class="spec-chip">' + esc(pl.origin) + "</span>",
-    '<span class="spec-chip">' + renderSwatches(theme[state.mode].levels) + " " + esc(pl.palette) + "</span>"
-  ].join("");
 
   els.modalAuthor.innerHTML = [
     '<img class="creator-avatar" src="' + esc(pl.author.avatar) + '" width="40" height="40" alt="" />',
@@ -449,9 +571,8 @@ function openInspector(slug) {
     "</div>"
   ].join("");
 
-  updateModalCode();
-  updateModalPreview();
   els.inspectModal.showModal();
+  updateModalPreview();
   els.modalClose.focus();
 }
 
@@ -492,6 +613,7 @@ function renderAll() {
   renderCollectionTabs();
   renderPaletteStrip();
   renderGallery();
+  syncUrlState();
 }
 
 function bindEvents() {
@@ -604,6 +726,18 @@ function bindEvents() {
     updateModalPreview();
   });
 
+  els.modalPaletteStrip.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-modal-palette]");
+    if (!btn) return;
+    state.modalPalette = btn.dataset.modalPalette;
+    updateModalPreview();
+  });
+
+  els.modalShareBtn.addEventListener("click", () => {
+    syncUrlState();
+    copyText(window.location.href, "shareable link");
+  });
+
   els.tabYaml.addEventListener("click", () => {
     state.modalTab = "yaml";
     updateModalCode();
@@ -624,6 +758,10 @@ function bindEvents() {
     if (e.target === els.inspectModal) els.inspectModal.close();
   });
   els.inspectModal.addEventListener("close", () => {
+    if (activeBlobUrl) { URL.revokeObjectURL(activeBlobUrl); activeBlobUrl = null; }
+    state.activePlugin = null;
+    state.modalPalette = null;
+    syncUrlState();
     if (state.lastFocused && typeof state.lastFocused.focus === "function") {
       state.lastFocused.focus();
     }
@@ -645,7 +783,17 @@ async function loadRegistry() {
     renderSpotlight();
     renderCreatorOptions();
     renderCreators();
+    document.querySelectorAll(".seg[data-motion]").forEach((b) => {
+      const active = b.dataset.motion === state.motion;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-pressed", String(active));
+    });
     renderAll();
+    if (state.pendingInspect) {
+      const params = new URLSearchParams(window.location.search);
+      openInspector(state.pendingInspect, params.get("try"));
+      state.pendingInspect = null;
+    }
   } catch (err) {
     els.resultsCount.textContent = "Could not load catalog";
     els.galleryGrid.innerHTML = [
@@ -660,6 +808,7 @@ async function loadRegistry() {
 }
 
 function init() {
+  readUrlState();
   applyThemeMode(resolveInitialMode(), false);
   bindEvents();
   loadRegistry();

@@ -786,11 +786,30 @@ els.pauseBtn.addEventListener("click", () => {
 els.restartBtn.addEventListener("click", resetGame);
 els.bannerBtn.addEventListener("click", resetGame);
 els.speedSel.addEventListener("change", () => { state.speed = Number(els.speedSel.value) || 1; });
-els.themeBtn.addEventListener("click", () => {
-  state.theme = state.theme === "dark" ? "light" : "dark";
+const STORAGE_THEME_KEY = "contrib-artifacts-studio-theme";
+
+function applyArcadeTheme(mode, persist = true) {
+  state.theme = mode === "light" ? "light" : "dark";
   document.documentElement.setAttribute("data-theme", state.theme);
   els.themeBtn.textContent = state.theme === "dark" ? "Light Mode" : "Dark Mode";
+  if (persist) {
+    try { localStorage.setItem(STORAGE_THEME_KEY, state.theme); } catch {}
+  }
+}
+
+function initArcadeTheme() {
+  let initial = "dark";
+  try {
+    const saved = localStorage.getItem(STORAGE_THEME_KEY);
+    if (saved === "light" || saved === "dark") initial = saved;
+  } catch {}
+  applyArcadeTheme(initial, false);
+}
+
+els.themeBtn.addEventListener("click", () => {
+  applyArcadeTheme(state.theme === "dark" ? "light" : "dark", true);
 });
+initArcadeTheme();
 els.dpadBtns.forEach((btn) => btn.addEventListener("click", () => applyDir(btn.dataset.dir)));
 
 els.jsonInput.addEventListener("change", async (e) => {

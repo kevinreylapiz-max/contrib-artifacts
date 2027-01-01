@@ -174,12 +174,18 @@
         </div>
         <div class="modal-actions">
           <button id="modalThemeToggle" class="btn btn-secondary btn-sm" type="button">Light Preview</button>
+          <button id="modalShareBtn" class="btn btn-ghost btn-sm" type="button">Copy Link</button>
           <button id="modalClose" class="btn btn-ghost btn-sm" type="button" aria-label="Close inspector">Close</button>
         </div>
       </div>
 
       <div class="modal-stage">
         <img id="modalPreview" width="920" height="280" alt="" />
+      </div>
+
+      <div class="modal-palette-bar">
+        <span class="modal-palette-label">Try live palette</span>
+        <div id="modalPaletteStrip" class="palette-ribbon" role="group" aria-label="Preview design in any theme palette"></div>
       </div>
 
       <div class="modal-info-row">

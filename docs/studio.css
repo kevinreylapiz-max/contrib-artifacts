@@ -1078,6 +1078,21 @@ h2 {
   border-radius: 8px;
 }
 
+.modal-palette-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.modal-palette-label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mute);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
 .modal-info-row {
   display: flex;
   justify-content: space-between;
