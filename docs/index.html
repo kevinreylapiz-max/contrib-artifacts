@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>contrib-artifacts · GitHub Contribution SVG Studio</title>
-  <meta name="description" content="Zero-SMIL, dual-theme GitHub contribution SVG gallery, tier progression, palette browser, and one-click GitHub Actions embed studio." />
+  <meta name="description" content="Zero-SMIL, dual-theme GitHub contribution SVG gallery, collections, palette browser, and one-click GitHub Actions embed studio." />
   <link rel="stylesheet" href="./studio.css" />
 </head>
 <body>
@@ -48,7 +48,7 @@
         </div>
         <h1 id="heroTitle">GitHub contribution art, engineered.</h1>
         <p class="hero-sub">
-          Drop-in, pure-CSS SVG visualizations powered by your real GitHub activity. Browse by tier, flip dark and light modes live, and copy ready-to-run workflow YAML in one click.
+          Drop-in, pure-CSS SVG visualizations powered by your real GitHub activity. Browse by collection, flip dark and light modes live, and copy ready-to-run workflow YAML in one click.
         </p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#gallery">Browse Gallery</a>
@@ -58,7 +58,7 @@
         <dl class="hero-metrics" aria-label="Catalog metrics">
           <div><dt>Designs</dt><dd id="statPlugins">—</dd></div>
           <div><dt>Palettes</dt><dd id="statThemes">—</dd></div>
-          <div><dt>Tiers</dt><dd id="statTiers">5</dd></div>
+          <div><dt>Collections</dt><dd id="statCollections">5</dd></div>
           <div><dt>Creators</dt><dd id="statCreators">—</dd></div>
         </dl>
       </div>
@@ -74,7 +74,7 @@
           </div>
           <div class="stage-caption">
             <span id="spotlightTitle" class="stage-title">Live Engineering Dashboard</span>
-            <span id="spotlightMeta" class="stage-meta">Mythic · ai-systems-lab</span>
+            <span id="spotlightMeta" class="stage-meta">Dashboards · ai-systems-lab</span>
           </div>
         </div>
       </div>
@@ -86,7 +86,7 @@
       <div class="gallery-header">
         <div>
           <h2 id="galleryHeading">Artifact Gallery</h2>
-          <p id="tierActiveHint" class="section-sub" aria-live="polite">From clean static baselines to animated flagships and full live dashboards.</p>
+          <p id="collectionActiveHint" class="section-sub" aria-live="polite">Browse equal-status collections from quiet minimal calendars to live engineering dashboards.</p>
         </div>
         <div class="results-meta" aria-live="polite">
           <span id="resultsCount">Loading designs...</span>
@@ -95,7 +95,7 @@
       </div>
 
       <div class="control-deck">
-        <div id="tierLadder" class="tier-tabs" role="tablist" aria-label="Filter by progression tier"></div>
+        <div id="collectionTabs" class="tier-tabs" role="tablist" aria-label="Filter by collection"></div>
 
         <div class="filter-row">
           <div class="search-field">
@@ -119,9 +119,9 @@
           <label class="select-field" for="sortSelect">
             <span class="sr-only">Sort designs</span>
             <select id="sortSelect">
-              <option value="rank-desc">Tier: Mythic → Common</option>
+              <option value="featured">Featured First</option>
+              <option value="collection">By Collection</option>
               <option value="id-asc">Order: #01 → #23</option>
-              <option value="rank-asc">Tier: Common → Mythic</option>
               <option value="motion-first">Animated First</option>
               <option value="title-asc">Title A → Z</option>
             </select>

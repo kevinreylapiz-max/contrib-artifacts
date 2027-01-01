@@ -729,8 +729,15 @@ h2 {
   box-shadow: var(--shadow-sm);
 }
 
-.card.is-mythic {
-  border-color: rgba(245, 158, 11, 0.35);
+.card.is-featured {
+  border-color: rgba(56, 189, 248, 0.32);
+}
+
+.featured-tag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--amber);
 }
 
 .preview-stage {

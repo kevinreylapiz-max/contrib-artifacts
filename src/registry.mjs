@@ -4,63 +4,91 @@ import { THEMES, THEME_NAMES } from "./themes.mjs";
 
 export const CORE_MAINTAINER = "kevinreylapiz-max";
 
-export const TIERS = [
+export const FEATURED_SLUGS = new Set([
+  "22-live-engineering-dashboard",
+  "16-hybrid-telemetry-pulse",
+  "23-contribution-snake",
+  "13-isometric-skyline",
+  "14-pcb-circuit-trace"
+]);
+
+export const COLLECTIONS = [
   {
-    id: "common",
-    level: 1,
-    label: "Common",
-    group: "Foundations",
-    color: "#94A3B8",
-    desc: "Clean, timeless static contribution baselines"
-  },
-  {
-    id: "uncommon",
-    level: 2,
-    label: "Uncommon",
-    group: "Telemetry",
-    color: "#34D399",
-    desc: "Statistical distributions, cadence, and log views"
-  },
-  {
-    id: "rare",
-    level: 3,
-    label: "Rare",
-    group: "Analytical",
-    color: "#38BDF8",
-    desc: "Multi-signal waveforms, terrain, and editorial layouts"
-  },
-  {
-    id: "epic",
-    level: 4,
-    label: "Epic",
-    group: "Flagships",
-    color: "#A78BFA",
-    desc: "Isometric 3D, PCB routing, neural DAGs, arcade & RPG"
-  },
-  {
-    id: "mythic",
-    level: 5,
-    label: "Mythic",
-    group: "Masterpiece",
+    id: "dashboards",
+    order: 1,
+    label: "Dashboards",
     color: "#F59E0B",
     desc: "Unified multi-panel live engineering dashboards"
+  },
+  {
+    id: "signal",
+    order: 2,
+    label: "3D & Signal",
+    color: "#38BDF8",
+    desc: "Isometric skylines, PCB traces, neural DAGs & telemetry pulses"
+  },
+  {
+    id: "arcade",
+    order: 3,
+    label: "Arcade & Creative",
+    color: "#A78BFA",
+    desc: "Arcade solvers, snake, breakout, and RPG character sheets"
+  },
+  {
+    id: "analytics",
+    order: 4,
+    label: "Analytics",
+    color: "#34D399",
+    desc: "Cadence, velocity, streaks, waveforms, terminal & editorial"
+  },
+  {
+    id: "minimal",
+    order: 5,
+    label: "Minimal",
+    color: "#94A3B8",
+    desc: "Clean, timeless contribution calendars and quiet baselines"
   }
 ];
 
-const TIER_BY_ID = new Map(TIERS.map((t) => [t.id, t]));
-const TIER_BY_GROUP = new Map(TIERS.map((t) => [t.group.toLowerCase(), t]));
+const COLLECTION_BY_ID = new Map(COLLECTIONS.map((c) => [c.id, c]));
 
-export function resolveTier(meta) {
-  if (meta && typeof meta.rank === "string") {
-    const direct = TIER_BY_ID.get(meta.rank.toLowerCase());
+export function resolveCollection(meta) {
+  if (meta && typeof meta.collection === "string") {
+    const direct = COLLECTION_BY_ID.get(meta.collection.toLowerCase());
     if (direct) return direct;
   }
+  const slug = String((meta && meta.slug) || "").toLowerCase();
+  const origin = String((meta && meta.origin) || "").toLowerCase();
+  const tier = String((meta && meta.tier) || "").toLowerCase();
   const tags = Array.isArray(meta && meta.tags) ? meta.tags.map((t) => String(t).toLowerCase()) : [];
-  if (tags.includes("dashboard") || tags.includes("mythic") || tags.includes("masterpiece")) {
-    return TIER_BY_ID.get("mythic");
+
+  if (tags.includes("dashboard") || tier === "masterpiece" || tier === "dashboards") {
+    return COLLECTION_BY_ID.get("dashboards");
   }
-  const groupKey = String((meta && meta.tier) || "Foundations").toLowerCase();
-  return TIER_BY_GROUP.get(groupKey) || TIER_BY_ID.get("common");
+  if (
+    origin.includes("arcade") ||
+    tags.includes("arcade") ||
+    tags.includes("snake") ||
+    tags.includes("rpg") ||
+    slug.includes("pacman") ||
+    slug.includes("breakout") ||
+    slug.includes("snake") ||
+    slug.includes("rpg")
+  ) {
+    return COLLECTION_BY_ID.get("arcade");
+  }
+  if (tier === "flagships") {
+    return COLLECTION_BY_ID.get("signal");
+  }
+  if (tier === "foundations") {
+    return COLLECTION_BY_ID.get("minimal");
+  }
+  return COLLECTION_BY_ID.get("analytics");
+}
+
+export function isFeaturedPlugin(meta) {
+  if (meta && typeof meta.featured === "boolean") return meta.featured;
+  return FEATURED_SLUGS.has(String((meta && meta.slug) || ""));
 }
 
 export function normalizeAuthor(author, coreHandle = CORE_MAINTAINER) {
@@ -101,9 +129,10 @@ export function buildRegistry({ rootDir, previewsRelDir = "previews" }) {
     : [];
 
   const plugins = [];
-  const tierCounts = Object.fromEntries(TIERS.map((t) => [t.id, 0]));
+  const colCounts = Object.fromEntries(COLLECTIONS.map((c) => [c.id, 0]));
   const themeCounts = Object.fromEntries(THEME_NAMES.map((k) => [k, 0]));
   const creatorMap = new Map();
+  let featuredCount = 0;
 
   for (const slug of entries) {
     const dir = path.join(pluginsDir, slug);
@@ -112,12 +141,14 @@ export function buildRegistry({ rootDir, previewsRelDir = "previews" }) {
     if (!fs.existsSync(metaPath) || !fs.existsSync(renderPath)) continue;
 
     const meta = JSON.parse(fs.readFileSync(metaPath, "utf8"));
-    const tier = resolveTier(meta);
+    const col = resolveCollection(meta);
+    const featured = isFeaturedPlugin(meta);
     const author = normalizeAuthor(meta.author);
     const palette = (meta.palette && THEMES[meta.palette]) ? meta.palette : "ai-systems-lab";
 
-    tierCounts[tier.id] = (tierCounts[tier.id] || 0) + 1;
+    colCounts[col.id] = (colCounts[col.id] || 0) + 1;
     themeCounts[palette] = (themeCounts[palette] || 0) + 1;
+    if (featured) featuredCount++;
 
     if (!creatorMap.has(author.handle.toLowerCase())) {
       creatorMap.set(author.handle.toLowerCase(), { ...author, plugins: [] });
@@ -129,11 +160,12 @@ export function buildRegistry({ rootDir, previewsRelDir = "previews" }) {
       slug: String(meta.slug || slug),
       title: String(meta.title || slug),
       desc: String(meta.desc || ""),
-      tier: tier.group,
-      rank: tier.id,
-      rankLevel: tier.level,
-      rankLabel: tier.label,
-      rankColor: tier.color,
+      tier: String(meta.tier || "Foundations"),
+      collection: col.id,
+      collectionOrder: col.order,
+      collectionLabel: col.label,
+      collectionColor: col.color,
+      featured,
       motion: Boolean(meta.motion),
       origin: String(meta.origin || "Custom"),
       height: Number(meta.height || 260),
@@ -171,14 +203,15 @@ export function buildRegistry({ rootDir, previewsRelDir = "previews" }) {
     }
   }));
 
-  const tiers = TIERS.map((t) => ({ ...t, count: tierCounts[t.id] || 0 }));
+  const collections = COLLECTIONS.map((c) => ({ ...c, count: colCounts[c.id] || 0 }));
 
   return {
     version: pkg.version || "1.0.0",
     totalPlugins: plugins.length,
     totalThemes: themes.length,
     totalCreators: creators.length,
-    tiers,
+    featuredCount,
+    collections,
     themes,
     creators,
     plugins

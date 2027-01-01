@@ -13,12 +13,12 @@ const state = {
   modalMode: "dark",
   modalTab: "yaml",
   spotlightSlug: SPOTLIGHT_SLUGS[0].slug,
-  rank: "all",
+  collection: "all",
   palette: "all",
   motion: "all",
   creator: "all",
   search: "",
-  sort: "rank-desc",
+  sort: "featured",
   activePlugin: null,
   lastFocused: null
 };
@@ -30,15 +30,15 @@ const els = {
   themeBtnLabel: document.getElementById("themeBtnLabel"),
   statPlugins: document.getElementById("statPlugins"),
   statThemes: document.getElementById("statThemes"),
-  statTiers: document.getElementById("statTiers"),
+  statCollections: document.getElementById("statCollections"),
   statCreators: document.getElementById("statCreators"),
   spotlightTabs: document.getElementById("spotlightTabs"),
   spotlightInspect: document.getElementById("spotlightInspect"),
   spotlightImg: document.getElementById("spotlightImg"),
   spotlightTitle: document.getElementById("spotlightTitle"),
   spotlightMeta: document.getElementById("spotlightMeta"),
-  tierLadder: document.getElementById("tierLadder"),
-  tierActiveHint: document.getElementById("tierActiveHint"),
+  collectionTabs: document.getElementById("collectionTabs"),
+  collectionActiveHint: document.getElementById("collectionActiveHint"),
   paletteStrip: document.getElementById("paletteStrip"),
   searchInput: document.getElementById("searchInput"),
   creatorSelect: document.getElementById("creatorSelect"),
@@ -172,37 +172,50 @@ function renderSpotlight() {
   els.spotlightImg.dataset.fallback = fallbackPreviewSrc(pl, modeKey);
   els.spotlightImg.alt = pl.title + " (" + modeKey + " preview)";
   els.spotlightTitle.textContent = pl.title;
-  els.spotlightMeta.textContent = pl.rankLabel + " · " + pl.palette;
+  els.spotlightMeta.textContent = pl.collectionLabel + " · " + pl.palette;
 }
 
-function renderTierLadder() {
+function renderCollectionTabs() {
   const reg = state.registry;
-  const allActive = state.rank === "all";
-  const orderedTiers = [...reg.tiers].reverse();
+  const allActive = state.collection === "all";
+  const featActive = state.collection === "featured";
+
   const allBtn = [
-    '<button class="tier-pill' + (allActive ? " active" : "") + '" role="tab" aria-selected="' + allActive + '" data-rank="all" type="button" style="--tier-color:var(--accent)">',
+    '<button class="tier-pill' + (allActive ? " active" : "") + '" role="tab" aria-selected="' + allActive + '" data-collection="all" type="button" style="--tier-color:var(--accent)">',
     '  <span class="tier-dot" aria-hidden="true"></span>',
     "  <span>All</span>",
     '  <span class="tier-count">' + reg.totalPlugins + "</span>",
     "</button>"
   ].join("");
 
-  const tierBtns = orderedTiers.map((t) => {
-    const active = state.rank === t.id;
+  const featBtn = [
+    '<button class="tier-pill' + (featActive ? " active" : "") + '" role="tab" aria-selected="' + featActive + '" data-collection="featured" type="button" style="--tier-color:var(--amber)">',
+    '  <span class="tier-dot" aria-hidden="true"></span>',
+    "  <span>Featured</span>",
+    '  <span class="tier-count">' + reg.featuredCount + "</span>",
+    "</button>"
+  ].join("");
+
+  const colBtns = reg.collections.map((c) => {
+    const active = state.collection === c.id;
     return [
-      '<button class="tier-pill' + (active ? " active" : "") + '" role="tab" aria-selected="' + active + '" data-rank="' + esc(t.id) + '" type="button" style="--tier-color:' + esc(t.color) + '" title="' + esc(t.desc) + '">',
+      '<button class="tier-pill' + (active ? " active" : "") + '" role="tab" aria-selected="' + active + '" data-collection="' + esc(c.id) + '" type="button" style="--tier-color:' + esc(c.color) + '" title="' + esc(c.desc) + '">',
       '  <span class="tier-dot" aria-hidden="true"></span>',
-      "  <span>" + esc(t.label) + "</span>",
-      '  <span class="tier-count">' + t.count + "</span>",
+      "  <span>" + esc(c.label) + "</span>",
+      '  <span class="tier-count">' + c.count + "</span>",
       "</button>"
     ].join("");
   }).join("");
 
-  els.tierLadder.innerHTML = allBtn + tierBtns;
-  const activeTier = reg.tiers.find((t) => t.id === state.rank);
-  els.tierActiveHint.textContent = activeTier
-    ? ("Tier " + activeTier.level + " · " + activeTier.label + " (" + activeTier.group + ") — " + activeTier.desc)
-    : "From clean static baselines to animated flagships and full live dashboards.";
+  els.collectionTabs.innerHTML = allBtn + featBtn + colBtns;
+  if (featActive) {
+    els.collectionActiveHint.textContent = "Curated flagship designs ready for immediate GitHub profile embedding.";
+  } else {
+    const activeCol = reg.collections.find((c) => c.id === state.collection);
+    els.collectionActiveHint.textContent = activeCol
+      ? (activeCol.label + " — " + activeCol.desc)
+      : "Browse equal-status collections from quiet minimal calendars to live engineering dashboards.";
+  }
 }
 
 function renderPaletteStrip() {
@@ -237,13 +250,14 @@ function renderCreatorOptions() {
 }
 
 function hasActiveFilters() {
-  return state.rank !== "all" || state.palette !== "all" || state.motion !== "all" || state.creator !== "all" || Boolean(state.search.trim());
+  return state.collection !== "all" || state.palette !== "all" || state.motion !== "all" || state.creator !== "all" || Boolean(state.search.trim());
 }
 
 function filteredPlugins() {
   const q = state.search.trim().toLowerCase();
   const list = state.registry.plugins.filter((pl) => {
-    if (state.rank !== "all" && pl.rank !== state.rank) return false;
+    if (state.collection === "featured" && !pl.featured) return false;
+    if (state.collection !== "all" && state.collection !== "featured" && pl.collection !== state.collection) return false;
     if (state.palette !== "all" && pl.palette !== state.palette) return false;
     if (state.motion === "motion" && !pl.motion) return false;
     if (state.motion === "static" && pl.motion) return false;
@@ -254,7 +268,7 @@ function filteredPlugins() {
     }
     if (q) {
       const hay = [
-        pl.id, pl.slug, pl.title, pl.desc, pl.tier, pl.rankLabel,
+        pl.id, pl.slug, pl.title, pl.desc, pl.collectionLabel, pl.tier,
         pl.origin, pl.palette, pl.author.handle, pl.author.name, ...(pl.tags || [])
       ].join(" ").toLowerCase();
       if (!hay.includes(q)) return false;
@@ -263,12 +277,12 @@ function filteredPlugins() {
   });
 
   const sorted = [...list];
-  if (state.sort === "rank-desc") {
-    sorted.sort((a, b) => b.rankLevel - a.rankLevel || b.slug.localeCompare(a.slug));
-  } else if (state.sort === "rank-asc") {
-    sorted.sort((a, b) => a.rankLevel - b.rankLevel || a.slug.localeCompare(b.slug));
+  if (state.sort === "featured") {
+    sorted.sort((a, b) => Number(b.featured) - Number(a.featured) || a.collectionOrder - b.collectionOrder || b.slug.localeCompare(a.slug));
+  } else if (state.sort === "collection") {
+    sorted.sort((a, b) => a.collectionOrder - b.collectionOrder || a.slug.localeCompare(b.slug));
   } else if (state.sort === "motion-first") {
-    sorted.sort((a, b) => Number(b.motion) - Number(a.motion) || b.rankLevel - a.rankLevel || a.slug.localeCompare(b.slug));
+    sorted.sort((a, b) => Number(b.motion) - Number(a.motion) || Number(b.featured) - Number(a.featured) || a.slug.localeCompare(b.slug));
   } else if (state.sort === "title-asc") {
     sorted.sort((a, b) => a.title.localeCompare(b.title));
   } else {
@@ -303,7 +317,7 @@ function renderGallery() {
       ? 'loading="eager" fetchpriority="high"'
       : 'loading="lazy" decoding="async"';
     return [
-      '<article class="card' + (pl.rank === "mythic" ? " is-mythic" : "") + '" data-slug="' + esc(pl.slug) + '">',
+      '<article class="card' + (pl.featured ? " is-featured" : "") + '" data-slug="' + esc(pl.slug) + '">',
       '  <button class="preview-stage" type="button" data-inspect="' + esc(pl.slug) + '" aria-label="Inspect ' + esc(pl.title) + ' and copy embed code">',
       '    <img src="' + esc(src) + '" data-fallback="' + esc(fb) + '" width="920" height="' + pl.height + '" alt="' + esc(pl.title) + ' (' + modeKey + ' preview)" ' + imgLoad + " />",
       '    <span class="stage-hover-pill" aria-hidden="true">Inspect &amp; Copy →</span>',
@@ -314,8 +328,9 @@ function renderGallery() {
       '        <h3 class="card-title">' + esc(pl.title) + "</h3>",
       "      </div>",
       '      <div class="card-badges">',
+      (pl.featured ? '<span class="featured-tag">★ Featured</span>' : ""),
       (pl.motion ? '<span class="motion-tag">● Motion</span>' : ""),
-      '        <span class="rank-pill" style="--tier-color:' + esc(pl.rankColor) + '"><span class="tier-dot" aria-hidden="true"></span>' + esc(pl.rankLabel) + "</span>",
+      '        <span class="rank-pill" style="--tier-color:' + esc(pl.collectionColor) + '"><span class="tier-dot" aria-hidden="true"></span>' + esc(pl.collectionLabel) + "</span>",
       "      </div>",
       "    </div>",
       '    <p class="card-desc">' + esc(pl.desc) + "</p>",
@@ -369,7 +384,7 @@ function renderCreators() {
     "  <div>",
     '    <div class="creator-name">Publish Your Own Plugin</div>',
     '    <p class="section-sub">Add a 2-file folder under <code>plugins/&lt;slug&gt;/</code> with your GitHub handle. Once merged, your identity and designs appear here automatically.</p>',
-    '    <pre class="code-mini"><code>plugins/24-your-design/\n  meta.json   # title, tier, palette, author\n  render.mjs  # export default (p, d) =&gt; ({ b, css })</code></pre>',
+    '    <pre class="code-mini"><code>plugins/24-your-design/\n  meta.json   # title, collection, palette, author\n  render.mjs  # export default (p, d) =&gt; ({ b, css })</code></pre>',
     "  </div>",
     '  <div class="creator-foot">',
     "    <span>Zero-dependency ESM · Auto-verified in CI</span>",
@@ -414,8 +429,8 @@ function openInspector(slug) {
   state.modalTab = "yaml";
   const theme = getThemeById(pl.palette);
 
-  els.modalRank.style.setProperty("--tier-color", pl.rankColor);
-  els.modalRank.innerHTML = '<span class="tier-dot" aria-hidden="true"></span>' + esc(pl.rankLabel);
+  els.modalRank.style.setProperty("--tier-color", pl.collectionColor);
+  els.modalRank.innerHTML = '<span class="tier-dot" aria-hidden="true"></span>' + esc(pl.collectionLabel);
   els.modalTitle.textContent = pl.title;
   els.modalSlug.textContent = pl.slug;
   els.modalDesc.textContent = pl.desc;
@@ -441,15 +456,15 @@ function openInspector(slug) {
 }
 
 function resetFilters() {
-  state.rank = "all";
+  state.collection = "all";
   state.palette = "all";
   state.motion = "all";
   state.creator = "all";
   state.search = "";
-  state.sort = "rank-desc";
+  state.sort = "featured";
   els.searchInput.value = "";
   els.creatorSelect.value = "all";
-  els.sortSelect.value = "rank-desc";
+  els.sortSelect.value = "featured";
   document.querySelectorAll(".seg[data-motion]").forEach((b) => {
     const isAll = b.dataset.motion === "all";
     b.classList.toggle("active", isAll);
@@ -474,7 +489,7 @@ function applyThemeMode(mode, persist = true) {
 }
 
 function renderAll() {
-  renderTierLadder();
+  renderCollectionTabs();
   renderPaletteStrip();
   renderGallery();
 }
@@ -501,10 +516,10 @@ function bindEvents() {
     els.spotlightImg.src = els.spotlightImg.dataset.fallback;
   });
 
-  els.tierLadder.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-rank]");
+  els.collectionTabs.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-collection]");
     if (!btn) return;
-    state.rank = btn.dataset.rank;
+    state.collection = btn.dataset.collection;
     renderAll();
   });
 
@@ -625,7 +640,7 @@ async function loadRegistry() {
     els.heroStats.textContent = state.registry.totalPlugins + " verified designs · " + state.registry.totalThemes + " dual-mode palettes · zero SMIL";
     els.statPlugins.textContent = String(state.registry.totalPlugins);
     els.statThemes.textContent = String(state.registry.totalThemes);
-    els.statTiers.textContent = String(state.registry.tiers.length);
+    els.statCollections.textContent = String(state.registry.collections.length);
     els.statCreators.textContent = String(state.registry.totalCreators);
     renderSpotlight();
     renderCreatorOptions();
