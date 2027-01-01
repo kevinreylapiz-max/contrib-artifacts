@@ -12,8 +12,8 @@ const ROOT = path.resolve(__dirname, "..");
 const demo = JSON.parse(fs.readFileSync(path.join(ROOT, "fixtures", "demo-contributions.json"), "utf8"));
 const aiLabMeta = JSON.parse(fs.readFileSync(path.join(ROOT, "plugins", "16-hybrid-telemetry-pulse", "meta.json"), "utf8"));
 
-test("all 8 theme presets provide valid 5-step dark and light palettes", () => {
-  assert.equal(THEME_NAMES.length, 8);
+test("all 13 theme presets provide valid 5-step dark and light palettes", () => {
+  assert.equal(THEME_NAMES.length, 13);
   const darkUnion = allThemeHexSet("dark");
   const lightUnion = allThemeHexSet("light");
   for (const name of THEME_NAMES) {

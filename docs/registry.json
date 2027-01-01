@@ -1,7 +1,7 @@
 {
   "version": "1.3.4",
-  "totalPlugins": 22,
-  "totalThemes": 8,
+  "totalPlugins": 23,
+  "totalThemes": 13,
   "totalCreators": 1,
   "tiers": [
     {
@@ -38,7 +38,7 @@
       "group": "Flagships",
       "color": "#A78BFA",
       "desc": "Isometric 3D, PCB routing, neural DAGs, arcade & RPG",
-      "count": 7
+      "count": 8
     },
     {
       "id": "mythic",
@@ -298,6 +298,161 @@
           "#059669"
         ]
       }
+    },
+    {
+      "id": "tokyo-night",
+      "label": "Tokyo Night",
+      "count": 0,
+      "dark": {
+        "bg": "#16161E",
+        "cyan": "#7AA2F7",
+        "indigo": "#BB9AF7",
+        "green": "#73DACA",
+        "levels": [
+          "#292E42",
+          "#2D4F8E",
+          "#3D6CB9",
+          "#7AA2F7",
+          "#73DACA"
+        ]
+      },
+      "light": {
+        "bg": "#E1E2E7",
+        "cyan": "#2E7DE9",
+        "indigo": "#7847BD",
+        "green": "#118C74",
+        "levels": [
+          "#D5D8E2",
+          "#A9C4F5",
+          "#6A9BF0",
+          "#2E7DE9",
+          "#118C74"
+        ]
+      }
+    },
+    {
+      "id": "catppuccin",
+      "label": "Catppuccin Mocha / Latte",
+      "count": 0,
+      "dark": {
+        "bg": "#11111B",
+        "cyan": "#89B4FA",
+        "indigo": "#CBA6F7",
+        "green": "#A6E3A1",
+        "levels": [
+          "#313244",
+          "#45475A",
+          "#74C7EC",
+          "#89B4FA",
+          "#A6E3A1"
+        ]
+      },
+      "light": {
+        "bg": "#EFF1F5",
+        "cyan": "#1E66F5",
+        "indigo": "#8839EF",
+        "green": "#40A02B",
+        "levels": [
+          "#DCE0E8",
+          "#A5C4FA",
+          "#5C92F7",
+          "#1E66F5",
+          "#40A02B"
+        ]
+      }
+    },
+    {
+      "id": "nord-frost",
+      "label": "Nord Frost",
+      "count": 0,
+      "dark": {
+        "bg": "#242933",
+        "cyan": "#88C0D0",
+        "indigo": "#81A1C1",
+        "green": "#A3BE8C",
+        "levels": [
+          "#434C5E",
+          "#4C6A80",
+          "#5E81AC",
+          "#88C0D0",
+          "#A3BE8C"
+        ]
+      },
+      "light": {
+        "bg": "#ECEFF4",
+        "cyan": "#2E6F8E",
+        "indigo": "#4C6B94",
+        "green": "#4F7B43",
+        "levels": [
+          "#D8DEE9",
+          "#A8CBD9",
+          "#6FA3BD",
+          "#2E6F8E",
+          "#4F7B43"
+        ]
+      }
+    },
+    {
+      "id": "synthwave-84",
+      "label": "Synthwave '84",
+      "count": 1,
+      "dark": {
+        "bg": "#140B24",
+        "cyan": "#36F9F6",
+        "indigo": "#FF7EDB",
+        "green": "#FEDE5D",
+        "levels": [
+          "#342159",
+          "#6D28D9",
+          "#C026D3",
+          "#FF7EDB",
+          "#36F9F6"
+        ]
+      },
+      "light": {
+        "bg": "#FDF4FF",
+        "cyan": "#0891B2",
+        "indigo": "#C026D3",
+        "green": "#D97706",
+        "levels": [
+          "#E9D5FF",
+          "#D8B4FE",
+          "#C084FC",
+          "#C026D3",
+          "#0891B2"
+        ]
+      }
+    },
+    {
+      "id": "monochrome-ink",
+      "label": "Monochrome Ink",
+      "count": 0,
+      "dark": {
+        "bg": "#0A0A0A",
+        "cyan": "#F4F4F5",
+        "indigo": "#A1A1AA",
+        "green": "#E4E4E7",
+        "levels": [
+          "#262626",
+          "#52525B",
+          "#71717A",
+          "#A1A1AA",
+          "#F4F4F5"
+        ]
+      },
+      "light": {
+        "bg": "#FAFAFA",
+        "cyan": "#18181B",
+        "indigo": "#52525B",
+        "green": "#3F3F46",
+        "levels": [
+          "#E4E4E7",
+          "#A1A1AA",
+          "#71717A",
+          "#3F3F46",
+          "#18181B"
+        ]
+      }
     }
   ],
   "creators": [
@@ -331,9 +486,10 @@
         "19-rpg-character-sheet",
         "20-boot-log-terminal",
         "21-brutalist-dispatch",
-        "22-live-engineering-dashboard"
+        "22-live-engineering-dashboard",
+        "23-contribution-snake"
       ],
-      "count": 22
+      "count": 23
     }
   ],
   "plugins": [
@@ -1055,6 +1211,40 @@
       "preview": {
         "dark": "previews/22-live-engineering-dashboard-dark.svg",
         "light": "previews/22-live-engineering-dashboard-light.svg"
+      }
+    },
+    {
+      "id": "23",
+      "slug": "23-contribution-snake",
+      "title": "Contribution Snake",
+      "desc": "Multi-segment CSS snake slithers across active contribution cells with staggered trail & peak target.",
+      "tier": "Flagships",
+      "rank": "epic",
+      "rankLevel": 4,
+      "rankLabel": "Epic",
+      "rankColor": "#A78BFA",
+      "motion": true,
+      "origin": "Arcade Lab",
+      "height": 280,
+      "palette": "synthwave-84",
+      "tags": [
+        "flagships",
+        "motion",
+        "arcade",
+        "snake"
+      ],
+      "author": {
+        "handle": "kevinreylapiz-max",
+        "name": "kevinreylapiz-max",
+        "github": "kevinreylapiz-max",
+        "url": "https://github.com/kevinreylapiz-max",
+        "avatar": "https://github.com/kevinreylapiz-max.png?size=96",
+        "isCore": true,
+        "role": "Core Maintainer"
+      },
+      "preview": {
+        "dark": "previews/23-contribution-snake-dark.svg",
+        "light": "previews/23-contribution-snake-light.svg"
       }
     }
   ]

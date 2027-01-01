@@ -120,6 +120,81 @@ export const THEMES = {
       mute: "#5B4F8A", cyan: "#0284C7", cyanBg: "#E0F2FE", indigo: "#7C3AED", green: "#059669",
       levels: ["#E2DBF8", "#C4B5FD", "#8B5CF6", "#0284C7", "#059669"]
     }
+  },
+  "tokyo-night": {
+    label: "Tokyo Night",
+    dark: {
+      bg: "#16161E", panel: "#1A1B26", card: "#24283B", grid: "#292E42",
+      border: "#363D59", borderHi: "#545C7E", ink: "#C0CAF5", ink2: "#A9B1D6",
+      mute: "#787C99", cyan: "#7AA2F7", cyanBg: "#1F2B47", indigo: "#BB9AF7", green: "#73DACA",
+      levels: ["#292E42", "#2D4F8E", "#3D6CB9", "#7AA2F7", "#73DACA"]
+    },
+    light: {
+      bg: "#E1E2E7", panel: "#F5F6F9", card: "#E9EBF0", grid: "#D5D8E2",
+      border: "#BFC4D4", borderHi: "#8E95AE", ink: "#1F2335", ink2: "#3760BF",
+      mute: "#565F89", cyan: "#2E7DE9", cyanBg: "#DCE8FC", indigo: "#7847BD", green: "#118C74",
+      levels: ["#D5D8E2", "#A9C4F5", "#6A9BF0", "#2E7DE9", "#118C74"]
+    }
+  },
+  "catppuccin": {
+    label: "Catppuccin Mocha / Latte",
+    dark: {
+      bg: "#11111B", panel: "#181825", card: "#1E1E2E", grid: "#313244",
+      border: "#45475A", borderHi: "#585B70", ink: "#CDD6F4", ink2: "#BAC2DE",
+      mute: "#9399B2", cyan: "#89B4FA", cyanBg: "#1E2942", indigo: "#CBA6F7", green: "#A6E3A1",
+      levels: ["#313244", "#45475A", "#74C7EC", "#89B4FA", "#A6E3A1"]
+    },
+    light: {
+      bg: "#EFF1F5", panel: "#FFFFFF", card: "#E6E9EF", grid: "#DCE0E8",
+      border: "#CCD0DA", borderHi: "#9CA0B0", ink: "#4C4F69", ink2: "#5C5F77",
+      mute: "#6C6F85", cyan: "#1E66F5", cyanBg: "#DCE6FD", indigo: "#8839EF", green: "#40A02B",
+      levels: ["#DCE0E8", "#A5C4FA", "#5C92F7", "#1E66F5", "#40A02B"]
+    }
+  },
+  "nord-frost": {
+    label: "Nord Frost",
+    dark: {
+      bg: "#242933", panel: "#2E3440", card: "#3B4252", grid: "#434C5E",
+      border: "#4C566A", borderHi: "#616E88", ink: "#ECEFF4", ink2: "#D8DEE9",
+      mute: "#9AA5B8", cyan: "#88C0D0", cyanBg: "#2C3E4A", indigo: "#81A1C1", green: "#A3BE8C",
+      levels: ["#434C5E", "#4C6A80", "#5E81AC", "#88C0D0", "#A3BE8C"]
+    },
+    light: {
+      bg: "#ECEFF4", panel: "#FFFFFF", card: "#E5E9F0", grid: "#D8DEE9",
+      border: "#C3CCDC", borderHi: "#98A6BE", ink: "#2E3440", ink2: "#3B4252",
+      mute: "#4C566A", cyan: "#2E6F8E", cyanBg: "#D9EDF4", indigo: "#4C6B94", green: "#4F7B43",
+      levels: ["#D8DEE9", "#A8CBD9", "#6FA3BD", "#2E6F8E", "#4F7B43"]
+    }
+  },
+  "synthwave-84": {
+    label: "Synthwave '84",
+    dark: {
+      bg: "#140B24", panel: "#1D1133", card: "#261742", grid: "#342159",
+      border: "#4C2F7A", borderHi: "#7045B0", ink: "#FFF5FD", ink2: "#F3D4F7",
+      mute: "#B695D9", cyan: "#36F9F6", cyanBg: "#123D4A", indigo: "#FF7EDB", green: "#FEDE5D",
+      levels: ["#342159", "#6D28D9", "#C026D3", "#FF7EDB", "#36F9F6"]
+    },
+    light: {
+      bg: "#FDF4FF", panel: "#FFFFFF", card: "#F5E8FF", grid: "#E9D5FF",
+      border: "#D8B4FE", borderHi: "#A855F7", ink: "#2A1045", ink2: "#581C87",
+      mute: "#7E22CE", cyan: "#0891B2", cyanBg: "#CFFAFE", indigo: "#C026D3", green: "#D97706",
+      levels: ["#E9D5FF", "#D8B4FE", "#C084FC", "#C026D3", "#0891B2"]
+    }
+  },
+  "monochrome-ink": {
+    label: "Monochrome Ink",
+    dark: {
+      bg: "#0A0A0A", panel: "#121212", card: "#1A1A1A", grid: "#262626",
+      border: "#2E2E32", borderHi: "#45454A", ink: "#FAFAFA", ink2: "#D4D4D8",
+      mute: "#A1A1AA", cyan: "#F4F4F5", cyanBg: "#27272A", indigo: "#A1A1AA", green: "#E4E4E7",
+      levels: ["#262626", "#52525B", "#71717A", "#A1A1AA", "#F4F4F5"]
+    },
+    light: {
+      bg: "#FAFAFA", panel: "#FFFFFF", card: "#F4F4F5", grid: "#E4E4E7",
+      border: "#D4D4D8", borderHi: "#A1A1AA", ink: "#09090B", ink2: "#27272A",
+      mute: "#52525B", cyan: "#18181B", cyanBg: "#E5E5E5", indigo: "#52525B", green: "#3F3F46",
+      levels: ["#E4E4E7", "#A1A1AA", "#71717A", "#3F3F46", "#18181B"]
+    }
   }
 };
 

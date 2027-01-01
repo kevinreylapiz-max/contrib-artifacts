@@ -21,7 +21,7 @@ inputs:
     required: false
     default: ""
   palette:
-    description: "Color palette preset: auto (each plugin's native palette), ai-systems-lab, github-classic, arcade-neon, pcb-emerald, phosphor-tty, rpg-parchment, swiss-editorial, or neural-violet."
+    description: "Color palette preset: auto (each plugin's native palette), ai-systems-lab, github-classic, arcade-neon, pcb-emerald, phosphor-tty, rpg-parchment, swiss-editorial, neural-violet, tokyo-night, catppuccin, nord-frost, synthwave-84, or monochrome-ink."
     required: false
     default: "auto"
   clean:

@@ -12,7 +12,7 @@ Built to keep developer profiles crisp, honest, and easy to customize: every plu
 
 ## Why This Exists
 - **Zero SMIL, pure CSS keyframes** with `prefers-reduced-motion: reduce` guards and normalized `pathLength="100"` traces.
-- **8 curated dual-mode theme palettes** in `src/themes.mjs` — arcade neon, GitHub classic emerald, PCB solder mask, CRT phosphor, RPG parchment, Swiss editorial, neural violet, and slate cyan.
+- **13 curated dual-mode theme palettes** in `src/themes.mjs` — arcade neon, GitHub classic emerald, PCB solder mask, CRT phosphor, RPG parchment, Swiss editorial, neural violet, slate cyan, Tokyo Night, Catppuccin, Nord Frost, Synthwave '84, and Monochrome Ink.
 - **Automated verifier** checking balanced XML, `<clipPath>`, `transform-box`, font floors (`>= 11.5px`), divider clearance, and exact `Q1-Q4` data parity.
 - **Honest rotation engine** supporting `data-reactive`, `weekday-weekend`, `daily-cycle`, and `pinned` strategies.
 
@@ -131,7 +131,7 @@ Then embed `active-dark.svg` / `active-light.svg` in your `README.md`:
   <img width="100%" src="assets/preview/22-live-engineering-dashboard-dark.svg" alt="Live Engineering Dashboard" />
 </picture>
 
-Browse all 22 verified dual-theme designs in the [Artifact Plugin Catalog](docs/CATALOG.md).
+Browse all 23 verified dual-theme designs in the [Artifact Plugin Catalog](docs/CATALOG.md) or the interactive [Studio Dashboard](https://kevinreylapiz-max.github.io/contrib-artifacts/).
 
 ## Action Inputs & Outputs
 
@@ -171,6 +171,11 @@ Every plugin declares its own fitting dark/light palette in `meta.json`. Overrid
 | `rpg-parchment` | `19` | Obsidian/vellum, gold XP, arcane violet & emerald |
 | `swiss-editorial` | `02, 21` | Warm newsprint paper, stark ink & vermilion |
 | `neural-violet` | `11, 13, 15` | Deep tensor violet, cyan signals & mint highlights |
+| `tokyo-night` | `override` | Deep storm navy, electric blue, violet & teal |
+| `catppuccin` | `override` | Mocha dark / Latte light with sapphire & mauve |
+| `nord-frost` | `override` | Arctic slate, frost cyan & aurora green |
+| `synthwave-84` | `23` | Deep plum, neon cyan, hot pink & retro gold |
+| `monochrome-ink` | `override` | High-contrast minimalist gallery grayscale |
 
 ## Rotation Strategies (`profile-artifacts.config.json`)
 | Strategy | Behavior |
