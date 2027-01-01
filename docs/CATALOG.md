@@ -2,53 +2,107 @@
 
 All **23 plugins** rendered in their own dark/light palettes from `fixtures/demo-contributions.json`.
 
-Override any design's colors anytime with `--palette <preset>` (`ai-systems-lab`, `github-classic`, `arcade-neon`, `pcb-emerald`, `phosphor-tty`, `rpg-parchment`, `swiss-editorial`, `neural-violet`, `tokyo-night`, `catppuccin`, `nord-frost`, `synthwave-84`, `monochrome-ink`).
+Browse interactively in the [Studio Dashboard](https://kevinreylapiz-max.github.io/contrib-artifacts/) or override any design's colors anytime with `--palette <preset>` (`ai-systems-lab`, `github-classic`, `arcade-neon`, `pcb-emerald`, `phosphor-tty`, `rpg-parchment`, `swiss-editorial`, `neural-violet`, `tokyo-night`, `catppuccin`, `nord-frost`, `synthwave-84`, `monochrome-ink`).
 
 Back to [README](../README.md).
 
-## Foundations (4)
+## Dashboards (1)
 
-### 01 · Signal Heatmap (`01-signal-heatmap`)
+### 22 · Live Engineering Dashboard (`22-live-engineering-dashboard`)
 
-Rolling 52-54 week contribution calendar with 5-step intensity scale. · `STATIC` · Palette: `github-classic` · Height `260px`
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/01-signal-heatmap-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/01-signal-heatmap-light.svg" />
-  <img width="100%" src="../assets/preview/01-signal-heatmap-dark.svg" alt="Signal Heatmap" />
-</picture>
-
-### 02 · Precision Dot Matrix (`02-minimal-dot-matrix`)
-
-Sqrt-scaled circles aligned identically to calendar month ticks. · `STATIC` · Palette: `swiss-editorial` · Height `260px`
+Unified 52-week heatmap, activity mix, top languages, and rolling weekly cadence. · `MOTION` · `FEATURED` · Palette: `ai-systems-lab` · Height `408px`
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/02-minimal-dot-matrix-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/02-minimal-dot-matrix-light.svg" />
-  <img width="100%" src="../assets/preview/02-minimal-dot-matrix-dark.svg" alt="Precision Dot Matrix" />
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/22-live-engineering-dashboard-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/22-live-engineering-dashboard-light.svg" />
+  <img width="100%" src="../assets/preview/22-live-engineering-dashboard-dark.svg" alt="Live Engineering Dashboard" />
 </picture>
 
-### 03 · Binary Commit Barcode (`03-binary-ledger`)
+## 3D & Signal (4)
 
-Daily continuity strip with month markers and clean bar spacing. · `STATIC` · Palette: `phosphor-tty` · Height `260px`
+### 13 · Centered Isometric Skyline (`13-isometric-skyline`)
+
+Gap-free centered 27x7 oblique extrusion with clamped peaks & glow caps. · `MOTION` · `FEATURED` · Palette: `neural-violet` · Height `260px`
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/03-binary-ledger-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/03-binary-ledger-light.svg" />
-  <img width="100%" src="../assets/preview/03-binary-ledger-dark.svg" alt="Binary Commit Barcode" />
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/13-isometric-skyline-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/13-isometric-skyline-light.svg" />
+  <img width="100%" src="../assets/preview/13-isometric-skyline-dark.svg" alt="Centered Isometric Skyline" />
 </picture>
 
-### 04 · Monthly Aggregate Ribbon (`04-monthly-pill-ribbon`)
+### 14 · PCB Circuit Trace (`14-pcb-circuit-trace`)
 
-13 capsule gauges strictly clamped with unique month labels. · `STATIC` · Palette: `github-classic` · Height `260px`
+Orthogonal Manhattan bus routed ON TOP of each week peak cell. · `MOTION` · `FEATURED` · Palette: `pcb-emerald` · Height `260px`
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/04-monthly-pill-ribbon-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/04-monthly-pill-ribbon-light.svg" />
-  <img width="100%" src="../assets/preview/04-monthly-pill-ribbon-dark.svg" alt="Monthly Aggregate Ribbon" />
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/14-pcb-circuit-trace-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/14-pcb-circuit-trace-light.svg" />
+  <img width="100%" src="../assets/preview/14-pcb-circuit-trace-dark.svg" alt="PCB Circuit Trace" />
 </picture>
 
-## Telemetry (5)
+### 15 · Neural Weight Network (`15-neural-weight-network`)
+
+4-layer DAG summing ALL 53+ weeks, real bucket counts & live outputs. · `MOTION` · Palette: `neural-violet` · Height `260px`
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/15-neural-weight-network-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/15-neural-weight-network-light.svg" />
+  <img width="100%" src="../assets/preview/15-neural-weight-network-dark.svg" alt="Neural Weight Network" />
+</picture>
+
+### 16 · Contribution Activity (`16-hybrid-telemetry-pulse`)
+
+Contribution heatmap with peak-day trace and summary metrics. · `MOTION` · `FEATURED` · Palette: `ai-systems-lab` · Height `292px`
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/16-hybrid-telemetry-pulse-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/16-hybrid-telemetry-pulse-light.svg" />
+  <img width="100%" src="../assets/preview/16-hybrid-telemetry-pulse-dark.svg" alt="Contribution Activity" />
+</picture>
+
+## Arcade & Creative (4)
+
+### 17 · Contribution Pac-Man Maze (`17-pacman-maze`)
+
+Weighted BFS route clears active contribution pellets with lane-bound ghosts · `MOTION` · Palette: `arcade-neon` · Height `280px`
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/17-pacman-maze-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/17-pacman-maze-light.svg" />
+  <img width="100%" src="../assets/preview/17-pacman-maze-dark.svg" alt="Contribution Pac-Man Maze" />
+</picture>
+
+### 18 · Contribution Breakout Grid (`18-breakout-grid`)
+
+Precomputed bounce physics clears active contribution bricks with tracking paddle · `MOTION` · Palette: `arcade-neon` · Height `280px`
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/18-breakout-grid-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/18-breakout-grid-light.svg" />
+  <img width="100%" src="../assets/preview/18-breakout-grid-dark.svg" alt="Contribution Breakout Grid" />
+</picture>
+
+### 19 · RPG Character Sheet (`19-rpg-character-sheet`)
+
+Developer RPG card with class, level/XP progress, real-data stat bars, and active quests · `MOTION` · Palette: `rpg-parchment` · Height `280px`
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/19-rpg-character-sheet-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/19-rpg-character-sheet-light.svg" />
+  <img width="100%" src="../assets/preview/19-rpg-character-sheet-dark.svg" alt="RPG Character Sheet" />
+</picture>
+
+### 23 · Contribution Snake (`23-contribution-snake`)
+
+Multi-segment CSS snake slithers across active contribution cells with staggered trail & peak target. · `MOTION` · `FEATURED` · Palette: `synthwave-84` · Height `280px`
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/23-contribution-snake-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/23-contribution-snake-light.svg" />
+  <img width="100%" src="../assets/preview/23-contribution-snake-dark.svg" alt="Contribution Snake" />
+</picture>
+
+## Analytics (10)
 
 ### 05 · Weekday Cadence (`05-weekday-cadence`)
 
@@ -90,18 +144,6 @@ Weekly bar chart with 4-week rolling average and non-overlapping legend. · `STA
   <img width="100%" src="../assets/preview/08-weekly-velocity-dark.svg" alt="Weekly Velocity" />
 </picture>
 
-### 20 · Boot-Log Terminal (`20-boot-log-terminal`)
-
-Monospace kernel boot log summarizing live telemetry with 16-week velocity bars · `MOTION` · Palette: `phosphor-tty` · Height `280px`
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/20-boot-log-terminal-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/20-boot-log-terminal-light.svg" />
-  <img width="100%" src="../assets/preview/20-boot-log-terminal-dark.svg" alt="Boot-Log Terminal" />
-</picture>
-
-## Analytical (5)
-
 ### 09 · Streak & Spike Timeline (`09-streak-timeline`)
 
 Chronological continuous coding runs with clamped peak & month axis. · `STATIC` · Palette: `github-classic` · Height `260px`
@@ -142,6 +184,16 @@ Single normalized pathLength sweep over a real daily CRT graticule. · `MOTION` 
   <img width="100%" src="../assets/preview/12-oscilloscope-trace-dark.svg" alt="Oscilloscope Trace" />
 </picture>
 
+### 20 · Boot-Log Terminal (`20-boot-log-terminal`)
+
+Monospace kernel boot log summarizing live telemetry with 16-week velocity bars · `MOTION` · Palette: `phosphor-tty` · Height `280px`
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/20-boot-log-terminal-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/20-boot-log-terminal-light.svg" />
+  <img width="100%" src="../assets/preview/20-boot-log-terminal-dark.svg" alt="Boot-Log Terminal" />
+</picture>
+
 ### 21 · Editorial Dispatch (`21-brutalist-dispatch`)
 
 Swiss wire-sheet layout with hero totals, quarterly ledger, and weekly cadence barcode · `STATIC` · Palette: `swiss-editorial` · Height `280px`
@@ -152,94 +204,44 @@ Swiss wire-sheet layout with hero totals, quarterly ledger, and weekly cadence b
   <img width="100%" src="../assets/preview/21-brutalist-dispatch-dark.svg" alt="Editorial Dispatch" />
 </picture>
 
-## Flagships (8)
+## Minimal (4)
 
-### 13 · Centered Isometric Skyline (`13-isometric-skyline`)
+### 01 · Signal Heatmap (`01-signal-heatmap`)
 
-Gap-free centered 27x7 oblique extrusion with clamped peaks & glow caps. · `MOTION` · Palette: `neural-violet` · Height `260px`
+Rolling 52-54 week contribution calendar with 5-step intensity scale. · `STATIC` · Palette: `github-classic` · Height `260px`
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/13-isometric-skyline-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/13-isometric-skyline-light.svg" />
-  <img width="100%" src="../assets/preview/13-isometric-skyline-dark.svg" alt="Centered Isometric Skyline" />
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/01-signal-heatmap-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/01-signal-heatmap-light.svg" />
+  <img width="100%" src="../assets/preview/01-signal-heatmap-dark.svg" alt="Signal Heatmap" />
 </picture>
 
-### 14 · PCB Circuit Trace (`14-pcb-circuit-trace`)
+### 02 · Precision Dot Matrix (`02-minimal-dot-matrix`)
 
-Orthogonal Manhattan bus routed ON TOP of each week peak cell. · `MOTION` · Palette: `pcb-emerald` · Height `260px`
+Sqrt-scaled circles aligned identically to calendar month ticks. · `STATIC` · Palette: `swiss-editorial` · Height `260px`
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/14-pcb-circuit-trace-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/14-pcb-circuit-trace-light.svg" />
-  <img width="100%" src="../assets/preview/14-pcb-circuit-trace-dark.svg" alt="PCB Circuit Trace" />
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/02-minimal-dot-matrix-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/02-minimal-dot-matrix-light.svg" />
+  <img width="100%" src="../assets/preview/02-minimal-dot-matrix-dark.svg" alt="Precision Dot Matrix" />
 </picture>
 
-### 15 · Neural Weight Network (`15-neural-weight-network`)
+### 03 · Binary Commit Barcode (`03-binary-ledger`)
 
-4-layer DAG summing ALL 53+ weeks, real bucket counts & live outputs. · `MOTION` · Palette: `neural-violet` · Height `260px`
+Daily continuity strip with month markers and clean bar spacing. · `STATIC` · Palette: `phosphor-tty` · Height `260px`
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/15-neural-weight-network-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/15-neural-weight-network-light.svg" />
-  <img width="100%" src="../assets/preview/15-neural-weight-network-dark.svg" alt="Neural Weight Network" />
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/03-binary-ledger-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/03-binary-ledger-light.svg" />
+  <img width="100%" src="../assets/preview/03-binary-ledger-dark.svg" alt="Binary Commit Barcode" />
 </picture>
 
-### 16 · Contribution Activity (`16-hybrid-telemetry-pulse`)
+### 04 · Monthly Aggregate Ribbon (`04-monthly-pill-ribbon`)
 
-Contribution heatmap with peak-day trace and summary metrics. · `MOTION` · Palette: `ai-systems-lab` · Height `292px`
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/16-hybrid-telemetry-pulse-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/16-hybrid-telemetry-pulse-light.svg" />
-  <img width="100%" src="../assets/preview/16-hybrid-telemetry-pulse-dark.svg" alt="Contribution Activity" />
-</picture>
-
-### 17 · Contribution Pac-Man Maze (`17-pacman-maze`)
-
-Weighted BFS route clears active contribution pellets with lane-bound ghosts · `MOTION` · Palette: `arcade-neon` · Height `280px`
+13 capsule gauges strictly clamped with unique month labels. · `STATIC` · Palette: `github-classic` · Height `260px`
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/17-pacman-maze-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/17-pacman-maze-light.svg" />
-  <img width="100%" src="../assets/preview/17-pacman-maze-dark.svg" alt="Contribution Pac-Man Maze" />
-</picture>
-
-### 18 · Contribution Breakout Grid (`18-breakout-grid`)
-
-Precomputed bounce physics clears active contribution bricks with tracking paddle · `MOTION` · Palette: `arcade-neon` · Height `280px`
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/18-breakout-grid-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/18-breakout-grid-light.svg" />
-  <img width="100%" src="../assets/preview/18-breakout-grid-dark.svg" alt="Contribution Breakout Grid" />
-</picture>
-
-### 19 · RPG Character Sheet (`19-rpg-character-sheet`)
-
-Developer RPG card with class, level/XP progress, real-data stat bars, and active quests · `MOTION` · Palette: `rpg-parchment` · Height `280px`
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/19-rpg-character-sheet-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/19-rpg-character-sheet-light.svg" />
-  <img width="100%" src="../assets/preview/19-rpg-character-sheet-dark.svg" alt="RPG Character Sheet" />
-</picture>
-
-### 23 · Contribution Snake (`23-contribution-snake`)
-
-Multi-segment CSS snake slithers across active contribution cells with staggered trail & peak target. · `MOTION` · Palette: `synthwave-84` · Height `280px`
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/23-contribution-snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/23-contribution-snake-light.svg" />
-  <img width="100%" src="../assets/preview/23-contribution-snake-dark.svg" alt="Contribution Snake" />
-</picture>
-
-## Live Dashboard (1)
-
-### 22. Live Engineering Dashboard
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/22-live-engineering-dashboard-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/22-live-engineering-dashboard-light.svg" />
-  <img width="100%" src="../assets/preview/22-live-engineering-dashboard-dark.svg" alt="Live Engineering Dashboard" />
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/04-monthly-pill-ribbon-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/04-monthly-pill-ribbon-light.svg" />
+  <img width="100%" src="../assets/preview/04-monthly-pill-ribbon-dark.svg" alt="Monthly Aggregate Ribbon" />
 </picture>

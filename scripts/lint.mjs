@@ -1,9 +1,15 @@
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { readdirSync, readFileSync, statSync, existsSync } from "node:fs";
 import { join, extname } from "node:path";
 import { execFileSync } from "node:child_process";
 
 const JS_DIRS = ["src", "scripts", "plugins", "tests"];
-const JSON_FILES = ["package.json", "profile-artifacts.config.json", "fixtures/demo-contributions.json"];
+const EXTRA_JS_FILES = ["docs/studio.js", "docs/arcade/game.js"];
+const JSON_FILES = [
+  "package.json",
+  "profile-artifacts.config.json",
+  "fixtures/demo-contributions.json",
+  "docs/registry.json"
+];
 
 function walk(dir, ext, out = []) {
   for (const entry of readdirSync(dir)) {
@@ -25,10 +31,16 @@ for (const dir of JS_DIRS) {
   }
 }
 
-const jsonTargets = [...JSON_FILES, ...walk("plugins", ".json")];
+for (const file of EXTRA_JS_FILES) {
+  if (!existsSync(file)) continue;
+  execFileSync(process.execPath, ["--check", file], { stdio: "pipe" });
+  checkedJs++;
+}
+
+const jsonTargets = [...JSON_FILES.filter((f) => existsSync(f)), ...walk("plugins", ".json")];
 for (const file of jsonTargets) {
   JSON.parse(readFileSync(file, "utf8"));
   checkedJson++;
 }
 
-console.log(`LINT: PASS | mjs=${checkedJs} | json=${checkedJson}`);
+console.log(`LINT: PASS | js=${checkedJs} | json=${checkedJson}`);
