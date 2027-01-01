@@ -8,6 +8,7 @@
     "node": ">=22"
   },
   "scripts": {
+    "lint": "node scripts/lint.mjs",
     "build": "node scripts/build.mjs --all --fixture fixtures/demo-contributions.json --out assets/preview",
     "rotate": "node scripts/rotate.mjs --config profile-artifacts.config.json --fixture fixtures/demo-contributions.json",
     "verify": "node scripts/verify.mjs --dir assets/preview --fixture fixtures/demo-contributions.json",

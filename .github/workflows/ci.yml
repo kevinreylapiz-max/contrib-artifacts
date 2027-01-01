@@ -21,8 +21,8 @@ jobs:
           node-version: "24"
           package-manager-cache: false
 
-      - name: Check JS module syntax
-        run: find src scripts plugins tests -name '*.mjs' -print0 | xargs -0 -n1 node --check
+      - name: Lint JS modules & JSON configs
+        run: npm run lint
 
       - name: Run unit tests
         run: npm test
