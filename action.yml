@@ -27,7 +27,7 @@ inputs:
   clean:
     description: "Set 'true' for minimal profile chrome (no gallery index prefix or tier pill; shows legend where supported)."
     required: false
-    default: "false"
+    default: "true"
   active-only:
     description: "Set 'true' to write only active-dark.svg and active-light.svg."
     required: false
