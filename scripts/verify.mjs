@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { THEME_NAMES, themeHexSet, allThemeHexSet } from "../src/themes.mjs";
+import { THEME_NAMES, themeHexSet, allThemeHexSet, paletteHexSet, resolvePluginTheme } from "../src/themes.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -19,7 +19,7 @@ function parseArgs(argv) {
   return out;
 }
 
-function loadPluginPalettes(rootDir) {
+function loadPluginMetas(rootDir) {
   const pluginsDir = path.join(rootDir, "plugins");
   const map = new Map();
   if (!fs.existsSync(pluginsDir)) return map;
@@ -29,7 +29,7 @@ function loadPluginPalettes(rootDir) {
     const rp = path.join(pluginsDir, e.name, "render.mjs");
     if (!fs.existsSync(mp) || !fs.existsSync(rp)) continue;
     const meta = JSON.parse(fs.readFileSync(mp, "utf8"));
-    map.set(e.name, meta.palette || "ai-systems-lab");
+    map.set(e.name, meta);
   }
   return map;
 }
@@ -67,7 +67,7 @@ const dir = path.resolve(String(args.dir || "assets/preview"));
 const partial = Boolean(args.partial);
 const fixturePath = path.resolve(String(args.fixture || "fixtures/demo-contributions.json"));
 const palOverride = args.palette && String(args.palette) !== "auto" ? String(args.palette) : "";
-const palMap = loadPluginPalettes(ROOT);
+const palMap = loadPluginMetas(ROOT);
 const pluginCount = palMap.size;
 const expectedSvgs = args.expected ? Number(args.expected) : (pluginCount * 2);
 
@@ -100,7 +100,7 @@ for (const fname of files) {
     const slug = fname.replace(/-(dark|light)\.svg$/, "");
     let allowed;
     if (palOverride && THEME_NAMES.includes(palOverride)) allowed = themeHexSet(palOverride, mode);
-    else if (palMap.has(slug)) allowed = themeHexSet(palMap.get(slug), mode);
+    else if (palMap.has(slug)) allowed = paletteHexSet(resolvePluginTheme(palMap.get(slug), mode));
     else allowed = allThemeHexSet(mode);
 
     const hexes = raw.match(/#[0-9A-Fa-f]{6}/g) || [];

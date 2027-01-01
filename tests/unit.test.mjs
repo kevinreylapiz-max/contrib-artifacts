@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { THEME_NAMES, resolveTheme, themeHexSet, allThemeHexSet } from "../src/themes.mjs";
+import { THEME_NAMES, resolveTheme, resolvePluginTheme, themeHexSet, paletteHexSet, allThemeHexSet } from "../src/themes.mjs";
 import { cellColor, derive, svgWrap } from "../src/core.mjs";
 import renderAiLab from "../plugins/16-hybrid-telemetry-pulse/render.mjs";
 
@@ -27,6 +27,23 @@ test("all 13 theme presets provide valid 5-step dark and light palettes", () => 
     }
   }
   assert.equal(resolveTheme("does-not-exist", "dark").bg, resolveTheme("ai-systems-lab", "dark").bg);
+});
+
+test("resolvePluginTheme supports per-plugin customPalette with preset override", () => {
+  const customMeta = {
+    palette: "github-classic",
+    customPalette: {
+      dark: { bg: "#101018", cyan: "#FF55AA", levels: ["#1B1B2A", "#662244", "#993366", "#CC4488", "#FF55AA"] },
+      light: { bg: "#FFF8FB", cyan: "#B81D6B", levels: ["#F3DCE8", "#E6A8C8", "#D674A6", "#C74687", "#B81D6B"] }
+    }
+  };
+  const customDark = resolvePluginTheme(customMeta, "dark");
+  assert.equal(customDark.bg, "#101018");
+  assert.equal(customDark.cyan, "#FF55AA");
+  assert.ok(paletteHexSet(customDark).has("#FF55AA"));
+
+  const overridden = resolvePluginTheme(customMeta, "dark", "tokyo-night");
+  assert.equal(overridden.bg, resolveTheme("tokyo-night", "dark").bg);
 });
 
 test("cellColor keeps LV1 visibly distinct with monotonic ramp", () => {
