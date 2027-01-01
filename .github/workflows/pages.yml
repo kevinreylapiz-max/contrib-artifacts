@@ -39,7 +39,7 @@ jobs:
       - name: Build Studio gallery registry & sync preview SVGs
         run: node scripts/build-gallery.mjs --copy-previews
       - name: Setup Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
       - name: Upload Studio & Arcade artifact
         uses: actions/upload-pages-artifact@v3
         with:
