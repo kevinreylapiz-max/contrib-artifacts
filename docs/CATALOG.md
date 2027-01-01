@@ -1,8 +1,8 @@
 # Artifact Plugin Catalog
 
-All **22 plugins** rendered in their own dark/light palettes from `fixtures/demo-contributions.json`.
+All **23 plugins** rendered in their own dark/light palettes from `fixtures/demo-contributions.json`.
 
-Override any design's colors anytime with `--palette <preset>` (`ai-systems-lab`, `github-classic`, `arcade-neon`, `pcb-emerald`, `phosphor-tty`, `rpg-parchment`, `swiss-editorial`, `neural-violet`).
+Override any design's colors anytime with `--palette <preset>` (`ai-systems-lab`, `github-classic`, `arcade-neon`, `pcb-emerald`, `phosphor-tty`, `rpg-parchment`, `swiss-editorial`, `neural-violet`, `tokyo-night`, `catppuccin`, `nord-frost`, `synthwave-84`, `monochrome-ink`).
 
 Back to [README](../README.md).
 
@@ -152,7 +152,7 @@ Swiss wire-sheet layout with hero totals, quarterly ledger, and weekly cadence b
   <img width="100%" src="../assets/preview/21-brutalist-dispatch-dark.svg" alt="Editorial Dispatch" />
 </picture>
 
-## Flagships (7)
+## Flagships (8)
 
 ### 13 · Centered Isometric Skyline (`13-isometric-skyline`)
 
@@ -222,6 +222,16 @@ Developer RPG card with class, level/XP progress, real-data stat bars, and activ
   <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/19-rpg-character-sheet-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/preview/19-rpg-character-sheet-light.svg" />
   <img width="100%" src="../assets/preview/19-rpg-character-sheet-dark.svg" alt="RPG Character Sheet" />
+</picture>
+
+### 23 · Contribution Snake (`23-contribution-snake`)
+
+Multi-segment CSS snake slithers across active contribution cells with staggered trail & peak target. · `MOTION` · Palette: `synthwave-84` · Height `280px`
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/23-contribution-snake-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/23-contribution-snake-light.svg" />
+  <img width="100%" src="../assets/preview/23-contribution-snake-dark.svg" alt="Contribution Snake" />
 </picture>
 
 ## Live Dashboard (1)

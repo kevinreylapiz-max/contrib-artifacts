@@ -1,0 +1,19 @@
+{
+  "id": "23",
+  "slug": "23-contribution-snake",
+  "title": "Contribution Snake",
+  "tier": "Flagships",
+  "rank": "epic",
+  "motion": true,
+  "origin": "Arcade Lab",
+  "desc": "Multi-segment CSS snake slithers across active contribution cells with staggered trail & peak target.",
+  "height": 280,
+  "author": "kevinreylapiz-max",
+  "tags": [
+    "flagships",
+    "motion",
+    "arcade",
+    "snake"
+  ],
+  "palette": "synthwave-84"
+}
