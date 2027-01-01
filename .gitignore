@@ -2,6 +2,7 @@ node_modules/
 tmp-out/
 tmp-rot/
 tmp_*.mjs
+docs/previews/
 .DS_Store
 Thumbs.db
 .env

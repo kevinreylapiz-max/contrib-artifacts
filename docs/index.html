@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>contrib-artifacts · Studio Dashboard</title>
+  <meta name="description" content="Explore, filter, and embed zero-SMIL dual-theme GitHub contribution SVG designs across tiers, palettes, and community creators." />
+  <link rel="stylesheet" href="./studio.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge">STUDIO</span>
+        <div>
+          <h1>contrib-artifacts</h1>
+          <p class="subtitle">Zero-SMIL, dual-theme GitHub contribution SVG gallery, tier ladder &amp; creator showcase.</p>
+        </div>
+      </div>
+      <nav class="top-actions" aria-label="Primary navigation">
+        <a class="btn btn-accent" href="./index.html" aria-current="page">Studio Gallery</a>
+        <a class="btn btn-ghost" href="./arcade/">Playable Arcade</a>
+        <button id="themeBtn" class="btn btn-ghost" type="button" aria-label="Toggle dark or light preview mode">Light Mode</button>
+        <a class="btn btn-ghost" href="https://github.com/kevinreylapiz-max/contrib-artifacts/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Submit Design</a>
+        <a class="btn btn-ghost" href="https://github.com/kevinreylapiz-max/contrib-artifacts" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </header>
+
+    <section class="stats-strip" aria-label="Catalog overview">
+      <div class="stat-pill"><span class="stat-label">DESIGNS</span><strong id="statPlugins">—</strong></div>
+      <div class="stat-pill"><span class="stat-label">PALETTES</span><strong id="statThemes">—</strong></div>
+      <div class="stat-pill"><span class="stat-label">TIERS</span><strong id="statTiers">5</strong></div>
+      <div class="stat-pill"><span class="stat-label">CREATORS</span><strong id="statCreators">—</strong></div>
+      <div class="stat-pill"><span class="stat-label">PREVIEW</span><strong id="statMode">DARK</strong></div>
+    </section>
+
+    <section class="section-block" aria-labelledby="tierHeading">
+      <div class="section-head">
+        <div>
+          <h2 id="tierHeading">Tier Progression</h2>
+          <p class="section-sub">From clean static baselines to animated flagships and full live dashboards.</p>
+        </div>
+        <span class="mono-hint" id="tierActiveHint">Showing all tiers</span>
+      </div>
+      <div id="tierLadder" class="tier-ladder" role="tablist" aria-label="Filter by design tier"></div>
+    </section>
+
+    <section class="section-block" aria-labelledby="paletteHeading">
+      <div class="section-head">
+        <div>
+          <h2 id="paletteHeading">Theme Palettes</h2>
+          <p class="section-sub">Click any dual-mode palette to filter designs using it natively.</p>
+        </div>
+      </div>
+      <div id="paletteStrip" class="palette-strip" role="group" aria-label="Filter by palette"></div>
+    </section>
+
+    <section class="toolbar" aria-label="Filter and sort controls">
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="Search designs, tags, origins, or creators..." aria-label="Search designs" />
+      </div>
+      <div class="filter-group">
+        <div class="seg-control" role="group" aria-label="Motion filter">
+          <button class="seg active" data-motion="all" type="button">All</button>
+          <button class="seg" data-motion="motion" type="button">Animated</button>
+          <button class="seg" data-motion="static" type="button">Static</button>
+        </div>
+        <label class="select-wrap" for="creatorSelect">
+          <span>Creator</span>
+          <select id="creatorSelect">
+            <option value="all">All Creators</option>
+          </select>
+        </label>
+        <label class="select-wrap" for="sortSelect">
+          <span>Sort</span>
+          <select id="sortSelect">
+            <option value="id-asc">Default (#01 → #22)</option>
+            <option value="rank-desc">Tier: Mythic → Common</option>
+            <option value="rank-asc">Tier: Common → Mythic</option>
+            <option value="motion-first">Animated First</option>
+            <option value="title-asc">Title A → Z</option>
+          </select>
+        </label>
+        <button id="resetBtn" class="btn btn-ghost" type="button">Reset</button>
+      </div>
+    </section>
+
+    <div class="results-bar">
+      <span id="resultsCount" class="results-count">Loading designs...</span>
+      <span id="activeFilters" class="active-filters"></span>
+    </div>
+
+    <main id="galleryGrid" class="gallery-grid" aria-live="polite"></main>
+
+    <section class="section-block creators-section" aria-labelledby="creatorsHeading">
+      <div class="section-head">
+        <div>
+          <h2 id="creatorsHeading">Creators &amp; Community</h2>
+          <p class="section-sub">Every plugin's <code>meta.json</code> attributes its author automatically. Submit a PR to appear here.</p>
+        </div>
+        <a class="btn btn-ghost" href="https://github.com/kevinreylapiz-max/contrib-artifacts/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contributor Guide</a>
+      </div>
+      <div id="creatorsGrid" class="creators-grid"></div>
+    </section>
+
+    <footer class="footer-note">
+      <span>Powered by <strong>contrib-artifacts</strong> · Zero-SMIL · Pure CSS keyframes · Verified dual-theme SVGs</span>
+      <a href="./arcade/">Jump into the Playable Arcade →</a>
+    </footer>
+  </div>
+
+  <dialog id="inspectModal" class="modal" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="modal-title-wrap">
+          <span id="modalRank" class="rank-pill"></span>
+          <h3 id="modalTitle"></h3>
+          <span id="modalSlug" class="mono-slug"></span>
+        </div>
+        <div class="modal-head-actions">
+          <button id="modalThemeToggle" class="btn btn-ghost" type="button">Switch Light</button>
+          <button id="modalClose" class="btn btn-ghost" type="button" aria-label="Close inspector">Close</button>
+        </div>
+      </div>
+
+      <div class="modal-preview-wrap">
+        <img id="modalPreview" alt="" />
+      </div>
+
+      <div class="modal-meta-grid">
+        <div class="meta-box">
+          <span class="meta-label">DESCRIPTION</span>
+          <p id="modalDesc" class="meta-text"></p>
+        </div>
+        <div class="meta-box">
+          <span class="meta-label">SPECS</span>
+          <div id="modalSpecs" class="specs-list"></div>
+        </div>
+        <div class="meta-box">
+          <span class="meta-label">CREATOR</span>
+          <div id="modalAuthor" class="modal-author"></div>
+        </div>
+      </div>
+
+      <div class="embed-blocks">
+        <div class="embed-block">
+          <div class="embed-head">
+            <span>GitHub Actions Workflow Snippet</span>
+            <button id="copyYamlBtn" class="btn btn-accent" type="button">Copy YAML</button>
+          </div>
+          <pre><code id="modalYaml"></code></pre>
+        </div>
+        <div class="embed-block">
+          <div class="embed-head">
+            <span>README Dual-Theme Embed</span>
+            <button id="copyMdBtn" class="btn btn-ghost" type="button">Copy HTML</button>
+          </div>
+          <pre><code id="modalMd"></code></pre>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./studio.js"></script>
+</body>
+</html>
