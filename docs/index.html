@@ -8,10 +8,12 @@
   <link rel="stylesheet" href="./studio.css" />
 </head>
 <body>
+  <a class="skip-link" href="#galleryGrid">Skip to designs</a>
+
   <div class="shell">
     <header class="topbar">
       <div class="brand">
-        <span class="badge">STUDIO</span>
+        <span class="badge" aria-hidden="true">STUDIO</span>
         <div>
           <h1>contrib-artifacts</h1>
           <p class="subtitle">Zero-SMIL, dual-theme GitHub contribution SVG gallery, tier ladder &amp; creator showcase.</p>
@@ -20,7 +22,7 @@
       <nav class="top-actions" aria-label="Primary navigation">
         <a class="btn btn-accent" href="./index.html" aria-current="page">Studio Gallery</a>
         <a class="btn btn-ghost" href="./arcade/">Playable Arcade</a>
-        <button id="themeBtn" class="btn btn-ghost" type="button" aria-label="Toggle dark or light preview mode">Light Mode</button>
+        <button id="themeBtn" class="btn btn-ghost" type="button" aria-pressed="false" aria-label="Toggle dark or light preview mode">Light Mode</button>
         <a class="btn btn-ghost" href="https://github.com/kevinreylapiz-max/contrib-artifacts/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Submit Design</a>
         <a class="btn btn-ghost" href="https://github.com/kevinreylapiz-max/contrib-artifacts" target="_blank" rel="noopener">GitHub</a>
       </nav>
@@ -40,7 +42,7 @@
           <h2 id="tierHeading">Tier Progression</h2>
           <p class="section-sub">From clean static baselines to animated flagships and full live dashboards.</p>
         </div>
-        <span class="mono-hint" id="tierActiveHint">Showing all tiers</span>
+        <span class="mono-hint" id="tierActiveHint" aria-live="polite">Showing all tiers</span>
       </div>
       <div id="tierLadder" class="tier-ladder" role="tablist" aria-label="Filter by design tier"></div>
     </section>
@@ -57,13 +59,14 @@
 
     <section class="toolbar" aria-label="Filter and sort controls">
       <div class="search-wrap">
-        <input id="searchInput" type="search" placeholder="Search designs, tags, origins, or creators..." aria-label="Search designs" />
+        <label class="sr-only" for="searchInput">Search designs</label>
+        <input id="searchInput" type="search" autocomplete="off" placeholder="Search designs, tags, origins, or creators..." aria-describedby="resultsCount" />
       </div>
       <div class="filter-group">
         <div class="seg-control" role="group" aria-label="Motion filter">
-          <button class="seg active" data-motion="all" type="button">All</button>
-          <button class="seg" data-motion="motion" type="button">Animated</button>
-          <button class="seg" data-motion="static" type="button">Static</button>
+          <button class="seg active" data-motion="all" type="button" aria-pressed="true">All</button>
+          <button class="seg" data-motion="motion" type="button" aria-pressed="false">Animated</button>
+          <button class="seg" data-motion="static" type="button" aria-pressed="false">Static</button>
         </div>
         <label class="select-wrap" for="creatorSelect">
           <span>Creator</span>
@@ -74,7 +77,7 @@
         <label class="select-wrap" for="sortSelect">
           <span>Sort</span>
           <select id="sortSelect">
-            <option value="id-asc">Default (#01 → #22)</option>
+            <option value="id-asc">Default (#01 → #23)</option>
             <option value="rank-desc">Tier: Mythic → Common</option>
             <option value="rank-asc">Tier: Common → Mythic</option>
             <option value="motion-first">Animated First</option>
@@ -85,12 +88,15 @@
       </div>
     </section>
 
-    <div class="results-bar">
+    <div class="results-bar" aria-live="polite">
       <span id="resultsCount" class="results-count">Loading designs...</span>
       <span id="activeFilters" class="active-filters"></span>
     </div>
 
-    <main id="galleryGrid" class="gallery-grid" aria-live="polite"></main>
+    <main id="galleryGrid" class="gallery-grid" tabindex="-1" aria-label="Contribution artifact designs">
+      <div class="skeleton-card" aria-hidden="true"></div>
+      <div class="skeleton-card" aria-hidden="true"></div>
+    </main>
 
     <section class="section-block creators-section" aria-labelledby="creatorsHeading">
       <div class="section-head">
@@ -124,7 +130,7 @@
       </div>
 
       <div class="modal-preview-wrap">
-        <img id="modalPreview" alt="" />
+        <img id="modalPreview" width="920" height="280" alt="" />
       </div>
 
       <div class="modal-meta-grid">
