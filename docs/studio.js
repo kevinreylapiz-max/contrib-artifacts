@@ -442,6 +442,14 @@ function syncUrlState() {
   window.history.replaceState(null, "", next);
 }
 
+function blendHex(fgHex, bgHex, alpha) {
+  const parse = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+  const [fr, fg, fb] = parse(fgHex);
+  const [br, bg, bb] = parse(bgHex);
+  const mix = (a, b) => Math.round(a * alpha + b * (1 - alpha)).toString(16).padStart(2, "0");
+  return "#" + mix(fr, br) + mix(fg, bg) + mix(fb, bb);
+}
+
 function remapSvgPalette(svgText, fromPal, toPal) {
   const keys = ["bg", "panel", "card", "grid", "border", "borderHi", "ink", "ink2", "mute", "cyan", "cyanBg", "indigo", "green"];
   const map = new Map();
@@ -449,9 +457,15 @@ function remapSvgPalette(svgText, fromPal, toPal) {
     if (fromPal[k] && toPal[k]) map.set(String(fromPal[k]).toUpperCase(), String(toPal[k]));
   }
   if (Array.isArray(fromPal.levels) && Array.isArray(toPal.levels)) {
+    const hasOpacityRamp = Array.isArray(toPal.lvOpacity) && toPal.lvOpacity.length >= 5;
     for (let i = 0; i < Math.min(fromPal.levels.length, toPal.levels.length); i++) {
       const f = String(fromPal.levels[i]).toUpperCase();
-      if (!map.has(f)) map.set(f, String(toPal.levels[i]));
+      if (!map.has(f)) {
+        const targetHex = (hasOpacityRamp && i > 0 && toPal.grid)
+          ? blendHex(String(toPal.levels[i]), String(toPal.grid), Number(toPal.lvOpacity[i]) || 1)
+          : String(toPal.levels[i]);
+        map.set(f, targetHex);
+      }
     }
   }
   return svgText.replace(/#[0-9A-Fa-f]{6}/g, (hex) => map.get(hex.toUpperCase()) || hex);
