@@ -205,9 +205,21 @@ export function resolveTheme(name, mode = "dark") {
   return THEMES[key][mode === "light" ? "light" : "dark"];
 }
 
-export function themeHexSet(name, mode = "dark") {
-  const pal = resolveTheme(name, mode);
+export function resolvePluginTheme(meta, mode = "dark", override = "") {
+  const m = mode === "light" ? "light" : "dark";
+  if (override && override !== "auto" && THEMES[override]) {
+    return THEMES[override][m];
+  }
+  if (meta && meta.customPalette && meta.customPalette[m] && typeof meta.customPalette[m] === "object") {
+    const base = resolveTheme(meta.palette || "ai-systems-lab", m);
+    return { ...base, ...meta.customPalette[m] };
+  }
+  return resolveTheme(meta && meta.palette, m);
+}
+
+export function paletteHexSet(pal) {
   const set = new Set();
+  if (!pal || typeof pal !== "object") return set;
   for (const v of Object.values(pal)) {
     if (typeof v === "string" && /^#[0-9A-Fa-f]{6}$/.test(v)) set.add(v.toUpperCase());
     if (Array.isArray(v)) {
@@ -217,6 +229,10 @@ export function themeHexSet(name, mode = "dark") {
     }
   }
   return set;
+}
+
+export function themeHexSet(name, mode = "dark") {
+  return paletteHexSet(resolveTheme(name, mode));
 }
 
 export function allThemeHexSet(mode = "dark") {

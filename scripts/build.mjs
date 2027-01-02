@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { derive, fetchLiveData, svgWrap } from "../src/core.mjs";
-import { resolveTheme, THEME_NAMES } from "../src/themes.mjs";
+import { resolvePluginTheme, THEME_NAMES } from "../src/themes.mjs";
 import { DEFAULT_CONFIG, selectTheme } from "./rotate.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -101,7 +101,7 @@ async function main() {
 
     const written = [];
     for (const mode of ["dark", "light"]) {
-      const p = resolveTheme(palName, mode);
+      const p = resolvePluginTheme(target.meta, mode, paletteOverride || (cfg && cfg.palette) || "");
       const res = target.render(p, d);
       const footL = res.footL || (d.login + " · " + d.span);
       const footR = res.footR || (fmt(d.totals.total) + " total · peak " + d.peak.count);
@@ -132,9 +132,8 @@ async function main() {
 
   let count = 0;
   for (const pl of plugins) {
-    const palName = pickPaletteName(pl.meta, paletteOverride, null);
     for (const mode of ["dark", "light"]) {
-      const p = resolveTheme(palName, mode);
+      const p = resolvePluginTheme(pl.meta, mode, paletteOverride);
       const res = pl.render(p, d);
       const svg = svgWrap(pl.meta, p, d, res.b, res.css || "", pl.meta.height || 260, res.footL || "", res.footR || "", { clean: cleanMode, headerExtra: res.headerExtra || "" });
       fs.writeFileSync(path.join(outDir, pl.meta.slug + "-" + mode + ".svg"), svg, "utf8");
