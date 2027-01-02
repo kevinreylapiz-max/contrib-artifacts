@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { THEME_NAMES, resolveTheme, resolvePluginTheme, themeHexSet, paletteHexSet, allThemeHexSet } from "../src/themes.mjs";
 import { cellColor, derive, svgWrap } from "../src/core.mjs";
 import renderAiLab from "../plugins/16-hybrid-telemetry-pulse/render.mjs";
+import renderSnake from "../plugins/23-contribution-snake/render.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -125,4 +126,15 @@ test("16-hybrid-telemetry-pulse clean SVG omits gallery chrome and old dim fill"
   const sLight = svgWrap(aiLabMeta, lightP, d, rLight.b, rLight.css, aiLabMeta.height || 292, rLight.footL, rLight.footR, { clean: true, headerExtra: rLight.headerExtra });
   assert.ok(sLight.includes('fill="#0284C7" fill-opacity="0.32"'));
   assert.ok(sLight.includes(">Less<"));
+});
+
+test("23-contribution-snake head leads forward ahead of tail segments with directional rotation", () => {
+  const d = derive(demo);
+  const p = resolveTheme("synthwave-84", "dark");
+  const res = renderSnake(p, d);
+  assert.match(res.css, /@keyframes snkRot\{/);
+  const headMatch = res.css.match(/\.snk-head\{animation-delay:-([0-9.]+)s\}/);
+  const tailMatch = res.css.match(/\.snk-s6\{animation-delay:-([0-9.]+)s\}/);
+  assert.ok(headMatch && tailMatch, "expected head and tail delay rules");
+  assert.ok(Number(headMatch[1]) > Number(tailMatch[1]), "head must lead ahead of tail (larger negative delay)");
 });

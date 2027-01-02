@@ -44,6 +44,13 @@ function dijkstraPath(cols, rows, gridCount, start, goal) {
   return out.length ? out : [start, goal];
 }
 
+function angleOf(a, b) {
+  if (b.w > a.w) return 0;
+  if (b.w < a.w) return 180;
+  if (b.wd > a.wd) return 90;
+  return 270;
+}
+
 function fmtNum(n) {
   const s = Number(n).toFixed(1);
   return s === "-0.0" ? "0.0" : s;
@@ -127,40 +134,51 @@ export default function render(p, d) {
     }
   }
 
+  // Compress corner waypoints for smooth linear translation + step-end head rotation
   const moveStops = [{ pct: 0, dx: 0, dy: 0 }];
+  let prevDir = route.length > 1 ? angleOf(route[0], route[1]) : 0;
+  const rotStops = [{ pct: 0, deg: prevDir }];
+
   for (let i = 1; i < route.length; i++) {
     const isLast = i === route.length - 1;
-    const prev = route[i - 1];
-    const cur = route[i];
-    const next = !isLast ? route[i + 1] : null;
-    const dirChanged = !next || (cur.w - prev.w !== next.w - cur.w) || (cur.wd - prev.wd !== next.wd - cur.wd);
-    if (isLast || dirChanged) {
-      moveStops.push({
-        pct: (i / totalSteps) * 100,
-        dx: cx(cur.w) - sx,
-        dy: cy(cur.wd) - sy
-      });
+    const pct = (i / totalSteps) * 100;
+    const dIn = angleOf(route[i - 1], route[i]);
+    const dOut = !isLast ? angleOf(route[i], route[i + 1]) : dIn;
+    if (isLast || dOut !== dIn) {
+      moveStops.push({ pct, dx: cx(route[i].w) - sx, dy: cy(route[i].wd) - sy });
+      if (!isLast && dOut !== prevDir) {
+        rotStops.push({ pct, deg: dOut });
+        prevDir = dOut;
+      }
     }
   }
   if (moveStops[moveStops.length - 1].pct < 100) {
     moveStops.push({ pct: 100, dx: 0, dy: 0 });
   }
 
-  const seenPct = new Set();
-  const kfLines = [];
-  for (const s of moveStops) {
-    const k = s.pct.toFixed(1);
-    if (seenPct.has(k)) continue;
-    seenPct.add(k);
-    kfLines.push(k + "%{transform:translate(" + fmtNum(s.dx) + "px," + fmtNum(s.dy) + "px)}");
-  }
+  const dedupe = (arr, fn) => {
+    const seen = new Set();
+    const out = [];
+    for (const item of arr) {
+      const k = item.pct.toFixed(1);
+      if (seen.has(k)) continue;
+      seen.add(k);
+      out.push(k + "%{" + fn(item) + "}");
+    }
+    return out.join("");
+  };
 
   const cycle = Math.max(14, Math.min(26, Math.round(totalSteps * 0.13)));
-  const segDelay = Number((cycle / Math.max(40, totalSteps) * 1.15).toFixed(2));
+  const segCount = 6;
+  const segDelay = Number(((cycle / Math.max(36, totalSteps)) * 0.85).toFixed(2));
+  // Head gets the MOST negative delay so it leads forward; tail gets 0s so it trails behind
+  const headLead = Number((segCount * segDelay).toFixed(2));
   const bucketCount = 16;
 
   let css = "";
-  css += "@keyframes snkMove{" + kfLines.join("") + "}";
+  css += "@keyframes snkMove{" + dedupe(moveStops, (s) => "transform:translate(" + fmtNum(s.dx) + "px," + fmtNum(s.dy) + "px)") + "}";
+  css += "@keyframes snkRot{" + dedupe(rotStops, (s) => "transform:rotate(" + s.deg + "deg)") + "}";
+  css += "@keyframes snkTongue{0%,70%,100%{opacity:0}78%,92%{opacity:1}}";
   css += "@keyframes snkPulse{0%,100%{opacity:0.35;transform:scale(0.86)}50%{opacity:0.95;transform:scale(1.22)}}";
   css += "@keyframes snkTrace{0%{stroke-dashoffset:100}100%{stroke-dashoffset:0}}";
   for (let i = 0; i < bucketCount; i++) {
@@ -170,13 +188,17 @@ export default function render(p, d) {
   }
 
   css += ".snk-seg{animation:snkMove " + cycle + "s linear infinite;transform-box:view-box}";
-  for (let s = 1; s <= 5; s++) {
-    css += ".snk-s" + s + "{animation-delay:-" + (segDelay * s).toFixed(2) + "s}";
+  css += ".snk-head{animation-delay:-" + headLead.toFixed(2) + "s}";
+  css += ".snk-rot{animation:snkRot " + cycle + "s step-end infinite;animation-delay:-" + headLead.toFixed(2) + "s;transform-box:fill-box;transform-origin:50% 50%}";
+  css += ".snk-tongue{animation:snkTongue 1.8s linear infinite}";
+  for (let s = 1; s <= segCount; s++) {
+    const dly = Math.max(0, (segCount - s) * segDelay);
+    css += ".snk-s" + s + "{animation-delay:-" + dly.toFixed(2) + "s}";
   }
   css += ".snk-ring{animation:snkPulse 1.5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}";
-  css += ".snk-trace{stroke-dasharray:14 86;animation:snkTrace " + cycle + "s linear infinite}";
+  css += ".snk-trace{stroke-dasharray:10 90;animation:snkTrace " + cycle + "s linear infinite;animation-delay:-" + headLead.toFixed(2) + "s}";
   for (let i = 0; i < bucketCount; i++) {
-    css += ".se" + i + "{animation:se" + i + " " + cycle + "s linear infinite}";
+    css += ".se" + i + "{animation:se" + i + " " + cycle + "s linear infinite;animation-delay:-" + headLead.toFixed(2) + "s}";
   }
 
   let b = "";
@@ -189,8 +211,8 @@ export default function render(p, d) {
   b += '<g clip-path="url(#clip-23)">';
 
   const trailPts = route.map((pt) => f1(cx(pt.w)) + "," + f1(cy(pt.wd))).join(" ");
-  b += '<polyline points="' + trailPts + '" fill="none" stroke="' + p.border + '" stroke-width="1" stroke-opacity="0.6" stroke-linejoin="round" stroke-linecap="round"/>';
-  b += '<polyline class="m ms snk-trace" pathLength="100" points="' + trailPts + '" fill="none" stroke="' + p.cyan + '" stroke-width="2" stroke-opacity="0.7" stroke-linejoin="round" stroke-linecap="round"/>';
+  b += '<polyline points="' + trailPts + '" fill="none" stroke="' + p.border + '" stroke-width="1" stroke-opacity="0.55" stroke-linejoin="round" stroke-linecap="round"/>';
+  b += '<polyline class="m ms snk-trace" pathLength="100" points="' + trailPts + '" fill="none" stroke="' + p.cyan + '" stroke-width="2" stroke-opacity="0.65" stroke-linejoin="round" stroke-linecap="round"/>';
 
   const cellSize = Math.max(8, step - 3.2);
   for (let w = 0; w < cols; w++) {
@@ -216,26 +238,31 @@ export default function render(p, d) {
     }
   }
 
-  // Multi-segment snake anchored at start cell (tail drawn first, head on top)
+  // Multi-segment tapered cyber-snake (tail drawn first -> neck -> sculpted rotating head on top)
   const segSpecs = [
-    { cls: "snk-s5", r: 2.8, fill: p.indigo, op: "0.55" },
-    { cls: "snk-s4", r: 3.3, fill: p.indigo, op: "0.70" },
-    { cls: "snk-s3", r: 3.8, fill: p.cyan, op: "0.80" },
-    { cls: "snk-s2", r: 4.3, fill: p.cyan, op: "0.90" },
-    { cls: "snk-s1", r: 4.8, fill: p.cyan, op: "0.96" }
+    { cls: "snk-s6", r: 2.6, fill: p.indigo, op: "0.75" },
+    { cls: "snk-s5", r: 3.2, fill: p.indigo, op: "0.86" },
+    { cls: "snk-s4", r: 3.8, fill: p.cyan, op: "0.88" },
+    { cls: "snk-s3", r: 4.3, fill: p.cyan, op: "0.94" },
+    { cls: "snk-s2", r: 4.8, fill: p.cyan, op: "0.98" },
+    { cls: "snk-s1", r: 5.2, fill: p.green, op: "0.96" }
   ];
   for (const seg of segSpecs) {
     b += '<g transform="translate(' + f1(sx) + ',' + f1(sy) + ')"><g class="m snk-seg ' + seg.cls + '">';
-    b += '<circle cx="0" cy="0" r="' + seg.r + '" fill="' + seg.fill + '" fill-opacity="' + seg.op + '"/>';
+    b += '<circle cx="0" cy="0" r="' + seg.r + '" fill="' + seg.fill + '" fill-opacity="' + seg.op + '" stroke="' + p.bg + '" stroke-width="0.9"/>';
     b += "</g></g>";
   }
 
-  // Snake head with crisp eyes
-  b += '<g transform="translate(' + f1(sx) + ',' + f1(sy) + ')"><g class="m snk-seg">';
-  b += '<circle cx="0" cy="0" r="5.6" fill="' + p.green + '" stroke="' + p.bg + '" stroke-width="0.9"/>';
-  b += '<circle cx="2" cy="-2" r="1.3" fill="' + p.bg + '"/>';
-  b += '<circle cx="2" cy="2" r="1.3" fill="' + p.bg + '"/>';
-  b += "</g></g>";
+  // Sculpted directional snake head (pointing right at 0deg, rotated by snkRot)
+  b += '<g transform="translate(' + f1(sx) + ',' + f1(sy) + ')"><g class="m snk-seg snk-head"><g class="m snk-rot">';
+  b += '<circle cx="0" cy="0" r="9.5" fill="' + p.bg + '" fill-opacity="0"/>';
+  b += '<path class="m snk-tongue" d="M6.2,0 L9.0,0 M9.0,0 L10.6,-1.6 M9.0,0 L10.6,1.6" fill="none" stroke="' + p.indigo + '" stroke-width="1.1" stroke-linecap="round"/>';
+  b += '<path d="M-5.8,-4.8 L1.8,-5.4 Q6.6,-4.2 7.0,0 Q6.6,4.2 1.8,5.4 L-5.8,4.8 Q-7.0,0 -5.8,-4.8 Z" fill="' + p.green + '" stroke="' + p.bg + '" stroke-width="1"/>';
+  b += '<circle cx="1.6" cy="-2.4" r="1.7" fill="' + p.ink + '"/>';
+  b += '<circle cx="1.6" cy="2.4" r="1.7" fill="' + p.ink + '"/>';
+  b += '<circle cx="2.2" cy="-2.4" r="0.85" fill="' + p.bg + '"/>';
+  b += '<circle cx="2.2" cy="2.4" r="0.85" fill="' + p.bg + '"/>';
+  b += "</g></g></g>";
 
   b += "</g>";
 
