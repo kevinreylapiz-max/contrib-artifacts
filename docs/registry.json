@@ -1,9 +1,9 @@
 {
   "version": "1.4.0",
-  "totalPlugins": 23,
+  "totalPlugins": 24,
   "totalThemes": 13,
   "totalCreators": 1,
-  "featuredCount": 5,
+  "featuredCount": 6,
   "collections": [
     {
       "id": "dashboards",
@@ -11,7 +11,7 @@
       "label": "Dashboards",
       "color": "#F59E0B",
       "desc": "Unified multi-panel live engineering dashboards",
-      "count": 1
+      "count": 2
     },
     {
       "id": "signal",
@@ -554,7 +554,7 @@
     {
       "id": "nord-frost",
       "label": "Nord Frost",
-      "count": 0,
+      "count": 1,
       "dark": {
         "bg": "#242933",
         "panel": "#2E3440",
@@ -731,9 +731,10 @@
         "20-boot-log-terminal",
         "21-brutalist-dispatch",
         "22-live-engineering-dashboard",
-        "23-contribution-snake"
+        "23-contribution-snake",
+        "24-compact-profile-card"
       ],
-      "count": 23
+      "count": 24
     }
   ],
   "plugins": [
@@ -1512,6 +1513,41 @@
       "preview": {
         "dark": "previews/23-contribution-snake-dark.svg",
         "light": "previews/23-contribution-snake-light.svg"
+      }
+    },
+    {
+      "id": "24",
+      "slug": "24-compact-profile-card",
+      "title": "Compact Profile Card",
+      "desc": "Half-height executive profile card pairing a 26-week heatmap, key stats, and byte-weighted top languages.",
+      "tier": "Flagships",
+      "collection": "dashboards",
+      "collectionOrder": 1,
+      "collectionLabel": "Dashboards",
+      "collectionColor": "#F59E0B",
+      "featured": true,
+      "motion": false,
+      "origin": "Composite",
+      "height": 240,
+      "palette": "nord-frost",
+      "tags": [
+        "dashboards",
+        "static",
+        "compact",
+        "languages"
+      ],
+      "author": {
+        "handle": "kevinreylapiz-max",
+        "name": "kevinreylapiz-max",
+        "github": "kevinreylapiz-max",
+        "url": "https://github.com/kevinreylapiz-max",
+        "avatar": "https://github.com/kevinreylapiz-max.png?size=96",
+        "isCore": true,
+        "role": "Core Maintainer"
+      },
+      "preview": {
+        "dark": "previews/24-compact-profile-card-dark.svg",
+        "light": "previews/24-compact-profile-card-light.svg"
       }
     }
   ]

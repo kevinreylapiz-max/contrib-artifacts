@@ -1,12 +1,12 @@
 # Artifact Plugin Catalog
 
-All **23 plugins** rendered in their own dark/light palettes from `fixtures/demo-contributions.json`.
+All **24 plugins** rendered in their own dark/light palettes from `fixtures/demo-contributions.json`.
 
 Browse interactively in the [Studio Dashboard](https://kevinreylapiz-max.github.io/contrib-artifacts/) or override any design's colors anytime with `--palette <preset>` (`ai-systems-lab`, `github-classic`, `arcade-neon`, `pcb-emerald`, `phosphor-tty`, `rpg-parchment`, `swiss-editorial`, `neural-violet`, `tokyo-night`, `catppuccin`, `nord-frost`, `synthwave-84`, `monochrome-ink`).
 
 Back to [README](../README.md).
 
-## Dashboards (1)
+## Dashboards (2)
 
 ### 22 · Live Engineering Dashboard (`22-live-engineering-dashboard`)
 
@@ -16,6 +16,16 @@ Unified 52-week heatmap, activity mix, top languages, and rolling weekly cadence
   <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/22-live-engineering-dashboard-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/preview/22-live-engineering-dashboard-light.svg" />
   <img width="100%" src="../assets/preview/22-live-engineering-dashboard-dark.svg" alt="Live Engineering Dashboard" />
+</picture>
+
+### 24 · Compact Profile Card (`24-compact-profile-card`)
+
+Half-height executive profile card pairing a 26-week heatmap, key stats, and byte-weighted top languages. · `STATIC` · `FEATURED` · Palette: `nord-frost` · Height `240px`
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/preview/24-compact-profile-card-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/preview/24-compact-profile-card-light.svg" />
+  <img width="100%" src="../assets/preview/24-compact-profile-card-dark.svg" alt="Compact Profile Card" />
 </picture>
 
 ## 3D & Signal (4)
