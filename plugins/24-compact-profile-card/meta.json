@@ -1,0 +1,20 @@
+{
+  "id": "24",
+  "slug": "24-compact-profile-card",
+  "title": "Compact Profile Card",
+  "tier": "Flagships",
+  "collection": "dashboards",
+  "featured": true,
+  "motion": false,
+  "origin": "Composite",
+  "desc": "Half-height executive profile card pairing a 26-week heatmap, key stats, and byte-weighted top languages.",
+  "height": 240,
+  "author": "kevinreylapiz-max",
+  "tags": [
+    "dashboards",
+    "static",
+    "compact",
+    "languages"
+  ],
+  "palette": "nord-frost"
+}
